@@ -1,0 +1,103 @@
+// Best first. This is also the order of rows when sorting by theater.
+export const SCREEN_ORDER = ['dolby', 'imax', 'prime', 'xl', 'laser'] as const
+export type Screen = (typeof SCREEN_ORDER)[number]
+
+export type Movie = { id: string; title: string; runtime: number; rating: string; image: string | null }
+
+export type Showing = {
+  id: string
+  movieId: string
+  date: string // YYYY-MM-DD
+  listed: number // minutes after midnight on `date`
+  screen: Screen
+  is70mm: boolean
+  is3D: boolean
+  openCaption: boolean
+  language: string | null // subtitles or dubbing, when AMC lists it
+  trailers: boolean
+  soldOut: boolean
+  seats: { taken: number; total: number } | null
+}
+
+export type Theater = { id: string; name: string; area: string; scrapedAt: string; showings: Showing[] }
+
+export type Schedule = { movies: Movie[]; theaters: Theater[] }
+
+export const TRAILER_MINUTES = 25
+
+export const movieStart = (s: Pick<Showing, 'listed' | 'trailers'>) => s.listed + (s.trailers ? TRAILER_MINUTES : 0)
+
+export const movieEnd = (s: Pick<Showing, 'listed' | 'trailers'>, runtime: number) => movieStart(s) + runtime
+
+// Minutes after midnight, so 11pm to 1am is [1380, 1500].
+export type TimeWindow = [from: number, to: number]
+
+export const DEFAULT_WINDOW: TimeWindow = [17 * 60, 23 * 60]
+
+// You can watch the whole movie: it really starts after you're free and ends before you're not.
+export const fitsWindow = (s: Pick<Showing, 'listed' | 'trailers'>, runtime: number, [from, to]: TimeWindow) =>
+  movieStart(s) >= from && movieEnd(s, runtime) <= to
+
+export const percentTaken = (s: Showing) => (s.seats ? Math.round((s.seats.taken / s.seats.total) * 100) : null)
+
+// "Avengers: Doomsday" -> "Avengers", "The Angry Birds Movie 3" -> "Angry Birds Movie 3", but "The Debut" stays.
+export function shortTitle(title: string) {
+  const main = title.split(':')[0]
+  return main.length > 12 ? main.replace(/^The /, '') : main
+}
+
+export const seatsUrl = (s: Showing) => `https://www.amctheatres.com/showtimes/${s.id}`
+
+// Minutes can run past 1440 for showings that end after midnight.
+export function clock(minutes: number, suffix = true) {
+  const m = ((minutes % 1440) + 1440) % 1440
+  const h = Math.floor(m / 60)
+  const text = `${h % 12 || 12}:${String(m % 60).padStart(2, '0')}`
+  return suffix ? `${text}${h < 12 ? 'am' : 'pm'}` : text
+}
+
+// The theater's day runs past midnight, so 1am still belongs to the day before.
+const DAY_STARTS_AT = 4 * 60
+
+export function theaterNow(now: Date) {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/New_York',
+      year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+    }).formatToParts(now).map((p) => [p.type, p.value]),
+  )
+  const date = `${parts.year}-${parts.month}-${parts.day}`
+  const minutes = Number(parts.hour) * 60 + Number(parts.minute)
+  return minutes < DAY_STARTS_AT ? { date: addDays(date, -1), minutes: minutes + 1440 } : { date, minutes }
+}
+
+export function addDays(date: string, days: number) {
+  const d = new Date(`${date}T12:00:00Z`)
+  d.setUTCDate(d.getUTCDate() + days)
+  return d.toISOString().slice(0, 10)
+}
+
+export function dayLabel(date: string, today: string) {
+  const d = new Date(`${date}T12:00:00Z`)
+  const part = (o: Intl.DateTimeFormatOptions) => d.toLocaleDateString('en-US', { timeZone: 'UTC', ...o })
+  return {
+    name: date === today ? 'Today' : part({ weekday: 'short' }),
+    date: part({ month: 'short', day: 'numeric' }),
+    weekend: [0, 5, 6].includes(d.getUTCDay()),
+  }
+}
+
+// AMC posts a few advance showings long before the rest of a day's schedule. A short day only counts if no
+// full day follows it: the Empire really does close early on New Year's Eve.
+export function barelyPosted(showings: Showing[], date: string) {
+  const counts = new Map<string, number>()
+  for (const s of showings) counts.set(s.date, (counts.get(s.date) ?? 0) + 1)
+  const full = Math.max(...counts.values()) / 3
+  return ![...counts].some(([d, n]) => d >= date && n >= full)
+}
+
+export type Now = ReturnType<typeof theaterNow>
+
+// "Gone" once the movie itself has started: during the trailers you can still make it from across the street.
+export const isPast = (s: Showing, now: Now) => s.date < now.date || (s.date === now.date && movieStart(s) < now.minutes)
+

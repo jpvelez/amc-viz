@@ -1,0 +1,192 @@
+import { useEffect, useState } from 'react'
+import { Detail } from './components/Detail.tsx'
+import { Emblem } from './components/Emblem.tsx'
+import { TheaterPicker } from './components/TheaterPicker.tsx'
+import { Timeline } from './components/Timeline.tsx'
+import { WeekGrid, type TimeMode } from './components/WeekGrid.tsx'
+import data from './data/showtimes.json'
+import { SCREENS } from './images.ts'
+import { SORTS, type Sort } from './layout.ts'
+import { DEFAULT_WINDOW, movieEnd, SCREEN_ORDER, theaterNow, type Schedule, type Screen, type Showing, type TimeWindow } from './model.ts'
+import { mergeOrder, moveMovie, type Order } from './order.ts'
+
+const { theaters: allTheaters, movies: allMovies } = data as Schedule
+const everyShowing = allTheaters.flatMap((t) => t.showings)
+const count = (id: string) => everyShowing.filter((s) => s.movieId === id).length
+const movieById = new Map(allMovies.map((m) => [m.id, m]))
+// Most showings first, until you drag them into your own order.
+const playing = [...movieById.keys()].sort((a, b) => count(b) - count(a))
+const at = allTheaters.map((t) => ({
+  ...t,
+  days: [...new Set(t.showings.map((s) => s.date))].sort(),
+  playing: playing.filter((id) => t.showings.some((s) => s.movieId === id)),
+  screens: SCREEN_ORDER.filter((screen) => t.showings.some((s) => s.screen === screen)),
+  asOf: new Date(t.scrapedAt).toLocaleString('en-US', {
+    timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
+  }),
+}))
+
+// One clock for every theater, so switching or comparing never moves the hours.
+const hours: [number, number] = [
+  Math.floor(Math.min(...everyShowing.map((s) => s.listed)) / 60) * 60,
+  Math.ceil(Math.max(...everyShowing.map((s) => movieEnd(s, movieById.get(s.movieId)!.runtime))) / 60) * 60,
+]
+
+// The rooms worth narrowing down to.
+const PREMIUM = ['dolby', 'imax'] as const
+
+type View = 'grid' | 'timeline'
+type Saved = Order & { theaters: string[]; knownTheaters: string[]; view: View; picks: string[]; only: Screen[]; timeMode: TimeMode; timeWindow: TimeWindow; sort: Sort }
+
+const DEFAULTS: Saved = { theaters: [at[0].id], knownTheaters: at.map((t) => t.id), order: [], fresh: [], view: 'timeline', picks: [], only: [], timeMode: 'listed', timeWindow: DEFAULT_WINDOW, sort: 'movie' }
+
+function load(): Saved {
+  let saved = DEFAULTS
+  try {
+    const { dolbyOnly, theater, ...stored } = JSON.parse(localStorage.getItem('amc-viz') ?? '{}')
+    saved = { ...DEFAULTS, ...(theater && { theaters: [theater] }), ...stored }
+    // Saved back when Magic Johnson was the only theater.
+    if (stored.order && !stored.knownTheaters) saved = { ...saved, knownTheaters: ['magic-johnson'], only: dolbyOnly ? ['dolby'] : [] }
+  } catch {
+    // Storage blocked or unreadable: start from the defaults.
+  }
+  const view = new URLSearchParams(location.search).get('view')
+  const couldBeNew = (id: string) => at.some((t) => saved.knownTheaters.includes(t.id) && t.playing.includes(id))
+  const selected = saved.theaters.filter((id) => at.some((t) => t.id === id))
+  return {
+    ...saved,
+    ...mergeOrder(playing, saved, couldBeNew),
+    knownTheaters: DEFAULTS.knownTheaters,
+    theaters: selected.length > 0 ? selected : DEFAULTS.theaters,
+    picks: saved.picks.filter((id) => movieById.has(id)),
+    view: view === 'grid' || view === 'timeline' ? view : saved.view,
+  }
+}
+
+const LEGEND: Record<Screen, string> = { dolby: 'Dolby Theater', imax: 'IMAX Theater', prime: 'PRIME Theater', xl: 'XL Screen', laser: 'Laser Screen' }
+
+const TIME_MODES: { id: TimeMode; label: string }[] = [
+  { id: 'listed', label: 'Listed' },
+  { id: 'starts', label: 'Movie starts' },
+  { id: 'ends', label: 'Ends' },
+]
+
+export default function App() {
+  const [state, setState] = useState(load)
+  const [open, setOpen] = useState<Showing | null>(null)
+  const [now, setNow] = useState(() => theaterNow(new Date()))
+
+  useEffect(() => {
+    const timer = setInterval(() => setNow(theaterNow(new Date())), 30_000)
+    return () => clearInterval(timer)
+  }, [])
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('amc-viz', JSON.stringify(state))
+    } catch {
+      // Not remembered, still works.
+    }
+  }, [state])
+
+  const update = (change: Partial<Saved>) => {
+    const next = { ...state, ...change }
+    setState(next)
+    // Only when it changes: Safari blocks rapid history updates, which dragging the slider would cause.
+    if (next.view !== state.view) history.replaceState(null, '', `?view=${next.view}`)
+  }
+  const theaters = at.filter((t) => state.theaters.includes(t.id))
+  const playingHere = playing.filter((id) => theaters.some((t) => t.playing.includes(id)))
+  const screens = SCREEN_ORDER.filter((screen) => theaters.some((t) => t.screens.includes(screen)))
+  const allDays = [...new Set(theaters.flatMap((t) => t.days))].sort()
+  const upcoming = allDays.filter((d) => d >= now.date)
+  const days = upcoming.length ? upcoming : allDays
+
+  // Picks and filters carry over between theaters and screens, and are ignored where they don't apply:
+  // a pick that isn't in Dolby shouldn't leave "Dolby only" blank.
+  const only = state.only.filter((screen) => screens.includes(screen))
+  const onScreen = new Set(
+    theaters.flatMap((t) => t.showings.filter((s) => only.includes(s.screen) && days.includes(s.date)).map((s) => s.movieId)),
+  )
+  const listed = state.order.filter((id) => playingHere.includes(id) && (only.length === 0 || onScreen.has(id)))
+  const picks = state.picks.filter((id) => listed.includes(id))
+  // Picked movies visit the front, latest first. Your own order is untouched, so they go back when unpicked.
+  const unpicked = listed.filter((id) => !picks.includes(id))
+  // A new pick joins at the end of the picked ones, so the earlier picks don't move.
+  const movies = [...picks, ...unpicked].map((id) => movieById.get(id)!)
+
+  // One movie leaves nothing to group by movie, so that option goes away and start time stands in.
+  // The saved sort is untouched, so picking a second movie brings it back.
+  const oneMovie = picks.length === 1
+  const sort = oneMovie && state.sort === 'movie' ? 'start' : state.sort
+
+  // Tapping or moving a movie means you've seen it, so it stops being new.
+  const seen = (id: string) => state.fresh.filter((f) => f !== id)
+  const move = (id: string, to: number) => update({ order: moveMovie(state.order, unpicked, id, to), fresh: seen(id) })
+  const togglePick = (id: string) => update({ fresh: seen(id), picks: state.picks.includes(id) ? state.picks.filter((p) => p !== id) : [...state.picks, id] })
+
+  const asOf = theaters.toSorted((a, b) => a.scrapedAt.localeCompare(b.scrapedAt))[0].asOf // the oldest, to be safe
+  const openAt = open && at.find((t) => t.showings.includes(open))
+  const shared = { days, movies, theaters, now, picks, fresh: state.fresh, onMove: move, only, onPick: togglePick, onOpen: setOpen }
+
+  return (
+    <div className="app">
+      <header>
+        <TheaterPicker theaters={at} selected={state.theaters} onChange={(theaters) => update({ theaters })} />
+        <div className="segmented" role="group" aria-label="View">
+          <button aria-pressed={state.view === 'grid'} onClick={() => update({ view: 'grid' })}>Week</button>
+          <button aria-pressed={state.view === 'timeline'} onClick={() => update({ view: 'timeline' })}>Timeline</button>
+        </div>
+        {state.view === 'grid' && (
+          <div className="segmented" role="group" aria-label="Which time to show">
+            {TIME_MODES.map((m) => (
+              <button key={m.id} aria-pressed={state.timeMode === m.id} onClick={() => update({ timeMode: m.id })}>{m.label}</button>
+            ))}
+          </div>
+        )}
+        {/* Dolby and IMAX are one room each, so on their own there is nothing to sort. */}
+        {state.view === 'timeline' && only.length === 0 && (
+          <div className="segmented" role="group" aria-labelledby="sort-label">
+            <span id="sort-label">Sort by</span>
+            {SORTS.filter((o) => !oneMovie || o.id !== 'movie').map((o) => (
+              <button key={o.id} aria-pressed={sort === o.id} onClick={() => update({ sort: o.id })}>{o.label}</button>
+            ))}
+          </div>
+        )}
+        {PREMIUM.filter((screen) => screens.includes(screen)).map((screen) => (
+          <button
+            key={screen}
+            className="toggle"
+            aria-pressed={only.includes(screen)}
+            onClick={() => update({ only: only.includes(screen) ? state.only.filter((o) => o !== screen) : [...state.only, screen] })}
+          >
+            {screen === 'imax' ? <Emblem screen="imax" room={64} natural /> : <img src={SCREENS[screen].logo} alt={SCREENS[screen].name} />} only
+          </button>
+        ))}
+        {picks.length > 0 && <button className="clear" onClick={() => update({ picks: [] })}>Clear picks</button>}
+      </header>
+
+      {state.view === 'grid' ? <WeekGrid key={state.theaters.join()} {...shared} timeMode={state.timeMode} /> : <Timeline key={state.theaters.join()} {...shared} hours={hours} sort={sort} timeWindow={state.timeWindow} onWindow={(timeWindow) => update({ timeWindow })} />}
+
+      <footer>
+        {state.view === 'timeline' && <span className="key-bar"><i>Trailers</i><b>Movie</b></span>}
+        <span>Schedule from {asOf}</span>
+        <div className="legend">
+          {state.view === 'grid' && (
+            <>
+              <span><sup>3D</sup> RealD 3D</span>
+              <span><sup>CC</sup> Open captions</span>
+            </>
+          )}
+          {screens.map((screen) => (
+            <span key={screen}>
+              <b className={`swatch ${screen}`}><Emblem screen={screen} {...(screen === 'imax' || screen === 'prime' ? { room: 50, natural: true } : { room: 24 })} /></b> {LEGEND[screen]}
+            </span>
+          ))}
+        </div>
+      </footer>
+
+      {open && openAt && <Detail key={open.id} s={open} movie={movieById.get(open.movieId)!} today={now.date} theater={openAt.name} asOf={openAt.asOf} onClose={() => setOpen(null)} />}
+    </div>
+  )
+}

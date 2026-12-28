@@ -1,0 +1,31 @@
+{
+  "name": "amc-viz",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "bun ./index.html",
+    "build": "bun check && bun build.ts",
+    "serve": "bun scripts/serve.ts",
+    "data": "bun scripts/build-data.ts",
+    "lint": "oxlint"
+  },
+  "dependencies": {
+    "d3": "^7.9.2",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@babel/core": "^7",
+    "@types/babel__core": "^7.20.5",
+    "@types/bun": "^1.5.0",
+    "@types/d3": "^7.4.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "babel-plugin-react-compiler": "^1.0.0",
+    "oxlint": "^1.100.0",
+    "typescript": "^7.1.2"
+  }
+}

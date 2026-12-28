@@ -1,0 +1,95 @@
+---
+name: update-showtimes
+description: Refresh amc-viz's showtimes, seat counts and movie pictures from AMC's site for Magic Johnson, Lincoln Square and Empire 25. Use when the user asks to update, refresh or re-scrape the showtimes, schedule, movies or seats.
+---
+
+# Update the showtimes
+
+Read AMC's pages in the user's Chrome, save what was printed from the session transcript, rebuild the app. The user starts this by asking; don't schedule it. Run it in the main session, not a subagent, because the saver reads the main session's transcript.
+
+If the user names one theater, refresh only that one. The others are left as they were.
+
+## Rules for AMC's site
+
+- Use the Claude in Chrome tools. Scripted requests such as curl get a 403.
+- Open one page at a time, in one tab, at the pace pages load.
+- If a waiting room (`queue.amctheatres.com`) appears, wait a minute or two. If it doesn't clear, or there is any challenge, CAPTCHA or block, **stop and tell the user**. Never disguise requests or work around a block.
+- Only read. Never select seats or go further into checkout.
+
+## 1. Start
+
+1. Note the start time in UTC: `date -u +%Y-%m-%dT%H:%M:%SZ`. You'll pass it as `--since`, so pages read earlier in the session don't leak in.
+2. Load the Chrome tools, open a new tab, and go to a theater page below.
+3. Run all of [readers.js](readers.js) in that tab with the JavaScript tool. It clears the last run's leftovers and stores the readers in the tab. Use the same tab throughout, and don't run it again partway: that discards what's been collected.
+
+| Theater | Page |
+|---|---|
+| Magic Johnson | `https://www.amctheatres.com/movie-theatres/new-york-city/amc-magic-johnson-harlem-9/showtimes?date=YYYY-MM-DD` |
+| Lincoln Square | same, with `amc-lincoln-square-13` |
+| Empire 25 | same, with `amc-empire-25` |
+
+## 2. Read the schedules
+
+For each theater, every day from today through three weeks out (21 days). Don't skip days, even empty ones: the saver rejects gaps. You can stop a theater early after 7 empty days in a row. A few advance showings exist further out; leave them.
+
+Use `browser_batch` with about 10 days per call, alternating:
+
+- `navigate` to the day's page
+- `javascript_tool`: `await eval(sessionStorage.readDay)`
+
+Check each result starts with `# <theater> <date> n<count>`. If it says `PROBLEM`, look at a screenshot, then reread that day or stop as above.
+
+After the last day, run `eval(sessionStorage.printImages)`.
+
+## 3. Save, then read seat counts
+
+```sh
+bun scripts/save-scrape.ts --since <start time>
+```
+
+It checks each day's count against the page, reports old and new totals, updates `data/`, and lists the seat pages to open: Dolby and IMAX, not sold out, first 4 days. If it can't tell which transcript is yours, pass `--transcript <file>` from `~/.claude/projects/`.
+
+Seat counts go stale within hours, which is why only the next few days are read. Use `--seat-days` for more or fewer if the user asks. A refreshed theater's old counts are dropped, since the app labels them with the new time.
+
+For each ID, about 28 per batch:
+
+- `navigate` to `https://www.amctheatres.com/showtimes/<id>/seats` (go straight there; without `/seats` the page redirects while you're reading it, and iframes don't work)
+- `javascript_tool`: `await eval(sessionStorage.readSeats)`
+
+Skip a showing that has started or sold out since. Then run `eval(sessionStorage.printSeats)` and run the save command again with the same `--since`. Close the tab.
+
+## 4. Build and check
+
+```sh
+bun run data && bun test && bun run lint && bun run build
+```
+
+- **Unknown format error:** AMC added a screen or language type. Map it in `scripts/build-data.ts` (`screenOf` or `languageOf`). A new screen type also needs a place in `src/model.ts`, `src/images.ts`, `src/components/Emblem.tsx`, `src/App.tsx` and `src/index.css`. Never let it pass as laser.
+- **Test failures:** some tests in `test/model.test.ts` state facts about one snapshot: a 7:00pm showing's ID, the one "No Trailers" showing, which dates are barely posted, room sizes. Update those only after confirming the new data is right. Rooms overlapping or repeated IDs are real errors.
+- **Spot check:** reopen one busy day per theater and compare its number of times and a few showings with `data/<theater>.txt`.
+- `bun run build` updates `localhost:4818` if `bun run serve` is running. Load it and look at each theater.
+
+Don't commit unless asked.
+
+## 5. Report
+
+Per theater: dates covered, showings before and after, movies that arrived or left. Also seat counts read, anything skipped or unresolved, and when the data was captured. Movies new to the user get a "New" tag in the app by themselves.
+
+## Things that look wrong but aren't
+
+- Listed times before 4am (12:00a, 2:30a) belong to the night before. `build-data.ts` handles it.
+- Sold-out showings have no link; the reader takes their ID from a hidden box and marks them `!`.
+- "Private Theatre Rental" is not a movie and is left out of the app.
+- Today's page only lists showings that haven't started.
+- Empire had only 23 morning showings on New Year's Eve 2026. It really does close early.
+- Friday onward is usually posted by Wednesday afternoon, so later days are thin before then. The app says so on those days.
+- Today's option in AMC's date menu has an empty value; the reader handles it.
+- The browser tool cuts strings at 1,000 characters and blocks text that looks like `key=value`. The readers avoid both, so keep that in mind if you change them.
+
+## Files
+
+- `data/<theater>.txt`: showings by day, one line per movie
+- `data/seats.txt`, `data/images.json`, `data/captured.json`: seat counts, picture paths, capture times
+- `scripts/save-scrape.ts`: transcript to `data/`
+- `scripts/build-data.ts` (`bun run data`): `data/` to `src/data/showtimes.json`
+- `scripts/theaters.ts`: the list of theaters

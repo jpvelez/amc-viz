@@ -1,0 +1,159 @@
+import * as d3 from 'd3'
+import { useRef } from 'react'
+import { dragToReorder } from '../drag.ts'
+import { useDimensions } from '../hooks/use-dimensions.ts'
+import { useSlide } from '../hooks/use-slide.ts'
+import { SCREENS } from '../images.ts'
+import { busiest, layoutDay, type Sort } from '../layout.ts'
+import { barelyPosted, clock, dayLabel, fitsWindow, isPast, movieEnd, movieStart, percentTaken, shortTitle, type Movie, type Now, type Screen, type Showing, type Theater, type TimeWindow } from '../model.ts'
+import { Emblem } from './Emblem.tsx'
+import { Still } from './Still.tsx'
+import { WindowSlider } from './WindowSlider.tsx'
+
+type Props = {
+  days: string[]
+  movies: Movie[]
+  theaters: Theater[]
+  now: Now
+  hours: [from: number, to: number]
+  picks: string[]
+  fresh: string[]
+  onMove: (movieId: string, to: number) => void
+  only: Screen[]
+  sort: Sort
+  timeWindow: TimeWindow
+  onWindow: (value: TimeWindow) => void
+  onPick: (movieId: string) => void
+  onOpen: (s: Showing) => void
+}
+
+const LABEL_WIDTH = 106 // fits the longest theater name, so comparing doesn't move the clock
+const DATE_LINE = 32 // when comparing, the date heads a strip above its theaters
+const BAND_GAP = 10
+const GROUP_GAP = 4
+const RIGHT_GAP = 16 // room for half a slider handle
+
+export function Timeline(props: Props) {
+  const { movies, picks, fresh, onMove, onPick } = props
+  const ref = useRef<HTMLDivElement>(null)
+  const rail = useRef<HTMLDivElement>(null)
+  useSlide(rail, 'x', picks)
+  const { width } = useDimensions(ref)
+
+  return (
+    <div className="timeline">
+      <div className="rail" ref={rail} data-reorder role="group" aria-label="Movies to show">
+        {movies.map((m) => (
+          <button key={m.id} data-slide={m.id} data-movie={picks.includes(m.id) ? undefined : m.id} className="movie" aria-pressed={picks.includes(m.id)} onClick={() => onPick(m.id)} onPointerDown={(e) => dragToReorder(e, 'x', onMove)}>
+            <Still movie={m} width={48} height={34} />
+            <strong>{m.title}</strong>
+            {fresh.includes(m.id) && <em className="new">New</em>}
+          </button>
+        ))}
+      </div>
+      <div className="timeline-scroll" ref={ref}>
+        {width > 0 && <Days {...props} width={width} />}
+      </div>
+    </div>
+  )
+}
+
+function Days({ days, movies, theaters, now, hours: [from, to], picks, only, sort, timeWindow, onWindow, onOpen, width }: Props & { width: number }) {
+  const comparing = theaters.length > 1
+  const byId = new Map(movies.map((m) => [m.id, m]))
+  const end = (s: Showing) => movieEnd(s, byId.get(s.movieId)!.runtime)
+  const x = d3.scaleLinear().domain([from, to]).range([0, width - LABEL_WIDTH - RIGHT_GAP])
+  const hourStep = x(from + 60) < 44 ? 120 : 60
+  const hours = d3.range(Math.ceil(from / hourStep) * hourStep, to, hourStep)
+
+  const fits = (s: Showing) => fitsWindow(s, byId.get(s.movieId)!.runtime, timeWindow)
+  const highlighted = (s: Showing) => (picks.length === 0 || picks.includes(s.movieId)) && (only.length === 0 || only.includes(s.screen))
+
+  const rows = days.map((date) => ({
+    date,
+    bands: theaters.map((theater) => {
+      const all = theater.showings.filter((s) => s.date === date && highlighted(s))
+      // Side by side there is too much to fade, so showings outside your hours are left out.
+      const shown = comparing ? all.filter(fits) : all
+      const unposted = barelyPosted(theater.showings, date)
+      const note = shown.length > 0 ? '' : all.length > 0 ? `${all.length} outside your hours` : unposted ? 'Not posted yet' : 'Not showing'
+      return { theater, note, unposted, overlap: busiest(shown, end), ...layoutDay(shown, movies, only.length > 0 ? 'theater' : sort, timeWindow) }
+    }),
+  }))
+  // Bars slim down as movies overlap, so several days still fit on screen. This uses the overlap
+  // rather than the row count, so changing the sort moves the bars without resizing them.
+  const most = d3.max(rows, (r) => d3.sum(r.bands, (b) => b.overlap)) ?? 0
+  const size = most > 5 ? 'dense' : most > 2 ? 'compact' : 'roomy'
+  const laneHeight = { dense: 21, compact: 30, roomy: 46 }[size]
+  const barHeight = laneHeight - (size === 'dense' ? 2 : 4)
+
+  return (
+    <>
+      <div className="hours" style={{ marginLeft: LABEL_WIDTH, boxShadow: `${-LABEL_WIDTH}px 0 0 var(--bg)` }}>
+        {hours.map((h) => (
+          <span key={h} style={{ left: x(h) }}>{clock(h).replace(':00', '')}</span>
+        ))}
+        <WindowSlider value={timeWindow} domain={[from, to]} x={x} onChange={onWindow} />
+      </div>
+      {rows.map(({ date, bands }) => {
+        const label = dayLabel(date, now.date)
+        const heights = bands.map((b) => Math.max(comparing ? 22 : 0, b.lanes * laneHeight + Math.max(0, b.groups - 1) * GROUP_GAP))
+        const tops = bands.map((_, i) => d3.sum(heights.slice(0, i)) + i * BAND_GAP + 4 + (comparing ? DATE_LINE : 0))
+        const height = tops[tops.length - 1] + heights[heights.length - 1] + (comparing ? 6 : 2)
+        return (
+          <section key={date} className={`day ${comparing ? 'comparing' : ''} ${label.weekend ? 'weekend' : ''}`} style={{ height }} aria-label={`${label.name} ${label.date}`}>
+            <h2 style={{ width: LABEL_WIDTH }}>
+              <strong>{label.name}</strong> <span>{label.date}</span>
+              {comparing && bands.map((b, i) => <span key={b.theater.id} className="band-name" style={{ top: tops[i] }}>{b.theater.name}</span>)}
+            </h2>
+            <div className="track">
+              <span className="window-band" style={{ left: x(timeWindow[0]), width: x(timeWindow[1]) - x(timeWindow[0]) }} />
+              {!comparing && bands[0].unposted && <span className="unposted">Most times not posted yet</span>}
+              {hours.map((h) => <span key={h} className="gridline" style={{ left: x(h) }} />)}
+              {comparing && bands.map((b, i) => (
+                <div key={b.theater.id}>
+                  {i > 0 && <span className="band-line" style={{ top: tops[i] - BAND_GAP / 2 }} />}
+                  {b.note && <span className="band-note" style={{ top: tops[i], left: x(timeWindow[0]) + 8 }}>{b.note}</span>}
+                </div>
+              ))}
+              {bands.flatMap((b, i) => b.placed.map((p) => ({ ...p, theater: b.theater, bandTop: tops[i] }))).map(({ item: s, lane, group, theater, bandTop }) => {
+                const movie = byId.get(s.movieId)!
+                const barWidth = x(end(s)) - x(s.listed) - 2
+                const trailerWidth = x(movieStart(s)) - x(s.listed)
+                const percent = percentTaken(s)
+                return (
+                  <button
+                    key={s.id}
+                    className={`bar ${s.screen} ${size} ${s.soldOut ? 'sold-out' : ''} ${isPast(s, now) ? 'faded' : fits(s) ? '' : 'outside'}`}
+                    style={{ left: x(s.listed), width: barWidth, top: bandTop + lane * laneHeight + group * GROUP_GAP, height: barHeight }}
+                    onClick={() => onOpen(s)}
+                    aria-label={`${movie.title}, ${comparing ? `${theater.name}, ` : ''}${SCREENS[s.screen].name}, listed ${clock(s.listed)}, movie starts ${clock(movieStart(s))}, ends ${clock(end(s))}${s.soldOut ? ', sold out' : ''}`}
+                  >
+                    {s.trailers && (
+                      <span className="trailers" style={{ width: trailerWidth }}>
+                        <Emblem screen={s.screen} room={trailerWidth - 6} />
+                      </span>
+                    )}
+                    <span className="feature">
+                      {size === 'roomy' && barWidth > 200 && <Still movie={movie} width={46} height={32} />}
+                      <span className="text">
+                        <strong>{size === 'dense' ? shortTitle(movie.title) : movie.title}</strong>
+                        <span className="times">
+                          {clock(movieStart(s), false)}–{clock(end(s), false)}
+                          {!s.trailers && <span className="extra">no trailers</span>}
+                          {!s.trailers && <Emblem screen={s.screen} room={26} />}
+                          {s.soldOut ? <span className="extra">sold out</span> : barWidth > 130 && percent !== null && <span className="extra">{percent}%</span>}
+                        </span>
+                      </span>
+                    </span>
+                  </button>
+                )
+              })}
+              {date === now.date && now.minutes >= from && now.minutes <= to && <span className="now" style={{ left: x(now.minutes) }} />}
+            </div>
+          </section>
+        )
+      })}
+    </>
+  )
+}

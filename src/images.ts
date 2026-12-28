@@ -1,0 +1,17 @@
+import type { Movie, Screen } from './model.ts'
+
+const BASE = 'https://amc-theatres-res.cloudinary.com/image/upload'
+const LOGOS = `${BASE}/c_limit,w_256/f_auto/q_auto/v1/amc-cdn/production/2/attributes`
+
+export const still = (m: Movie, w: number, h: number) => (m.image ? `${BASE}/c_fill,w_${w},h_${h},g_face/f_auto/q_auto/${m.image}` : null)
+
+export const SCREENS: Record<Screen, { name: string; logo: string }> = {
+  dolby: { name: 'Dolby Cinema', logo: `${LOGOS}/Dolby_SM.png` },
+  imax: { name: 'IMAX', logo: `${LOGOS}/IMAX_with_Laser_at_AMC_logo_2019_wt_red.png` },
+  prime: { name: 'PRIME', logo: `${LOGOS}/PRIMELogo.png` },
+  xl: { name: 'XL', logo: `${LOGOS}/xl-at-amc.png` },
+  laser: { name: 'Laser', logo: `${LOGOS}/laser-at-amc.png` },
+}
+// "With Laser" would be wrong for film.
+export const IMAX_70MM_LOGO = `${LOGOS}/IMAX70MM_LOGOS.png`
+export const REAL_D_LOGO = `${LOGOS}/RealD_SM.png`

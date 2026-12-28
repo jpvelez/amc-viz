@@ -1,0 +1,32 @@
+# amc-viz
+
+What's playing at three AMC theaters (Magic Johnson Harlem 9, Lincoln Square 13 and Empire 25), when each movie really starts and ends, and what's in the Dolby Cinema. Two prototype views of the same data:
+
+- **Week** (`?view=grid`): movies down the side, days across, times grouped by part of day.
+- **Timeline** (`?view=timeline`): days stacked on one clock axis. Shows every movie, brightest for those that fit your free hours (5 to 11pm unless you move the slider).
+
+```sh
+bun install
+bun run dev                     # this computer only
+bun run build && bun run serve  # reachable from an iPad on the same Wi-Fi
+bun test
+bun run lint
+```
+
+Drag movies into the order you like in either view (press and hold first on a touch screen). Picked movies line up at the front, in the order you picked them, until you unpick them. The Dolby and IMAX buttons also narrow the list to movies on those screens, and ignore picks that aren't. The order, your picks and the view are remembered per device. Movies that weren't there on your last visit go first with a "New" tag until you tap or move them; ones that leave keep their place in case they return.
+
+The title is a menu: tap a theater to switch to it, or "Compare" to show several at once. When comparing, the timeline gives each theater its own band in every day and leaves out showings outside your hours.
+
+Rows in the timeline can be sorted by movie, start time or screen. With one movie picked, sorting by movie means nothing, so it uses start time instead. AMC doesn't publish auditorium numbers, so "screen" groups by screen type (Dolby, XL, laser) and the laser rows are only a guess at rooms.
+
+## Data
+
+A snapshot read from AMC's site on Dec 28, 2026, not a live feed. Each theater has a file of showtimes in `data/`. `data/seats.txt` has the seat counts: Dolby at Magic Johnson, and Dolby and IMAX through Dec 31 at the other two. Lincoln Square and Empire are covered through Jan 17. `bun run data` turns them into `src/data/showtimes.json`.
+
+Movies are assumed to start 25 minutes after the listed time (`TRAILER_MINUTES` in `src/model.ts`), except showings AMC marks "No Trailers".
+
+Movie stills and format logos load from AMC's image host, so they need an internet connection.
+
+## Charts
+
+Chart conventions come from Yan Holtz's `d3` Claude skill in `.claude/skills/d3`, copied from [holtzy/dataviz-skills](https://github.com/holtzy/dataviz-skills) at commit `4a3b72b`.
