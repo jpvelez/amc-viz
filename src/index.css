@@ -219,18 +219,22 @@ tbody .new { display: inline-block; margin-right: 5px; }
 .key-bar b { padding-right: 34px; background: var(--laser); }
 
 /* Detail */
-dialog { width: min(380px, calc(100vw - 32px)); padding: 0; border: 0; border-radius: 16px; background: var(--raised); color: var(--text); overflow: hidden auto; }
+dialog { width: min(760px, calc(100vw - 32px)); padding: 0; border: 0; border-radius: 16px; background: var(--raised); color: var(--text); overflow: hidden auto; }
 dialog::backdrop { background: rgb(0 0 0 / 0.6); }
 .detail { position: relative; }
 .detail p, .detail h2, .detail h3 { margin: 0; }
-.detail > .still { display: block; position: relative; width: 100% !important; border-radius: 0; font-size: 48px; }
-.detail > .still img { width: 100%; }
-/* Posters are full of text, so they fade out before the title. */
-.detail > .still::after { content: ''; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, var(--raised)); }
-.close { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border-radius: 50%; background: rgb(0 0 0 / 0.65); font-size: 24px; }
+.detail { display: grid; grid-template-columns: 320px 1fr; }
+/* Always the whole poster. Most are 2:3, but not all, so its height is left to the image. */
+.poster { display: grid; place-items: start center; padding: 20px 0 20px 20px; }
+.poster img { display: block; max-width: 100%; max-height: 480px; border-radius: 8px; }
+.poster span { display: grid; place-items: center; width: 100%; aspect-ratio: 2 / 3; border-radius: 8px; background: var(--line); color: var(--muted); font-size: 72px; font-weight: 700; }
+.info { display: flex; flex-direction: column; min-width: 0; }
+.info .showing { flex: 1; margin: 0 20px 20px; border-radius: 12px; }
+/* In front of .about, which is positioned too and would otherwise take its clicks. */
+.close { position: absolute; z-index: 1; top: 8px; right: 8px; width: 44px; height: 44px; border-radius: 50%; background: rgb(0 0 0 / 0.65); font-size: 24px; }
 
-.about { position: relative; padding: 4px 20px 20px; }
-.about h2 { font-size: 26px; font-weight: 750; line-height: 1.1; letter-spacing: -0.4px; text-wrap: balance; }
+.about { position: relative; padding: 24px 20px 20px; }
+.about h2 { padding-right: 40px; font-size: 26px; font-weight: 750; line-height: 1.1; letter-spacing: -0.4px; text-wrap: balance; }
 .about .facts { margin-top: 6px; font-size: 13px; color: var(--muted); }
 .about .facts span + span::before { content: '·'; margin: 0 6px; }
 .about .links { display: flex; gap: 8px; margin-top: 14px; }
@@ -269,3 +273,14 @@ dialog::backdrop { background: rgb(0 0 0 / 0.6); }
 .meter { display: block; height: 4px; margin-bottom: 6px; border-radius: 2px; background: var(--line); overflow: hidden; }
 .meter i { display: block; height: 100%; background: var(--text); }
 .showing .book { display: block; margin-top: 18px; padding: 13px; border-radius: 12px; background: var(--text); color: var(--bg); font-weight: 650; text-align: center; text-decoration: none; }
+
+@media (max-width: 700px) {
+  dialog { width: min(380px, calc(100vw - 32px)); }
+  .detail { grid-template-columns: 1fr; }
+  .poster { padding: 20px 20px 0; }
+  .poster img { max-height: 240px; }
+  .poster span { width: 160px; }
+  .about { padding-top: 16px; }
+  .about h2 { padding-right: 0; }
+  .info .showing { margin: 0; border-radius: 0; }
+}

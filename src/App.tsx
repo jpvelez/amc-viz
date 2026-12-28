@@ -7,7 +7,7 @@ import { WeekGrid, type TimeMode } from './components/WeekGrid.tsx'
 import data from './data/showtimes.json'
 import { SCREENS } from './images.ts'
 import { SORTS, type Sort } from './layout.ts'
-import { DEFAULT_WINDOW, fitsWindow, isPast, movieEnd, SCREEN_ORDER, theaterNow, type Schedule, type Screen, type Showing, type TimeWindow } from './model.ts'
+import { clock, DEFAULT_WINDOW, fitsWindow, isPast, movieEnd, SCREEN_ORDER, theaterNow, type Schedule, type Screen, type Showing, type TimeWindow } from './model.ts'
 import { mergeOrder, moveMovie, type Order } from './order.ts'
 
 const { theaters: allTheaters, movies: allMovies } = data as Schedule
@@ -139,7 +139,8 @@ export default function App() {
     const inHours = state.view === 'timeline' ? next.find((s) => fitsWindow(s, runtime, state.timeWindow)) : undefined
     const s = inHours ?? next[0] ?? all.at(-1)
     if (!s) return
-    setOpen({ s, note: inHours ? 'Next in your hours' : next[0] ? 'Next showing' : 'Last showing' })
+    const [from, to] = state.timeWindow.map((m) => clock(m).replace(':00', ''))
+    setOpen({ s, note: inHours ? `Next showing between ${from} and ${to}` : next[0] ? 'Next showing' : 'Last showing' })
     if (state.fresh.includes(id)) update({ fresh: seen(id) })
   }
   const movieClicks = (id: string) => ({

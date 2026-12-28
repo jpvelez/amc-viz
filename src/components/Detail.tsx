@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
-import { CERTIFIED_FRESH, REAL_D_LOGO, SCREENS } from '../images.ts'
+import { CERTIFIED_FRESH, poster, REAL_D_LOGO, SCREENS } from '../images.ts'
 import { clock, dayLabel, movieEnd, movieStart, percentTaken, seatsUrl, type Movie, type Showing } from '../model.ts'
-import { Still } from './Still.tsx'
 
 type Props = { s: Showing; note?: string; movie: Movie; today: string; theater: string; asOf: string; onClose: () => void }
 
-// Two halves: what the movie is, then this showing of it.
+// The whole poster, beside what the movie is and this showing of it. On a narrow screen the poster goes on top.
 export function Detail({ s, note, movie, today, theater, asOf, onClose }: Props) {
   const ref = useRef<HTMLDialogElement>(null)
+  const image = poster(movie, 640)
   useEffect(() => {
     // No close() on cleanup: it would fire onClose, and unmounting removes the dialog anyway.
     if (!ref.current?.open) ref.current?.showModal()
@@ -16,10 +16,12 @@ export function Detail({ s, note, movie, today, theater, asOf, onClose }: Props)
   return (
     <dialog ref={ref} onClose={onClose} onClick={(e) => e.target === e.currentTarget && onClose()} aria-label={movie.title}>
       <div className="detail">
-        <Still movie={movie} width={380} height={160} />
+        <div className="poster">{image ? <img src={image} alt="" /> : <span>{movie.title[0]}</span>}</div>
         <button className="close" onClick={onClose} aria-label="Close">×</button>
-        <About movie={movie} />
-        <ThisShowing s={s} note={note} movie={movie} today={today} theater={theater} asOf={asOf} />
+        <div className="info">
+          <About movie={movie} />
+          <ThisShowing s={s} note={note} movie={movie} today={today} theater={theater} asOf={asOf} />
+        </div>
       </div>
     </dialog>
   )

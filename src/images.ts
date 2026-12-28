@@ -4,6 +4,7 @@ const BASE = 'https://amc-theatres-res.cloudinary.com/image/upload'
 const LOGOS = `${BASE}/c_limit,w_256/f_auto/q_auto/v1/amc-cdn/production/2/attributes`
 
 export const still = (m: Movie, w: number, h: number) => (m.image ? `${BASE}/c_fill,w_${w},h_${h},g_face/f_auto/q_auto/${m.image}` : null)
+export const poster = (m: Movie, w: number) => (m.image ? `${BASE}/c_limit,w_${w}/f_auto/q_auto/${m.image}` : null)
 
 export const SCREENS: Record<Screen, { name: string; logo: string }> = {
   dolby: { name: 'Dolby Cinema', logo: `${LOGOS}/Dolby_SM.png` },
