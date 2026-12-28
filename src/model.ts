@@ -1,8 +1,18 @@
+import type { MouseEventHandler } from 'react'
+
 // Best first. This is also the order of rows when sorting by theater.
-export const SCREEN_ORDER = ['dolby', 'imax', 'prime', 'xl', 'laser'] as const
+// 'film' is IMAX 70mm; 'imax' is digital.
+export const SCREEN_ORDER = ['dolby', 'film', 'imax', 'prime', 'xl', 'laser'] as const
 export type Screen = (typeof SCREEN_ORDER)[number]
 
-export type Movie = { id: string; title: string; runtime: number; rating: string; image: string | null }
+export type Movie = { id: string; title: string; runtime: number; rating: string; image: string | null; about: About | null }
+
+export type Verdict = 'certified' | 'fresh' | 'rotten'
+// From AMC's page for the movie, with the score from Rotten Tomatoes. No score means there aren't enough reviews yet.
+export type About = { score: number | null; verdict: Verdict | null; reviews: string | null; genre: string | null; director: string | null; trailer: string | null; synopsis: string | null }
+
+// What clicking a movie does, the same in both views.
+export type MovieClicks = (movieId: string) => { onClick: MouseEventHandler; onContextMenu: MouseEventHandler }
 
 export type Showing = {
   id: string
@@ -10,7 +20,6 @@ export type Showing = {
   date: string // YYYY-MM-DD
   listed: number // minutes after midnight on `date`
   screen: Screen
-  is70mm: boolean
   is3D: boolean
   openCaption: boolean
   language: string | null // subtitles or dubbing, when AMC lists it

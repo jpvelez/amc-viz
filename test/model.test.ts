@@ -78,7 +78,7 @@ test('the data is complete and consistent', () => {
   const ids = new Set(movies.map((m) => m.id))
   expect(showings.every((s) => ids.has(s.movieId))).toBe(true)
   // Dolby and IMAX are one room each: every seat count agrees on its size, and it can't show two movies at once.
-  const rooms = theaters.flatMap((t) => (['dolby', 'imax', 'prime'] as const).map((screen) => t.showings.filter((s) => s.screen === screen)))
+  const rooms = theaters.flatMap((t) => [['dolby'], ['film', 'imax'], ['prime']].map((room) => t.showings.filter((s) => room.includes(s.screen))))
   expect(rooms.map((room) => [...new Set(room.flatMap((s) => s.seats?.total ?? []))])).toEqual([[117], [], [], [297], [480], [], [212], [302], []])
   for (const room of rooms) {
     for (const date of new Set(room.map((s) => s.date))) expect(fillLanes(room.filter((s) => s.date === date), end)).toHaveLength(1)

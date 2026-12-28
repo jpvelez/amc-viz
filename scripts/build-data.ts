@@ -1,6 +1,6 @@
 // Turns the text read off AMC's pages (data/*.txt) into src/data/showtimes.json.
 // Run: bun scripts/build-data.ts
-import type { Movie, Schedule, Screen, Showing, Theater } from '../src/model.ts'
+import type { Movie, Schedule, Screen, Showing, Theater, Verdict } from '../src/model.ts'
 import { THEATERS } from './theaters.ts'
 
 const NOT_A_MOVIE = 'private-theatre-rental-65421'
@@ -17,12 +17,38 @@ for (const line of (await read('seats.txt')).trim().split('\n')) {
 const images: Record<string, string> = JSON.parse(await read('images.json'))
 const captured: Record<string, string> = JSON.parse(await read('captured.json'))
 const movies = new Map<string, Movie>()
+
+const orNull = (text: string) => text || null
+const about = new Map<string, Movie['about']>()
+
+// Read from Rotten Tomatoes, because AMC only shows scores that are Certified Fresh.
+const scores = new Map((await read('scores.txt')).trim().split('\n').map((line) => [line.split('|')[0], line.split('|')]))
+function reviewsOf(id: string, day: string, amcScore: string, amcLink: string) {
+  const [, readOn, score, verdict, page] = scores.get(id) ?? []
+  if (amcScore && !(score && readOn >= day)) return { score: Number(amcScore), verdict: 'certified' as const, reviews: amcLink }
+  if (verdict && !['certified', 'fresh', 'rotten'].includes(verdict)) throw new Error(`Bad verdict for ${id}: ${verdict}`)
+  return { score: score ? Number(score) : null, verdict: (verdict || null) as Verdict | null, reviews: page ? `https://www.rottentomatoes.com/m/${page}` : null }
+}
+
+for (const line of (await read('movies.txt')).trim().split('\n')) {
+  const [id, day, score, , reviews, genre, director, trailer, synopsis] = line.split('|')
+  about.set(id, {
+    ...reviewsOf(id, day, score, reviews),
+    genre: orNull(genre),
+    director: orNull(director),
+    trailer: orNull(trailer),
+    // Some start with a notice about flashing lights or ID checks, which would use up the few lines on show.
+    synopsis: orNull(synopsis.replace(/^AMC has been advised[^.]*\. */, '').replace(/^Guests under 17.*? ID at the theatre\. */, '')),
+  })
+}
 const unknown = new Set<string>()
 
 function screenOf(kind: string, attributes: string[]): Screen {
   // 3D, captions and languages are listed as their own groups, with the screen given as an attribute.
   if (kind === 'dolbycinemaatamcprime') return 'dolby'
-  if (kind.startsWith('imax') || attributes.includes('IMAX at AMC')) return 'imax'
+  const imax = kind.startsWith('imax') || attributes.includes('IMAX at AMC')
+  if (imax) return attributes.includes('70MM at AMC') ? 'film' : 'imax'
+  if (attributes.includes('70MM at AMC')) unknown.add('70mm outside IMAX')
   if (kind === 'amcprime' || kind === 'prime3d') return 'prime'
   if (kind === 'xl' || attributes.includes('XL at AMC')) return 'xl'
   if (kind === 'laseratamc' || attributes.includes('Laser at AMC')) return 'laser'
@@ -58,7 +84,7 @@ async function readShowings(theater: string) {
     if (movieId === NOT_A_MOVIE) continue
     const [, h, m] = length?.match(/^(\d+) HR (\d+) MIN$/) ?? []
     if (!h) throw new Error(`Bad length: ${line}`)
-    movies.set(movieId, { id: movieId, title, runtime: Number(h) * 60 + Number(m), rating, image: images[movieId] ?? null })
+    movies.set(movieId, { id: movieId, title, runtime: Number(h) * 60 + Number(m), rating, image: images[movieId] ?? null, about: about.get(movieId) ?? null })
 
     for (const group of groups) {
       const match = group.match(/^([a-z0-9]+)-\d+\((.*?)\)(.*)$/)
@@ -74,7 +100,6 @@ async function readShowings(theater: string) {
           date,
           listed: minutes(time),
           screen: screenOf(kind, attributes),
-          is70mm: attributes.includes('70MM at AMC'),
           is3D: kind === 'reald3d' || kind === 'prime3d',
           openCaption: kind === 'opencaption',
           language: languageOf(kind),

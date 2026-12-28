@@ -1,6 +1,6 @@
 ---
 name: update-showtimes
-description: Refresh amc-viz's showtimes, seat counts and movie pictures from AMC's site for Magic Johnson, Lincoln Square and Empire 25. Use when the user asks to update, refresh or re-scrape the showtimes, schedule, movies or seats.
+description: Refresh amc-viz's showtimes, seat counts, movie pictures, synopses and Rotten Tomatoes scores from AMC's site for Magic Johnson, Lincoln Square and Empire 25. Use when the user asks to update, refresh or re-scrape the showtimes, schedule, movies or seats.
 ---
 
 # Update the showtimes
@@ -56,9 +56,29 @@ For each ID, about 28 per batch:
 - `navigate` to `https://www.amctheatres.com/showtimes/<id>/seats` (go straight there; without `/seats` the page redirects while you're reading it, and iframes don't work)
 - `javascript_tool`: `await eval(sessionStorage.readSeats)`
 
-Skip a showing that has started or sold out since. Then run `eval(sessionStorage.printSeats)` and run the save command again with the same `--since`. Close the tab.
+Skip a showing that has started or sold out since. Then run `eval(sessionStorage.printSeats)` and run the save command again with the same `--since`.
 
-## 4. Build and check
+## 4. Read what new movies are about
+
+The save command also lists movie pages to open: new movies, and any last read over a week ago, since scores settle after opening. For each:
+
+- `navigate` to `https://www.amctheatres.com/movies/<id>`
+- `javascript_tool`: `await eval(sessionStorage.readMovie)`
+
+Then run `eval(sessionStorage.printMovies)` and the save command again. Close the tab.
+
+### Scores
+
+AMC seems to show a Rotten Tomatoes score only when it's Certified Fresh, so read the rest from Rotten Tomatoes. For each movie where AMC had none, if it's new or was last read over a week ago:
+
+1. In a new tab, open `https://www.rottentomatoes.com/search?search=<title>` and run [read-scores.js](read-scores.js) there once.
+2. Then for each movie, `navigate` to its search page and run `await eval(sessionStorage.readScores)`.
+3. Pick the match by title, year **and cast or director**: common titles return several (Reality, Bunker, Hexed). For a Q&A or early access screening, use the movie itself.
+4. Edit `data/scores.txt`: `movie-id|day read|score|certified, fresh or rotten|page name after /m/`. Leave the score and verdict empty if there is none. Certified comes from its own field; otherwise POSITIVE is fresh and NEGATIVE is rotten.
+
+A banner may ask to accept Rotten Tomatoes' terms. Leave it for the user; the results are readable without it. The same rules as for AMC apply: one page at a time, and stop at any block.
+
+## 5. Build and check
 
 ```sh
 bun run data && bun test && bun run lint && bun run build
@@ -71,7 +91,7 @@ bun run data && bun test && bun run lint && bun run build
 
 Don't commit unless asked.
 
-## 5. Report
+## 6. Report
 
 Per theater: dates covered, showings before and after, movies that arrived or left. Also seat counts read, anything skipped or unresolved, and when the data was captured. Movies new to the user get a "New" tag in the app by themselves.
 
@@ -90,6 +110,8 @@ Per theater: dates covered, showings before and after, movies that arrived or le
 
 - `data/<theater>.txt`: showings by day, one line per movie
 - `data/seats.txt`, `data/images.json`, `data/captured.json`: seat counts, picture paths, capture times
+- `data/movies.txt`: id, day read, score, verdict, reviews link, genre, director, trailer, synopsis
+- `data/scores.txt`: Rotten Tomatoes scores AMC doesn't show
 - `scripts/save-scrape.ts`: transcript to `data/`
 - `scripts/build-data.ts` (`bun run data`): `data/` to `src/data/showtimes.json`
 - `scripts/theaters.ts`: the list of theaters

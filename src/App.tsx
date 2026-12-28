@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type MouseEvent } from 'react'
 import { Detail } from './components/Detail.tsx'
 import { Emblem } from './components/Emblem.tsx'
 import { TheaterPicker } from './components/TheaterPicker.tsx'
@@ -7,7 +7,7 @@ import { WeekGrid, type TimeMode } from './components/WeekGrid.tsx'
 import data from './data/showtimes.json'
 import { SCREENS } from './images.ts'
 import { SORTS, type Sort } from './layout.ts'
-import { DEFAULT_WINDOW, movieEnd, SCREEN_ORDER, theaterNow, type Schedule, type Screen, type Showing, type TimeWindow } from './model.ts'
+import { DEFAULT_WINDOW, fitsWindow, isPast, movieEnd, SCREEN_ORDER, theaterNow, type Schedule, type Screen, type Showing, type TimeWindow } from './model.ts'
 import { mergeOrder, moveMovie, type Order } from './order.ts'
 
 const { theaters: allTheaters, movies: allMovies } = data as Schedule
@@ -33,7 +33,7 @@ const hours: [number, number] = [
 ]
 
 // The rooms worth narrowing down to.
-const PREMIUM = ['dolby', 'imax'] as const
+const PREMIUM = ['dolby', 'film', 'imax'] as const
 
 type View = 'grid' | 'timeline'
 type Saved = Order & { theaters: string[]; knownTheaters: string[]; view: View; picks: string[]; only: Screen[]; timeMode: TimeMode; timeWindow: TimeWindow; sort: Sort }
@@ -63,7 +63,7 @@ function load(): Saved {
   }
 }
 
-const LEGEND: Record<Screen, string> = { dolby: 'Dolby Theater', imax: 'IMAX Theater', prime: 'PRIME Theater', xl: 'XL Screen', laser: 'Laser Screen' }
+const LEGEND: Record<Screen, string> = { dolby: 'Dolby Theater', film: 'IMAX 70mm', imax: 'IMAX Theater', prime: 'PRIME Theater', xl: 'XL Screen', laser: 'Laser Screen' }
 
 const TIME_MODES: { id: TimeMode; label: string }[] = [
   { id: 'listed', label: 'Listed' },
@@ -73,7 +73,7 @@ const TIME_MODES: { id: TimeMode; label: string }[] = [
 
 export default function App() {
   const [state, setState] = useState(load)
-  const [open, setOpen] = useState<Showing | null>(null)
+  const [open, setOpen] = useState<{ s: Showing; note?: string } | null>(null)
   const [now, setNow] = useState(() => theaterNow(new Date()))
 
   useEffect(() => {
@@ -110,7 +110,7 @@ export default function App() {
   )
   const listed = state.order.filter((id) => playingHere.includes(id) && (only.length === 0 || onScreen.has(id)))
   const picks = state.picks.filter((id) => listed.includes(id))
-  // Picked movies visit the front, latest first. Your own order is untouched, so they go back when unpicked.
+  // Picked movies visit the front. Your own order is untouched, so they go back when unpicked.
   const unpicked = listed.filter((id) => !picks.includes(id))
   // A new pick joins at the end of the picked ones, so the earlier picks don't move.
   const movies = [...picks, ...unpicked].map((id) => movieById.get(id)!)
@@ -126,8 +126,31 @@ export default function App() {
   const togglePick = (id: string) => update({ fresh: seen(id), picks: state.picks.includes(id) ? state.picks.filter((p) => p !== id) : [...state.picks, id] })
 
   const asOf = theaters.toSorted((a, b) => a.scrapedAt.localeCompare(b.scrapedAt))[0].asOf // the oldest, to be safe
-  const openAt = open && at.find((t) => t.showings.includes(open))
-  const shared = { days, movies, theaters, now, picks, fresh: state.fresh, onMove: move, only, onPick: togglePick, onOpen: setOpen }
+  const openAt = open && at.find((t) => t.showings.includes(open.s))
+
+  // Command-click, Control-click or right-click on a movie opens its card without picking it.
+  // The card needs a showing, so it gets the next one you could go to.
+  const peek = (id: string) => {
+    const { runtime } = movieById.get(id)!
+    const all = theaters
+      .flatMap((t) => t.showings.filter((s) => s.movieId === id && (only.length === 0 || only.includes(s.screen))))
+      .sort((a, b) => a.date.localeCompare(b.date) || a.listed - b.listed)
+    const next = all.filter((s) => !isPast(s, now))
+    const inHours = state.view === 'timeline' ? next.find((s) => fitsWindow(s, runtime, state.timeWindow)) : undefined
+    const s = inHours ?? next[0] ?? all.at(-1)
+    if (!s) return
+    setOpen({ s, note: inHours ? 'Next in your hours' : next[0] ? 'Next showing' : 'Last showing' })
+    if (state.fresh.includes(id)) update({ fresh: seen(id) })
+  }
+  const movieClicks = (id: string) => ({
+    onClick: (e: MouseEvent) => (e.metaKey || e.ctrlKey ? peek(id) : togglePick(id)),
+    onContextMenu: (e: MouseEvent) => {
+      if ((e.nativeEvent as PointerEvent).pointerType === 'touch') return // a long press is for dragging
+      e.preventDefault()
+      peek(id)
+    },
+  })
+  const shared = { days, movies, theaters, now, picks, fresh: state.fresh, onMove: move, only, movieClicks, onOpen: (s: Showing) => setOpen({ s }) }
 
   return (
     <div className="app">
@@ -144,7 +167,7 @@ export default function App() {
             ))}
           </div>
         )}
-        {/* Dolby and IMAX are one room each, so on their own there is nothing to sort. */}
+        {/* These are one room each, so on their own there is nothing to sort. */}
         {state.view === 'timeline' && only.length === 0 && (
           <div className="segmented" role="group" aria-labelledby="sort-label">
             <span id="sort-label">Sort by</span>
@@ -160,7 +183,7 @@ export default function App() {
             aria-pressed={only.includes(screen)}
             onClick={() => update({ only: only.includes(screen) ? state.only.filter((o) => o !== screen) : [...state.only, screen] })}
           >
-            {screen === 'imax' ? <Emblem screen="imax" room={64} natural /> : <img src={SCREENS[screen].logo} alt={SCREENS[screen].name} />} only
+            {screen === 'imax' ? <Emblem screen="imax" room={64} natural /> : <img className={screen} src={SCREENS[screen].logo} alt={SCREENS[screen].name} />} only
           </button>
         ))}
         {picks.length > 0 && <button className="clear" onClick={() => update({ picks: [] })}>Clear picks</button>}
@@ -180,13 +203,13 @@ export default function App() {
           )}
           {screens.map((screen) => (
             <span key={screen}>
-              <b className={`swatch ${screen}`}><Emblem screen={screen} {...(screen === 'imax' || screen === 'prime' ? { room: 50, natural: true } : { room: 24 })} /></b> {LEGEND[screen]}
+              <b className={`swatch ${screen}`}><Emblem screen={screen} {...(screen === 'imax' || screen === 'prime' ? { room: 50, natural: true } : { room: 26 })} /></b> {LEGEND[screen]}
             </span>
           ))}
         </div>
       </footer>
 
-      {open && openAt && <Detail key={open.id} s={open} movie={movieById.get(open.movieId)!} today={now.date} theater={openAt.name} asOf={openAt.asOf} onClose={() => setOpen(null)} />}
+      {open && openAt && <Detail key={open.s.id} s={open.s} note={open.note} movie={movieById.get(open.s.movieId)!} today={now.date} theater={openAt.name} asOf={openAt.asOf} onClose={() => setOpen(null)} />}
     </div>
   )
 }

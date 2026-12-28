@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { dragToReorder } from '../drag.ts'
 import { useDimensions } from '../hooks/use-dimensions.ts'
 import { useSlide } from '../hooks/use-slide.ts'
-import { barelyPosted, clock, dayLabel, isPast, movieEnd, movieStart, percentTaken, type Movie, type Now, type Screen, type Showing, type Theater } from '../model.ts'
+import { barelyPosted, clock, dayLabel, isPast, movieEnd, movieStart, percentTaken, type Movie, type MovieClicks, type Now, type Screen, type Showing, type Theater } from '../model.ts'
 import { Still } from './Still.tsx'
 
 export type TimeMode = 'listed' | 'starts' | 'ends'
@@ -17,7 +17,7 @@ type Props = {
   onMove: (movieId: string, to: number) => void
   only: Screen[]
   timeMode: TimeMode
-  onPick: (movieId: string) => void
+  movieClicks: MovieClicks
   onOpen: (s: Showing) => void
 }
 
@@ -30,7 +30,7 @@ const PARTS = [
 ]
 const partOf = (s: Showing) => PARTS.findIndex((p) => s.listed < p.until)
 
-export function WeekGrid({ days, movies, theaters, now, picks, fresh, only, timeMode, onPick, onMove, onOpen }: Props) {
+export function WeekGrid({ days, movies, theaters, now, picks, fresh, only, timeMode, movieClicks, onMove, onOpen }: Props) {
   const showings = theaters.flatMap((t) => t.showings)
   const ref = useRef<HTMLDivElement>(null)
   const { width } = useDimensions(ref)
@@ -68,7 +68,7 @@ export function WeekGrid({ days, movies, theaters, now, picks, fresh, only, time
               return (
                 <tr key={movie.id} data-slide={movie.id} data-movie={picked ? undefined : movie.id} className={picks.length > 0 && !picked ? 'dimmed' : ''}>
                   <th scope="row">
-                    <button className="movie" aria-pressed={picked} onClick={() => onPick(movie.id)} onPointerDown={(e) => dragToReorder(e, 'y', onMove)}>
+                    <button className="movie" aria-pressed={picked} {...movieClicks(movie.id)} onPointerDown={(e) => dragToReorder(e, 'y', onMove)}>
                       <Still movie={movie} width={movieWidth < 150 ? 92 : 64} height={44} />
                       <span>
                         <strong>{movie.title}</strong>
@@ -118,7 +118,7 @@ function Chip({ s, movie, mode, faded, onOpen }: { s: Showing; movie: Movie; mod
     <button
       className={`chip ${s.screen} ${tags ? 'tagged' : ''} ${s.trailers ? '' : 'on-time'} ${s.soldOut ? 'sold-out' : ''} ${faded ? 'faded' : ''}`}
       onClick={() => onOpen(s)}
-      aria-label={`${movie.title}, listed ${clock(s.listed)}, movie starts ${clock(movieStart(s))}, ends ${clock(movieEnd(s, movie.runtime))}${s.soldOut ? ', sold out' : ''}${percent === null ? '' : `, ${percent}% of seats taken`}`}
+      aria-label={`${movie.title}, ${s.screen === 'film' ? 'IMAX 70mm, ' : ''}listed ${clock(s.listed)}, movie starts ${clock(movieStart(s))}, ends ${clock(movieEnd(s, movie.runtime))}${s.soldOut ? ', sold out' : ''}${percent === null ? '' : `, ${percent}% of seats taken`}`}
     >
       {clock(minutes, false)}
       {tags && <sup>{tags}</sup>}

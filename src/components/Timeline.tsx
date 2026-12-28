@@ -5,7 +5,7 @@ import { useDimensions } from '../hooks/use-dimensions.ts'
 import { useSlide } from '../hooks/use-slide.ts'
 import { SCREENS } from '../images.ts'
 import { busiest, layoutDay, type Sort } from '../layout.ts'
-import { barelyPosted, clock, dayLabel, fitsWindow, isPast, movieEnd, movieStart, percentTaken, shortTitle, type Movie, type Now, type Screen, type Showing, type Theater, type TimeWindow } from '../model.ts'
+import { barelyPosted, clock, dayLabel, fitsWindow, isPast, movieEnd, movieStart, percentTaken, shortTitle, type Movie, type MovieClicks, type Now, type Screen, type Showing, type Theater, type TimeWindow } from '../model.ts'
 import { Emblem } from './Emblem.tsx'
 import { Still } from './Still.tsx'
 import { WindowSlider } from './WindowSlider.tsx'
@@ -23,7 +23,7 @@ type Props = {
   sort: Sort
   timeWindow: TimeWindow
   onWindow: (value: TimeWindow) => void
-  onPick: (movieId: string) => void
+  movieClicks: MovieClicks
   onOpen: (s: Showing) => void
 }
 
@@ -34,7 +34,7 @@ const GROUP_GAP = 4
 const RIGHT_GAP = 16 // room for half a slider handle
 
 export function Timeline(props: Props) {
-  const { movies, picks, fresh, onMove, onPick } = props
+  const { movies, picks, fresh, onMove, movieClicks } = props
   const ref = useRef<HTMLDivElement>(null)
   const rail = useRef<HTMLDivElement>(null)
   useSlide(rail, 'x', picks)
@@ -44,7 +44,7 @@ export function Timeline(props: Props) {
     <div className="timeline">
       <div className="rail" ref={rail} data-reorder role="group" aria-label="Movies to show">
         {movies.map((m) => (
-          <button key={m.id} data-slide={m.id} data-movie={picks.includes(m.id) ? undefined : m.id} className="movie" aria-pressed={picks.includes(m.id)} onClick={() => onPick(m.id)} onPointerDown={(e) => dragToReorder(e, 'x', onMove)}>
+          <button key={m.id} data-slide={m.id} data-movie={picks.includes(m.id) ? undefined : m.id} className="movie" aria-pressed={picks.includes(m.id)} {...movieClicks(m.id)} onPointerDown={(e) => dragToReorder(e, 'x', onMove)}>
             <Still movie={m} width={48} height={34} />
             <strong>{m.title}</strong>
             {fresh.includes(m.id) && <em className="new">New</em>}

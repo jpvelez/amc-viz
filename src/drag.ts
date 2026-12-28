@@ -13,7 +13,7 @@ window.addEventListener('touchmove', () => {}, { passive: false })
 export function dragToReorder(down: ReactPointerEvent<HTMLElement>, axis: 'x' | 'y', onDrop: (id: string, to: number) => void) {
   const item = down.currentTarget.closest<HTMLElement>('[data-movie]')
   const list = item?.closest<HTMLElement>('[data-reorder]')
-  if (!item || !list || down.button !== 0 || !down.isPrimary) return
+  if (!item || !list || down.button !== 0 || !down.isPrimary || down.metaKey || down.ctrlKey) return
 
   const touch = down.pointerType !== 'mouse'
   const scrollKey = axis === 'x' ? 'scrollLeft' : 'scrollTop'

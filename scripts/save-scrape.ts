@@ -51,6 +51,7 @@ async function readResults(path: string): Promise<Result[]> {
 }
 
 const DAY = /^# (amc-[a-z0-9-]+) (\d{4}-\d\d-\d\d) n(\d+)(?:\n|$)/
+const MOVIES = /^# movies n(\d+)\n/
 
 async function findResults() {
   if (args.transcript) return readResults(args.transcript)
@@ -60,15 +61,16 @@ async function findResults() {
     const path = join(projects, name)
     if ((await stat(path)).mtimeMs < since) continue
     const results = await readResults(path)
-    if (results.some((r) => DAY.test(r.parts.join('')))) found.push({ path, results })
+    if (results.some((r) => DAY.test(r.parts.join('')) || MOVIES.test(r.parts.join('')))) found.push({ path, results })
   }
-  if (found.length !== 1) throw new Error(`Found ${found.length} transcripts with schedule pages since then. Pass --transcript.\n${found.map((f) => f.path).join('\n')}`)
+  if (found.length !== 1) throw new Error(`Found ${found.length} transcripts with AMC pages since then. Pass --transcript.\n${found.map((f) => f.path).join('\n')}`)
   return found[0].results
 }
 
 const days = new Map<string, { at: string; rows: string[] }>() // "slug date"; a repeated page replaces the earlier read
 const seats = new Map<string, string>()
 const images: Record<string, string> = JSON.parse(await readOld('images.json', '{}'))
+const movies = new Map<string, string>() // what each movie is about, with the day it was read
 const problems: string[] = []
 
 for (const { at, parts } of await findResults()) {
@@ -81,6 +83,13 @@ for (const { at, parts } of await findResults()) {
     days.delete(`${slug} ${date}`)
     if (got !== Number(count) || /\[(BLOCKED|TRUNCATED)|none@/.test(body)) problems.push(`${slug} ${date}: page had ${count} showings, read ${got}. Read that page again.`)
     else days.set(`${slug} ${date}`, { at, rows: body.split('\n').filter(Boolean) })
+    continue
+  }
+  const list = text.match(MOVIES)
+  if (list) {
+    const rows = text.split('\n').slice(1)
+    if (rows.length !== Number(list[1]) || rows.some((r) => r.split('|').length !== 8)) throw new Error('The movie list is damaged. Run printMovies again.')
+    for (const row of rows) movies.set(row.split('|')[0], row.replace('|', `|${at.slice(0, 10)}|`))
     continue
   }
   for (const [, id, taken, total] of text.matchAll(/(\d{6,}):(\d+)\/(\d+)/g)) if (Number(total) > 0) seats.set(id, `${taken}/${total}`)
@@ -142,7 +151,7 @@ for (const { id, slug, name } of THEATERS) {
     }
   }
 }
-if (refreshed.size === 0) throw new Error('No schedule pages found since then')
+if (refreshed.size === 0 && movies.size === 0) throw new Error('No schedule or movie pages found since then')
 
 // Seat counts are shown "as of" the theater's capture time, so a refreshed theater drops its old ones.
 const idsIn = (id: string) => new Set([...files.get(id)!.matchAll(/(\d+)@/g)].map((m) => m[1]))
@@ -161,6 +170,16 @@ for (const id of refreshed) await Bun.write(join(out, `${id}.txt`), files.get(id
 await Bun.write(join(out, 'seats.txt'), `${lines.join('\n')}\n`)
 await Bun.write(join(out, 'images.json'), `${JSON.stringify(images, null, 1)}\n`)
 await Bun.write(join(out, 'captured.json'), `${JSON.stringify(captured, null, 1)}\n`)
+
+// Movies that have left are dropped. Ones read over a week ago are read again, since scores settle after opening.
+const playing = new Set([...files.values()].flatMap((text) => [...text.matchAll(/^([a-z0-9-]+-\d+)\|/gm)].map((m) => m[1])))
+playing.delete('private-theatre-rental-65421')
+const about = new Map((await readOld('movies.txt', '')).split('\n').filter(Boolean).map((row) => [row.split('|')[0], row]))
+for (const [id, row] of movies) about.set(id, row)
+await Bun.write(join(out, 'movies.txt'), `${[...about.values()].filter((row) => playing.has(row.split('|')[0])).join('\n')}\n`)
+const weekAgo = new Date(since - 7 * 86_400_000).toISOString().slice(0, 10)
+const unread = [...playing].filter((id) => (about.get(id)?.split('|')[1] ?? '') < weekAgo)
+console.log(unread.length ? `${unread.length} movie pages to open:\n${unread.join(' ')}` : 'No movie pages left to open')
 
 console.log(`${lines.length} seat counts saved`)
 const left = seatPages.filter((id) => !seats.has(id))

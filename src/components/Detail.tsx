@@ -1,48 +1,108 @@
-import { useEffect, useRef } from 'react'
-import { IMAX_70MM_LOGO, REAL_D_LOGO, SCREENS } from '../images.ts'
-import { clock, dayLabel, movieEnd, movieStart, percentTaken, seatsUrl, TRAILER_MINUTES, type Movie, type Showing } from '../model.ts'
+import { useEffect, useRef, useState } from 'react'
+import { CERTIFIED_FRESH, REAL_D_LOGO, SCREENS } from '../images.ts'
+import { clock, dayLabel, movieEnd, movieStart, percentTaken, seatsUrl, type Movie, type Showing } from '../model.ts'
 import { Still } from './Still.tsx'
 
-export function Detail({ s, movie, today, theater, asOf, onClose }: { s: Showing; movie: Movie; today: string; theater: string; asOf: string; onClose: () => void }) {
+type Props = { s: Showing; note?: string; movie: Movie; today: string; theater: string; asOf: string; onClose: () => void }
+
+// Two halves: what the movie is, then this showing of it.
+export function Detail({ s, note, movie, today, theater, asOf, onClose }: Props) {
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => {
     // No close() on cleanup: it would fire onClose, and unmounting removes the dialog anyway.
     if (!ref.current?.open) ref.current?.showModal()
   }, [])
 
-  const day = dayLabel(s.date, today)
-  const percent = percentTaken(s)
   return (
     <dialog ref={ref} onClose={onClose} onClick={(e) => e.target === e.currentTarget && onClose()} aria-label={movie.title}>
       <div className="detail">
-        <Still movie={movie} width={360} height={170} />
+        <Still movie={movie} width={380} height={160} />
         <button className="close" onClick={onClose} aria-label="Close">×</button>
-        <h2>{movie.title}</h2>
-        <p className="sub">{theater} · {day.name}, {day.date} · {movie.rating}</p>
-        <dl>
-          <div><dt>Listed</dt><dd>{clock(s.listed)}</dd></div>
-          <div className="key"><dt>Movie starts</dt><dd>{clock(movieStart(s))}</dd></div>
-          <div><dt>Ends</dt><dd>{clock(movieEnd(s, movie.runtime))}</dd></div>
-        </dl>
-        <p className="sub">{s.trailers ? `Allows ${TRAILER_MINUTES} minutes of trailers.` : 'AMC lists no trailers for this one, so it starts on time.'}</p>
-        <p className="logos">
-          <img src={s.is70mm ? IMAX_70MM_LOGO : SCREENS[s.screen].logo} alt={s.is70mm ? 'IMAX 70mm' : SCREENS[s.screen].name} />
-          {s.is3D && <img className="reald" src={REAL_D_LOGO} alt="RealD 3D" />}
-          {s.openCaption && <span className="tag">Open captions</span>}
-          {s.language && <span className="tag">{s.language}</span>}
-        </p>
-        {s.soldOut ? (
-          <p className="seats"><strong>Sold out</strong> as of {asOf}</p>
-        ) : s.seats ? (
-          <div className="seats">
-            <span className="meter"><i style={{ width: `${percent}%` }} /></span>
-            {percent}% of seats taken ({s.seats.taken} of {s.seats.total}), as of {asOf}
-          </div>
-        ) : (
-          <p className="sub">Seat count not collected for this showing.</p>
-        )}
-        <a className="book" href={seatsUrl(s)} target="_blank" rel="noreferrer">{s.soldOut ? 'Check on AMC' : 'See seats and reserve'} ↗</a>
+        <About movie={movie} />
+        <ThisShowing s={s} note={note} movie={movie} today={today} theater={theater} asOf={asOf} />
       </div>
     </dialog>
+  )
+}
+
+function About({ movie }: { movie: Movie }) {
+  const [all, setAll] = useState(false)
+  const { score, verdict, reviews, genre, director, trailer, synopsis } = movie.about ?? {}
+  // Special screenings aren't listed under their full names.
+  const name = encodeURIComponent(movie.title.replace(/ (Special Q&A|Early Access).*/, ''))
+  const length = `${Math.floor(movie.runtime / 60)}h ${movie.runtime % 60}m`.replace(' 0m', '')
+  return (
+    <section className="about">
+      <h2>{movie.title}</h2>
+      <p className="facts">{[genre, length, movie.rating].filter(Boolean).map((fact) => <span key={fact}>{fact}</span>)}</p>
+      <p className="links">
+        <a href={reviews ?? `https://www.rottentomatoes.com/search?search=${name}`} target="_blank" rel="noreferrer" aria-label={`Rotten Tomatoes: ${score == null ? 'no score yet' : `${score}%, ${{ certified: 'Certified Fresh', fresh: 'Fresh', rotten: 'Rotten' }[verdict!]}`}`}>
+          {verdict === 'certified' ? <img src={CERTIFIED_FRESH} alt="" /> : verdict === 'rotten' ? <Splat /> : <Tomato gray={score == null} />}
+          {score == null ? <span className="none">No score yet</span> : <strong>{score}%</strong>}
+        </a>
+        <a href={trailer ?? `https://www.youtube.com/results?search_query=${name}%20trailer`} target="_blank" rel="noreferrer">
+          <svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" fill="currentColor" /></svg>
+          Trailer
+        </a>
+      </p>
+      {synopsis && <button className={`synopsis ${all ? 'all' : ''}`} aria-expanded={all} onClick={() => setAll(!all)}>{synopsis}</button>}
+      {director && <p className="director">Directed by <span>{director}</span></p>}
+    </section>
+  )
+}
+
+function Tomato({ gray }: { gray: boolean }) {
+  return (
+    <svg className="verdict" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 6C5 3.500 1.500 8 1.500 13c0 5.500 4.500 9.500 10.500 9.500S22.500 18.500 22.500 13C22.500 8 19 3.500 12 6Z" fill={gray ? '#6b7080' : '#fa320a'} />
+      <path d="M12 7.500C10 9.500 7.500 9.500 6 8.800 7.500 8 8 7 8.200 6 7 5.700 6 5.200 5.300 4.300c2-.5 4-.3 5.400.7L11.500 1.500l2 .5-.8 3c1.800-1 4-1 5.800 0-.9.8-1.900 1.200-3 1.300.3 1.200 1 2 2 2.700-2 .5-4 .2-5.500-1.500Z" fill={gray ? '#9298a6' : '#0ac855'} />
+    </svg>
+  )
+}
+
+function Splat() {
+  return (
+    <svg className="verdict" width="22" height="22" viewBox="-12 -12 24 24" aria-hidden="true">
+      <g fill="#0ac855">
+        <circle r="5.500" />
+        {[8, 55, 98, 150, 200, 246, 300].map((angle, i) => (
+          <path key={angle} transform={`rotate(${angle}) scale(${i % 2 ? 0.92 : 1.05})`} d="M-2.500 0C-1.500-4-1.800-6-2.600-8.500A2.700 2.700 0 1 1 2.600-8.500C1.800-6 1.500-4 2.500 0Z" />
+        ))}
+      </g>
+    </svg>
+  )
+}
+
+function ThisShowing({ s, note, movie, today, theater, asOf }: Omit<Props, 'onClose'>) {
+  const day = dayLabel(s.date, today)
+  const percent = percentTaken(s)
+  return (
+    <section className="showing">
+      {note && <p className="note">{note}</p>}
+      <header>
+        <h3>{theater}<small>{day.name}, {day.date}</small></h3>
+        <img src={SCREENS[s.screen].logo} alt={SCREENS[s.screen].name} />
+      </header>
+      {(s.is3D || s.openCaption || s.language) && (
+        <p className="tags">
+          {s.is3D && <img src={REAL_D_LOGO} alt="RealD 3D" />}
+          {s.openCaption && <span>Open captions</span>}
+          {s.language && <span>{s.language}</span>}
+        </p>
+      )}
+      {/* The same bar as on the timeline, with its times written out. */}
+      <dl className={s.trailers ? '' : 'on-time'}>
+        {s.trailers && <div style={{ '--fill': `var(--${s.screen}-pale)` } as React.CSSProperties}><dt>Listed</dt><dd>{clock(s.listed)}</dd></div>}
+        <div className="start" style={{ '--fill': `var(--${s.screen})` } as React.CSSProperties}><dt>{s.trailers ? 'Movie starts' : 'Starts on time'}</dt><dd>{clock(movieStart(s))}</dd></div>
+        <div className="end"><dt>Ends</dt><dd>{clock(movieEnd(s, movie.runtime))}</dd></div>
+      </dl>
+      {!s.soldOut && s.seats && (
+        <div className="seats">
+          <span className="meter"><i style={{ width: `${percent}%` }} /></span>
+          <strong>{percent}% full</strong> <span>as of {asOf}</span>
+        </div>
+      )}
+      <a className="book" href={seatsUrl(s)} target="_blank" rel="noreferrer">{s.soldOut ? 'Sold out · check on AMC' : 'See seats and reserve'} ↗</a>
+    </section>
   )
 }

@@ -11,6 +11,7 @@ const EMBLEMS = {
 }
 
 export function Emblem({ screen, room, natural = false }: { screen: Screen; room: number; natural?: boolean }) {
+  if (screen === 'film') return <FilmIcon width={Math.min(room, 26)} />
   if (screen === 'laser') return <LaserIcon width={Math.min(room, 18)} />
   const { file, x, w, h, ...draw } = EMBLEMS[screen]
   // `natural` fills the room at the logo's own proportions.
@@ -29,6 +30,15 @@ export function Emblem({ screen, room, natural = false }: { screen: Screen; room
         backgroundPositionX: (-x * width) / w,
       }}
     />
+  )
+}
+
+// IMAX on 70mm film. AMC's logo for it is too detailed for this size, so it's just the number.
+function FilmIcon({ width }: { width: number }) {
+  return (
+    <svg className="emblem" width={width} height={width * 0.45} viewBox="0 0 40 18" role="img" aria-label="IMAX 70mm">
+      <text x="0" y="16" textLength="40" lengthAdjust="spacingAndGlyphs" fill="#fff" fontSize="20" fontWeight="800">70mm</text>
+    </svg>
   )
 }
 
