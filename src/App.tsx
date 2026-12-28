@@ -1,4 +1,4 @@
-import { useEffect, useState, type MouseEvent } from 'react'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { Detail } from './components/Detail.tsx'
 import { Emblem } from './components/Emblem.tsx'
 import { TheaterPicker } from './components/TheaterPicker.tsx'
@@ -6,8 +6,9 @@ import { Timeline } from './components/Timeline.tsx'
 import { WeekGrid, type TimeMode } from './components/WeekGrid.tsx'
 import data from './data/showtimes.json'
 import { SCREENS } from './images.ts'
-import { SORTS, type Sort } from './layout.ts'
-import { clock, DEFAULT_WINDOW, fitsWindow, isPast, movieEnd, SCREEN_ORDER, theaterNow, type Schedule, type Screen, type Showing, type TimeWindow } from './model.ts'
+import { SORTS } from './layout.ts'
+import { fromQuery, LINK_DEFAULTS, toQuery, type Linked } from './link.ts'
+import { clock, fitsWindow, isPast, movieEnd, SCREEN_ORDER, theaterNow, type Schedule, type Screen, type Showing } from './model.ts'
 import { mergeOrder, moveMovie, type Order } from './order.ts'
 
 const { theaters: allTheaters, movies: allMovies } = data as Schedule
@@ -35,12 +36,22 @@ const hours: [number, number] = [
 // The rooms worth narrowing down to.
 const PREMIUM = ['dolby', 'film', 'imax'] as const
 
-type View = 'grid' | 'timeline'
-type Saved = Order & { theaters: string[]; knownTheaters: string[]; view: View; picks: string[]; only: Screen[]; timeMode: TimeMode; timeWindow: TimeWindow; sort: Sort }
+type Saved = Order & Linked & { knownTheaters: string[] }
 
-const DEFAULTS: Saved = { theaters: [at[0].id], knownTheaters: at.map((t) => t.id), order: [], fresh: [], view: 'timeline', picks: [], only: [], timeMode: 'listed', timeWindow: DEFAULT_WINDOW, sort: 'movie' }
+const DEFAULTS: Saved = { ...LINK_DEFAULTS, theaters: [at[0].id], knownTheaters: at.map((t) => t.id), order: [], fresh: [] }
 
-function load(): Saved {
+const readLink = () => {
+  const showing = new URLSearchParams(location.search).get('showing')
+  return {
+    link: fromQuery(location.search, { theaters: DEFAULTS.knownTheaters, movies: playing, hours }),
+    showing: everyShowing.find((s) => s.id === showing),
+  }
+}
+
+// Where you are, as opposed to how you've adjusted it. Back returns to the last place and leaves adjustments alone.
+const placeOf = (s: Pick<Linked, 'theaters' | 'view'>, showing?: string) => [s.theaters.join(), s.view, showing].join('|')
+
+function load(): { state: Saved; linked: boolean; showing?: Showing } {
   let saved = DEFAULTS
   try {
     const { dolbyOnly, theater, ...stored } = JSON.parse(localStorage.getItem('amc-viz') ?? '{}')
@@ -50,17 +61,18 @@ function load(): Saved {
   } catch {
     // Storage blocked or unreadable: start from the defaults.
   }
-  const view = new URLSearchParams(location.search).get('view')
+  const { link, showing } = readLink()
   const couldBeNew = (id: string) => at.some((t) => saved.knownTheaters.includes(t.id) && t.playing.includes(id))
   const selected = saved.theaters.filter((id) => at.some((t) => t.id === id))
-  return {
+  const state = {
     ...saved,
     ...mergeOrder(playing, saved, couldBeNew),
     knownTheaters: DEFAULTS.knownTheaters,
     theaters: selected.length > 0 ? selected : DEFAULTS.theaters,
     picks: saved.picks.filter((id) => movieById.has(id)),
-    view: view === 'grid' || view === 'timeline' ? view : saved.view,
+    ...link,
   }
+  return { state, linked: Boolean(link.theaters), showing }
 }
 
 const LEGEND: Record<Screen, string> = { dolby: 'Dolby Theater', film: 'IMAX 70mm', imax: 'IMAX Theater', prime: 'PRIME Theater', xl: 'XL Screen', laser: 'Laser Screen' }
@@ -72,8 +84,9 @@ const TIME_MODES: { id: TimeMode; label: string }[] = [
 ]
 
 export default function App() {
-  const [state, setState] = useState(load)
-  const [open, setOpen] = useState<{ s: Showing; note?: string } | null>(null)
+  const [first] = useState(load)
+  const [state, setState] = useState(first.state)
+  const [open, setOpen] = useState<{ s: Showing; note?: string } | null>(first.showing ? { s: first.showing } : null)
   const [now, setNow] = useState(() => theaterNow(new Date()))
 
   useEffect(() => {
@@ -82,19 +95,54 @@ export default function App() {
   }, [])
 
   useEffect(() => {
+    // Just looking at someone's link shouldn't replace your own saved picks. Changing something does.
+    if (first.linked && state === first.state) return
     try {
       localStorage.setItem('amc-viz', JSON.stringify(state))
     } catch {
       // Not remembered, still works.
     }
-  }, [state])
+  }, [first, state])
 
-  const update = (change: Partial<Saved>) => {
-    const next = { ...state, ...change }
-    setState(next)
-    // Only when it changes: Safari blocks rapid history updates, which dragging the slider would cause.
-    if (next.view !== state.view) history.replaceState(null, '', `?view=${next.view}`)
+  // The address always leads back to what's on screen, so it can be copied and shared.
+  const query = toQuery(state, open?.s.id)
+  const place = placeOf(state, open?.s.id)
+  const last = useRef({ query, place })
+  useEffect(() => {
+    const from = last.current
+    last.current = { query, place }
+    if (place !== from.place) {
+      history.replaceState(history.state, '', from.query) // in case it was still waiting below
+      history.pushState({ card: Boolean(open) }, '', query)
+      return
+    }
+    // After a pause, because Safari blocks rapid history updates, which dragging the slider would cause.
+    const timer = setTimeout(() => history.replaceState(history.state, '', query), 200)
+    return () => clearTimeout(timer)
+  }, [query, place, open])
+
+  useEffect(() => {
+    const onBack = () => {
+      const { link: { theaters, view }, showing } = readLink()
+      if (!theaters || !view) return
+      last.current.place = placeOf({ theaters, view }, showing?.id) // already in the history, so not a new step
+      setState((s) => (placeOf(s) === placeOf({ theaters, view }) ? s : { ...s, theaters, view }))
+      setOpen((o) => (o?.s === showing ? o : showing ? { s: showing } : null))
+    }
+    addEventListener('popstate', onBack)
+    return () => removeEventListener('popstate', onBack)
+  }, [])
+
+  // Closing a card is the same as going back from it, unless the page was opened on it by a link.
+  const closeCard = () => {
+    if (history.state?.card) {
+      last.current.place = placeOf(state)
+      history.back()
+    }
+    setOpen(null)
   }
+
+  const update = (change: Partial<Saved>) => setState({ ...state, ...change })
   const theaters = at.filter((t) => state.theaters.includes(t.id))
   const playingHere = playing.filter((id) => theaters.some((t) => t.playing.includes(id)))
   const screens = SCREEN_ORDER.filter((screen) => theaters.some((t) => t.screens.includes(screen)))
@@ -210,7 +258,7 @@ export default function App() {
         </div>
       </footer>
 
-      {open && openAt && <Detail key={open.s.id} s={open.s} note={open.note} movie={movieById.get(open.s.movieId)!} today={now.date} theater={openAt.name} asOf={openAt.asOf} onClose={() => setOpen(null)} />}
+      {open && openAt && <Detail key={open.s.id} s={open.s} note={open.note} movie={movieById.get(open.s.movieId)!} today={now.date} theater={openAt.name} asOf={openAt.asOf} onClose={closeCard} />}
     </div>
   )
 }

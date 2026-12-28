@@ -15,6 +15,8 @@ bun run lint
 
 Drag movies into the order you like in either view (press and hold first on a touch screen). Picked movies line up at the front, in the order you picked them, until you unpick them. The Dolby, 70mm and IMAX buttons also narrow the list to movies on those screens, and ignore picks that aren't. The order, your picks and the view are remembered per device. Movies that weren't there on your last visit go first with a "New" tag until you tap or move them; ones that leave keep their place in case they return.
 
+The address bar always holds a link to what you're looking at: theaters, view, picked movies, screens, hours, sort and the open card. Opening a link doesn't replace what your device remembers until you change something. Your own movie order isn't part of it. Back closes the card and undoes switching views or theaters, but leaves picks, filters, hours and sort as they are.
+
 The title is a menu: tap a theater to switch to it, or "Compare" to show several at once. When comparing, the timeline gives each theater its own band in every day and leaves out showings outside your hours.
 
 Tap a showing for its real start and end, a synopsis, and links to Rotten Tomatoes and the trailer. Scores come from Rotten Tomatoes, since AMC only shows good ones. To open a movie's card without picking it, Command-click it (Control-click and right-click work too); the card shows its next showing.
