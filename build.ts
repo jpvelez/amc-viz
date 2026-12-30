@@ -15,4 +15,6 @@ if (!result.success) {
   for (const log of result.logs) console.error(log)
   process.exit(1)
 }
+// Link previews need an address that doesn't change with every build.
+await Bun.write('./dist/preview.png', Bun.file('./brand/preview.png'))
 for (const output of result.outputs) console.log(output.path.replace(`${process.cwd()}/`, ''), `${(output.size / 1024).toFixed(1)} kB`)

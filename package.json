@@ -8,6 +8,7 @@
     "build": "bun check && bun build.ts",
     "serve": "bun scripts/serve.ts",
     "data": "bun scripts/build-data.ts",
+    "brand": "bun brand/render.ts",
     "lint": "oxlint"
   },
   "dependencies": {

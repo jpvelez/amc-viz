@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- The picture shown when a link is shared: 1200 x 630. `bun run brand` turns it into preview.png. -->
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1200px; height: 630px; padding: 80px 64px 0; overflow: hidden; color: #f1f2f5; font-family: 'Avenir Next', sans-serif;
+    background: radial-gradient(900px 520px at 72% 62%, #2c2468, transparent), #0d0f14; }
+  h1 { font-size: 124px; font-weight: 800; letter-spacing: -2px; line-height: 1.05; white-space: nowrap; }
+  .bar { display: flex; height: 184px; margin-top: 62px; border-radius: 24px; overflow: hidden; box-shadow: 0 0 110px rgb(130 80 235 / 0.5); }
+  .trailers { display: grid; place-items: center; width: 268px; background: #211e63; color: #8a86cf; font-size: 46px; font-weight: 600; text-decoration: line-through; text-decoration-thickness: 5px; }
+  .movie { flex: 1; display: flex; align-items: center; gap: 28px; padding-left: 40px; background: linear-gradient(100deg, #4540c4, #9250ea); font-size: 82px; font-weight: 800; letter-spacing: -2px; }
+  .movie svg { width: 84px; }
+  .times { position: relative; margin-top: 26px; font-size: 54px; font-weight: 600; color: #858b9c; font-variant-numeric: tabular-nums; }
+  .times b { position: absolute; left: 268px; color: #fff; font-weight: 800; }
+  .times i { position: absolute; right: 0; font-style: normal; }
+</style>
+<h1>Skip the Trailers</h1>
+<div class="bar">
+  <div class="trailers">trailers</div>
+  <div class="movie"><svg viewBox="14 13 40 38"><path d="M17 16.500L42 32L17 47.500Z" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><rect x="45" y="14" width="8" height="36" rx="3" fill="#fff"/></svg>the movie</div>
+</div>
+<div class="times"><b>7:25</b><i>9:56</i>7:00</div>

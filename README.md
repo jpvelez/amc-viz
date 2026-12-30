@@ -1,4 +1,6 @@
-# amc-viz
+# Skip the Trailers
+
+Live at [skipthetrailers.com](https://skipthetrailers.com).
 
 What's playing at three AMC theaters (Magic Johnson Harlem 9, Lincoln Square 13 and Empire 25), when each movie really starts and ends, and what's in the Dolby Cinema. Two prototype views of the same data:
 
@@ -34,6 +36,10 @@ A snapshot read from AMC's site, not a live feed: the app's footer and `data/cap
 Movies are assumed to start 25 minutes after the listed time (`TRAILER_MINUTES` in `src/model.ts`), except showings AMC marks "No Trailers".
 
 Movie stills and format logos load from AMC's image host, so they need an internet connection.
+
+## Icon and link preview
+
+Drawn from `brand/icon.svg` and `brand/preview.html`. `bun run brand` turns them into the PNGs, which are checked in.
 
 ## Charts
 
