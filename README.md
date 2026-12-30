@@ -4,7 +4,7 @@ Live at [skipthetrailers.com](https://skipthetrailers.com).
 
 What's playing at three AMC theaters (Magic Johnson Harlem 9, Lincoln Square 13 and Empire 25), when each movie really starts and ends, and what's in the Dolby Cinema. Two prototype views of the same data:
 
-- **Week** (`?view=grid`): movies down the side, days across, times grouped by part of day.
+- **Table** (`?view=grid`): movies down the side, days across, times grouped by part of day. Tap a part, like 5–9, to show only that on every day, which fits about three weeks on a laptop. Tap it again for the whole day.
 - **Timeline** (`?view=timeline`): days stacked on one clock axis. Shows every movie, brightest for those that fit your free hours (5 to 11pm unless you move the slider).
 
 ```sh
@@ -17,13 +17,15 @@ bun run lint
 
 Drag movies into the order you like in either view (press and hold first on a touch screen). Picked movies line up at the front, in the order you picked them, until you unpick them. The Dolby, 70mm and IMAX buttons also narrow the list to movies on those screens, and ignore picks that aren't. The order, your picks and the view are remembered per device. Movies that weren't there on your last visit go first with a "New" tag until you tap or move them; ones that leave keep their place in case they return.
 
-The address bar always holds a link to what you're looking at: theaters, view, picked movies, screens, hours, sort and the open card. Opening a link doesn't replace what your device remembers until you change something. Your own movie order isn't part of it. Back closes the card and undoes switching views or theaters, but leaves picks, filters, hours and sort as they are.
+The address bar always holds a link to what you're looking at: theaters, view, picked movies, screens, hours, part of the day, sort and the open card. Opening a link doesn't replace what your device remembers until you change something. Your own movie order isn't part of it. Back closes the card and undoes switching views or theaters, but leaves picks, filters, hours and sort as they are.
 
-The title is a menu: tap a theater to switch to it, or "Compare" to show several at once. When comparing, the timeline gives each theater its own band in every day.
+The title is a menu: tap a theater to switch to it, or "Compare" to show several at once. When comparing, the timeline gives each theater its own band in every day, with its name in view as you scroll, and the table view gives each one a band in every movie.
 
 Tap a showing for its real start and end, a synopsis, and links to Rotten Tomatoes and the trailer. Scores come from Rotten Tomatoes, since AMC only shows good ones. To open a movie's card without picking it, Command-click it (Control-click and right-click work too); the card shows its next showing.
 
 "Not interested" on a movie's card, or Option-clicking (Alt-clicking) it in the list, or dragging it out of the list, hides it from both views, along with its Q&As and early access screenings. The movie list ends with a count of what's hidden; open that and tap a movie to bring it back to its old place. Movies that have left theaters drop off that list but stay hidden if they return. A link that picks a movie you've hidden shows it for that visit.
+
+Movies that haven't started have their first day on the picture, and an arrow pointing to it in the table view. That's the first showing at the theaters you've picked, so it could be playing elsewhere already.
 
 IMAX 70mm film has its own color, label and button. The IMAX button means digital IMAX; press both for all of it.
 

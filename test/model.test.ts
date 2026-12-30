@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 import data from '../src/data/showtimes.json'
 import { fillLanes, layoutDay } from '../src/layout.ts'
-import { barelyPosted, clock, DEFAULT_WINDOW, fitsWindow, isPast, movieEnd, movieStart, shortTitle, theaterNow, type Schedule, type Showing } from '../src/model.ts'
+import { barelyPosted, clock, DEFAULT_WINDOW, fitsWindow, isPast, movieEnd, movieStart, notStarted, shortTitle, theaterNow, type Schedule, type Showing } from '../src/model.ts'
 
 const { theaters, movies } = data as Schedule
 const showings = theaters.flatMap((t) => t.showings)
@@ -91,4 +91,11 @@ test('only the thin days at the end count as barely posted', () => {
   expect(barelyPosted(empire.showings, '2027-01-12')).toBe(true)
   expect(barelyPosted(harlem.showings, '2027-01-02')).toBe(false)
   expect(barelyPosted(harlem.showings, '2027-01-13')).toBe(true)
+})
+
+test('a movie has not started if its first showing is two or more days away', () => {
+  const days = ['2027-01-01', '2027-01-02', '2027-01-03', '2027-01-04']
+  const on = (movieId: string, date: string) => ({ movieId, date }) as Showing
+  const list = [on('later', '2027-01-04'), on('later', '2027-01-03'), on('playing', '2027-01-01'), on('playing', '2027-01-04'), on('tomorrow', '2027-01-02'), on('gone', '2026-12-30')]
+  expect([...notStarted(list, days)]).toEqual([['later', 2]])
 })

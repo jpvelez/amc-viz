@@ -255,7 +255,7 @@ export default function App() {
       <header>
         <TheaterPicker theaters={at} selected={state.theaters} onChange={(theaters) => update({ theaters })} />
         <div className="segmented" role="group" aria-label="View">
-          <button aria-pressed={state.view === 'grid'} onClick={() => update({ view: 'grid' })}>Week</button>
+          <button aria-pressed={state.view === 'grid'} onClick={() => update({ view: 'grid' })}>Table</button>
           <button aria-pressed={state.view === 'timeline'} onClick={() => update({ view: 'timeline' })}>Timeline</button>
         </div>
         {state.view === 'grid' && (
@@ -287,7 +287,7 @@ export default function App() {
         {picks.length > 0 && <button className="clear" onClick={() => update({ picks: [] })}>Clear picks</button>}
       </header>
 
-      {state.view === 'grid' ? <WeekGrid key={state.theaters.join()} {...shared} timeMode={state.timeMode} /> : <Timeline key={state.theaters.join()} {...shared} hours={hours} sort={sort} timeWindow={state.timeWindow} onWindow={(timeWindow) => update({ timeWindow })} />}
+      {state.view === 'grid' ? <WeekGrid key={state.theaters.join()} {...shared} timeMode={state.timeMode} part={state.part} onPart={(part) => update({ part })} /> : <Timeline key={state.theaters.join()} {...shared} hours={hours} sort={sort} timeWindow={state.timeWindow} onWindow={(timeWindow) => update({ timeWindow })} />}
 
       <footer>
         {state.view === 'timeline' && <span className="key-bar"><i>Trailers</i><b>Movie</b></span>}
@@ -297,11 +297,15 @@ export default function App() {
             <>
               <span><sup>3D</sup> RealD 3D</span>
               <span><sup>CC</sup> Open captions</span>
+              <span><b className="chip sample seats">7:00<i><b style={{ width: '60%' }} /></i></b> Seats taken</span>
             </>
           )}
           {screens.map((screen) => (
             <span key={screen}>
-              <b className={`swatch ${screen}`}><Emblem screen={screen} {...(screen === 'imax' || screen === 'prime' ? { room: 50, natural: true } : { room: 26 })} /></b> {LEGEND[screen]}
+              {/* The table has no logos, so there it's a time, colored as it would be. */}
+              {state.view === 'grid'
+                ? <b className={`chip sample ${screen}`}>7:00</b>
+                : <b className={`swatch ${screen}`}><Emblem screen={screen} {...(screen === 'imax' || screen === 'prime' ? { room: 50, natural: true } : { room: 26 })} /></b>} {LEGEND[screen]}
             </span>
           ))}
         </div>

@@ -1,12 +1,13 @@
 import type { TimeMode } from './components/WeekGrid.tsx'
 import { SORTS, type Sort } from './layout.ts'
+import { PART_IDS, type Part } from './parts.ts'
 import { DEFAULT_WINDOW, SCREEN_ORDER, type Screen, type TimeWindow } from './model.ts'
 
 export type View = 'grid' | 'timeline'
 // The part of the state that a link carries. Your movie order and "New" tags stay on your device.
-export type Linked = { theaters: string[]; view: View; picks: string[]; only: Screen[]; timeMode: TimeMode; timeWindow: TimeWindow; sort: Sort }
+export type Linked = { theaters: string[]; view: View; picks: string[]; only: Screen[]; timeMode: TimeMode; part: Part | null; timeWindow: TimeWindow; sort: Sort }
 
-export const LINK_DEFAULTS: Omit<Linked, 'theaters'> = { view: 'timeline', picks: [], only: [], timeMode: 'listed', timeWindow: DEFAULT_WINDOW, sort: 'movie' }
+export const LINK_DEFAULTS: Omit<Linked, 'theaters'> = { view: 'timeline', picks: [], only: [], timeMode: 'listed', part: null, timeWindow: DEFAULT_WINDOW, sort: 'movie' }
 
 const VIEWS: View[] = ['grid', 'timeline']
 const TIMES: TimeMode[] = ['listed', 'starts', 'ends']
@@ -20,6 +21,7 @@ export function toQuery(s: Linked, showing?: string) {
     s.picks.length > 0 && `movies=${s.picks.join()}`,
     s.only.length > 0 && `only=${s.only.join()}`,
     s.timeMode !== LINK_DEFAULTS.timeMode && `times=${s.timeMode}`,
+    s.part && `part=${s.part}`,
     (from !== DEFAULT_WINDOW[0] || to !== DEFAULT_WINDOW[1]) && `hours=${from / 60}-${to / 60}`,
     s.sort !== LINK_DEFAULTS.sort && `sort=${s.sort}`,
     showing && `showing=${showing}`,
@@ -47,6 +49,7 @@ export function fromQuery(query: string, known: Known): Partial<Linked> {
     picks: list('movies', known.movies),
     only: list('only', SCREEN_ORDER),
     timeMode: list('times', TIMES)[0] ?? LINK_DEFAULTS.timeMode,
+    part: list('part', PART_IDS)[0] ?? LINK_DEFAULTS.part,
     timeWindow: hoursOk ? [from, to] : LINK_DEFAULTS.timeWindow,
     sort: list('sort', SORTS.map((s) => s.id))[0] ?? LINK_DEFAULTS.sort,
   }

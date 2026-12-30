@@ -76,32 +76,59 @@ footer sup { position: static; }
 
 .still { display: inline-grid; place-items: center; flex: none; overflow: hidden; border-radius: 6px; background: var(--line); color: var(--muted); font-weight: 700; }
 .still img { display: block; object-fit: cover; }
+/* The day it starts, for movies that aren't out yet. */
+.still:has(time) { position: relative; }
+.still time { position: absolute; inset: auto 0 0; padding: 1px 0 2px; background: rgb(241 242 245 / 0.94); color: var(--bg); font-size: 10px; font-weight: 700; line-height: 1.1; text-align: center; text-transform: uppercase; white-space: nowrap; }
 
 /* Week grid */
 .grid-scroll { flex: 1; min-height: 0; overflow: auto; scroll-snap-type: x proximity; overscroll-behavior: contain; }
+.grid-scroll[data-folding] { scroll-snap-type: none; }
 table { table-layout: fixed; border-collapse: separate; border-spacing: 0; }
 thead th { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 4px 6px; text-align: left; font-weight: 400; color: var(--muted); border-bottom: 1px solid var(--line); scroll-snap-align: start; }
 thead strong { color: var(--text); font-size: 17px; }
-.parts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; font-size: 11px; text-align: center; margin-top: 2px; }
+.parts, .cell { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; align-items: start; }
+.parts { margin-top: 3px; font-size: 11px; }
+.parts button { height: 24px; overflow: hidden; border-radius: 6px; background: var(--raised); color: var(--muted); white-space: nowrap; }
+.parts button:hover { background: var(--line); color: var(--text); }
+.parts button[aria-pressed='true'] { height: 21px; background: #434a5c; color: var(--text); font-weight: 600; }
+.parts button[aria-pressed='true']:hover { background: #545c71; }
+/* Same height either way, so the list doesn't jump. The movie and theater at the top of the list stick right below. */
+thead th { height: 58px; }
+.one-part thead th:not(.corner) { padding-block: 2px 3px; font-size: 11px; line-height: 13px; white-space: nowrap; }
+.one-part thead strong { display: block; font-size: 14px; line-height: 16px; }
+.one-part .parts, .one-part .cell { grid-template-columns: minmax(0, 1fr); }
+.one-part .parts { margin-top: 2px; }
+td:has(> .until-start), .cell:has(> .until-start) { position: relative; }
+/* clip, not hidden: hidden would stop the label from staying in view. */
+.until-start { position: absolute; top: 0; bottom: 0; left: 0; display: flex; align-items: center; overflow: clip; cursor: pointer; }
+/* A little grain, so it isn't mistaken for days without showings. The label has it too, to cover the arrow. */
+.until-start, .until-start button { background: #0d0f13 url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27160%27%20height=%27160%27%3E%3Cfilter%20id=%27g%27%3E%3CfeTurbulence%20type=%27fractalNoise%27%20baseFrequency=%270.9%27%20numOctaves=%272%27%20stitchTiles=%27stitch%27/%3E%3CfeColorMatrix%20values=%270%200%200%200%201%200%200%200%200%201%200%200%200%200%201%200.2%200%200%200%20-0.075%27/%3E%3C/filter%3E%3Crect%20width=%27160%27%20height=%27160%27%20filter=%27url%28%23g%29%27/%3E%3C/svg%3E"); }
+.until-start svg { position: absolute; left: 0; fill: none; stroke: #4a5060; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.until-start:hover svg { stroke: var(--muted); }
+.until-start button { position: sticky; z-index: 1; flex: none; padding: 3px 8px 3px 6px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+.until-start:hover button { color: var(--text); }
+.cell > .until-start { flex-direction: row; top: 20px; left: -6px; }
+/* Comparing: a bar across every day starts each theater's times, like the dates in the timeline. Its name stays beside the movie. */
+td.banded { padding-block: 0; }
+.banded .cell { box-sizing: content-box; padding: 25px 0 3px; }
+.band-labels { position: absolute; top: 0; left: 100%; pointer-events: none; font-size: 11px; font-weight: 600; line-height: 20px; white-space: nowrap; }
+.band-labels span { position: sticky; top: 58px; display: block; padding-left: 7px; background: #1f232d; pointer-events: auto; }
 tbody th, .corner { position: sticky; left: 0; z-index: 1; background: var(--bg); text-align: left; font-weight: 400; }
 thead .corner { z-index: 3; }
 tbody th, td { border-bottom: 1px solid var(--line); padding: 5px 6px; vertical-align: top; }
 td, thead th:not(.corner) { border-left: 1px solid var(--line); }
 td.weekend, thead th.weekend { background: #161921; }
 tbody th { padding-left: 10px; }
-tbody .movie { display: flex; flex-wrap: wrap; gap: 4px 8px; width: 100%; text-align: left; border-radius: 8px; }
+tbody .movie { position: sticky; top: 63px; display: flex; flex-wrap: wrap; gap: 4px 8px; width: 100%; text-align: left; border-radius: 8px; }
 tbody .movie > span:last-child { flex: 1; min-width: 80px; }
 tbody .movie strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 13px; line-height: 1.2; }
 tbody .movie small { color: var(--muted); font-size: 11px; }
 .movie[aria-pressed='true'] .still { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--text); }
 tr.dimmed .cell, tr.dimmed .movie { opacity: 0.25; }
 
-.cell { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
-.cell + .cell { margin-top: 8px; }
-.cell h3 { grid-column: 1 / -1; margin: 0; font-size: 11px; font-weight: 400; color: var(--muted); }
 .cell > div { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 
-.chip { position: relative; display: flex; align-items: center; justify-content: center; gap: 1px; height: 25px; border-radius: 5px; font-size: 13px; font-weight: 500; overflow: hidden; color: var(--text); }
+.chip { position: relative; display: flex; align-items: center; justify-content: center; gap: 1px; flex: none; height: 25px; border-radius: 5px; font-size: 13px; font-weight: 500; overflow: hidden; color: var(--text); }
 .chip.dolby { background: var(--dolby); color: var(--on-dolby); font-weight: 700; }
 .chip.imax { background: var(--imax); color: var(--on-dolby); font-weight: 700; }
 .chip.film { background: var(--film); color: var(--on-dolby); font-weight: 700; }
@@ -110,13 +137,36 @@ tr.dimmed .cell, tr.dimmed .movie { opacity: 0.25; }
 .chip.xl { box-shadow: inset 0 0 0 1px #64728f; }
 .chip i { position: absolute; left: 5px; right: 5px; bottom: 2px; height: 2px; border-radius: 1px; background: rgb(255 255 255 / 0.25); }
 .chip i b { display: block; height: 100%; border-radius: 1px; background: var(--on-dolby); }
+.chip.sample { width: 40px; height: 21px; font-size: 11px; }
 .chip.on-time { flex-direction: column; height: 34px; line-height: 1.1; }
 .chip small { font-size: 9px; }
-tbody .movie .from { display: block; color: var(--text); }
 thead em { font-size: 11px; font-style: normal; margin-left: 6px; }
 .chip.tagged { font-size: 12px; letter-spacing: -0.3px; }
 .chip.tagged sup { font-size: 8px; }
 .chip.faded, .bar.faded { opacity: 0.28; }
+/* Pointing at a time, a movie or a button turns its light up a little, whatever kind it is. Not on touch screens, where it would stay lit after a tap. */
+button, .bar, .still, .until-start svg, .toggle img, .book, .about .links a { transition: filter 100ms, color 100ms, stroke 100ms, background-color 100ms, box-shadow 100ms, opacity 100ms; }
+@media (hover: hover) {
+  button.chip:is(.dolby, .imax, .film, .prime):hover, .bar:hover { filter: brightness(1.25); }
+  button.chip:is(.laser, .xl):hover { background-color: rgb(255 255 255 / 0.1); }
+  button.chip.xl:hover { box-shadow: inset 0 0 0 1px #a9b6d2; }
+  button.chip:is(.faded, .sold-out):hover, .bar.faded:hover { opacity: 0.6; }
+  /* The shadow gives the box some room around the movie without moving anything. */
+  tbody .movie:hover { background: rgb(255 255 255 / 0.07); box-shadow: 0 0 0 4px rgb(255 255 255 / 0.07); }
+  .rail .movie:hover { background: var(--line); }
+  .movie:hover .still { filter: brightness(1.15); }
+  tr.dimmed .movie:hover { opacity: 0.7; }
+  /* The same for the buttons around them. */
+  .toggle:hover { background: var(--line); color: var(--text); }
+  .toggle:hover img { filter: brightness(1.15); }
+  .segmented button:not([aria-pressed='true']):hover { background: rgb(255 255 255 / 0.06); }
+  .clear:hover { color: var(--text); }
+  .hidden-toggle:hover, .undo button:hover { background: rgb(255 255 255 / 0.08); }
+  .close:hover { background: #3a3f4d; }
+  .showing .book:hover { background: #fff; box-shadow: 0 0 0 3px rgb(255 255 255 / 0.18); }
+  .window-slider input::-webkit-slider-thumb:hover { border-width: 5px; }
+  .window-slider input::-moz-range-thumb:hover { border-width: 5px; }
+}
 sup { font-size: 9px; font-weight: 600; line-height: 1; vertical-align: 0; position: relative; top: -4px; opacity: 0.85; }
 
 /* Dragging to reorder. A long press must not select text or open the iOS image menu. */
@@ -225,7 +275,9 @@ tbody .hidden-toggle { width: 100%; padding: 0 4px; }
 .comparing h2 { top: 52px; z-index: 2; grid-area: 1 / 1 / 2 / 3; height: 29px; background: #1f232d; white-space: nowrap; }
 .comparing h2 strong { display: inline; }
 .band-names { position: relative; grid-area: 1 / 1; }
-.band-names span { position: absolute; left: 24px; font-size: 11px; line-height: 20px; color: var(--muted); white-space: nowrap; }
+/* Each name stays below the date while you scroll through its theater. */
+.band-names div { position: absolute; left: 24px; }
+.band-names span { position: sticky; top: 85px; display: block; font-size: 11px; line-height: 20px; color: var(--muted); white-space: nowrap; }
 .comparing .track { grid-area: 1 / 2; }
 .band-line { position: absolute; left: -82px; right: 0; height: 1px; background: var(--line); opacity: 0.6; }
 .band-note { position: absolute; font-size: 12px; line-height: 20px; color: var(--muted); }

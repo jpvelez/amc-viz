@@ -112,6 +112,17 @@ export function dayLabel(date: string, today: string) {
   }
 }
 
+// Movies that haven't started, and which of `days` they start on. It takes two days without a showing to count:
+// late at night, one that's been playing for weeks has nothing left until tomorrow.
+export function notStarted(showings: Showing[], days: string[]) {
+  const starts = new Map<string, number>()
+  for (const s of showings) {
+    const day = days.indexOf(s.date)
+    if (day >= 0) starts.set(s.movieId, Math.min(day, starts.get(s.movieId) ?? Infinity))
+  }
+  return new Map([...starts].filter(([, day]) => day >= 2))
+}
+
 // AMC posts a few advance showings long before the rest of a day's schedule. A short day only counts if no
 // full day follows it: the Empire really does close early on New Year's Eve.
 export function barelyPosted(showings: Showing[], date: string) {

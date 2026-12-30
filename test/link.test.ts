@@ -5,7 +5,7 @@ const known = { theaters: ['a', 'b'], movies: ['dune-1', 'debut-2'], hours: [480
 const plain: Linked = { ...LINK_DEFAULTS, theaters: ['a'] }
 
 test('a link brings back everything it was made from', () => {
-  const full: Linked = { theaters: ['b', 'a'], view: 'grid', picks: ['debut-2', 'dune-1'], only: ['film', 'imax'], timeMode: 'ends', timeWindow: [1050, 1500], sort: 'start' }
+  const full: Linked = { theaters: ['b', 'a'], view: 'grid', picks: ['debut-2', 'dune-1'], only: ['film', 'imax'], timeMode: 'ends', part: 'evening', timeWindow: [1050, 1500], sort: 'start' }
   for (const state of [plain, full]) expect(fromQuery(toQuery(state, '123'), known)).toEqual(state)
 })
 
@@ -20,7 +20,7 @@ test('an older link changes only the view, and no link changes nothing', () => {
 })
 
 test('what a link gets wrong is ignored', () => {
-  expect(fromQuery('?theaters=a,closed&view=x&movies=gone,dune-1,dune-1&only=x&times=x&sort=x', known)).toEqual({ ...plain, picks: ['dune-1'] })
+  expect(fromQuery('?theaters=a,closed&view=x&movies=gone,dune-1,dune-1&only=x&times=x&part=x&sort=x', known)).toEqual({ ...plain, picks: ['dune-1'] })
   for (const hours of ['23-17', '17-17.5', '0-23', '17-99', 'x']) expect(fromQuery(`?theaters=a&hours=${hours}`, known)).toEqual(plain)
   expect(fromQuery('?theaters=closed&movies=dune-1', known)).toEqual({})
 })
