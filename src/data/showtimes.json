@@ -65,6 +65,22 @@
    }
   },
   {
+   "id": "the-angry-birds-movie-3-79467",
+   "title": "The Angry Birds Movie 3",
+   "runtime": 98,
+   "rating": "PG",
+   "image": "v1789643093/amc-cdn/production/2/movies/79500/79467/Poster/365700R1.jpg",
+   "about": {
+    "score": 28,
+    "verdict": "rotten",
+    "reviews": "https://www.rottentomatoes.com/m/the_angry_birds_movie_3",
+    "genre": "Animation",
+    "director": "John Rice",
+    "trailer": "https://www.amctheatres.com/movies/the-angry-birds-movie-3-79467/videos/6405185049112",
+    "synopsis": "This holiday season, one angry bird will face his greatest challenge yet, surviving fatherhood - while saving the world!"
+   }
+  },
+  {
    "id": "mr-irrelevant-82875",
    "title": "Mr. Irrelevant",
    "runtime": 125,
@@ -145,86 +161,6 @@
    }
   },
   {
-   "id": "violent-night-2-77282",
-   "title": "Violent Night 2",
-   "runtime": 110,
-   "rating": "R",
-   "image": "v1785856288/amc-cdn/content/general/qrs01kirjviebcjocv0n.jpg",
-   "about": {
-    "score": 42,
-    "verdict": "rotten",
-    "reviews": "https://www.rottentomatoes.com/m/violent_night_2",
-    "genre": "Action",
-    "director": "Tommy Wirkola",
-    "trailer": "https://www.amctheatres.com/movies/violent-night-2-77282/videos/6402832659112",
-    "synopsis": "If you're nice, you get presents from the Big Guy. If you're naughty, you get justice. David Harbour reprises his role as Santa Claus in a propulsive new chapter in yuletide mayhem from 87North--the powerhouse producers of Bullet Train, John Wick, The Fall Guy, Atomic Blonde and the Nobody franchise--and returning action director Tommy Wirkola. In 2022's bare-knuckle holiday sensation, VIOLENT NIGHT, an embittered Santa, armed with lethal combat skills, took out a team of mercenaries to rescue a girl and her family. Now, not-so-jolly Saint Nick suits up again to take on a ruthless gangster (Emmy and Golden Globe nominee Jared Harris) terrorizing the merchants of the Silver Bell Mall. But when Santa forgets the true meaning of Christmas, he finds himself in the heart of a lively mall community in desperate need of his help. Sapped of his magic, he'll need another way to take on the goons threatening the mall, and time is running out. Santa has to rediscover his faith in goodness and call in some last-minute reinforcements from the one person no baddie wants to tangle with: Mrs. Claus (Emmy and Golden Globe nominee Kristen Bell). Along with David Harbour, Jared Harris and Kristen Bell, the dynamic cast includes Emmy winning screen legend Joe Pantoliano (The Last of Us, The Sopranos), Daniela Melchior (Fast X, Guardians of the Galaxy Vol. 3), Andrew Bachelor (Greenland, The Walking Dead), and AEW professional wrestler Maxwell Friedman (The Iron Claw, Happy Gilmore 2). VIOLENT NIGHT 2 is directed by returning filmmaker Tommy Wirkola and produced again by 87North founders Kelly McCormick and David Leitch. The film's returning screenwriters are Pat Casey and Josh Miller. Violent Night 2 will be released by Universal Pictures."
-   }
-  },
-  {
-   "id": "all-of-a-sudden-84512",
-   "title": "All of a Sudden",
-   "runtime": 196,
-   "rating": "PG13",
-   "image": "v1791544155/amc-cdn/production/2/movies/84500/84512/Poster/392089R1.jpg",
-   "about": {
-    "score": 94,
-    "verdict": "certified",
-    "reviews": "https://rottentomatoes.com/m/all_of_a_sudden_2026",
-    "genre": "Drama",
-    "director": "Ryusuke Hamaguchi",
-    "trailer": "https://www.amctheatres.com/movies/all-of-a-sudden-84512/videos/6406110092112",
-    "synopsis": "Two scholars exchange letters about chance and risk. As the philosopher falls ill, their academic correspondence evolves into intimate discussions about mortality and a deeper connection forms between them. (Spoken French and Japanese with English Subtitles)"
-   }
-  },
-  {
-   "id": "look-back-85319",
-   "title": "Look Back",
-   "runtime": 100,
-   "rating": "PG13",
-   "image": "v1797450058/amc-cdn/content/general/mubozjmavnsi4adbudn9.jpg",
-   "about": {
-    "score": 88,
-    "verdict": "certified",
-    "reviews": "https://rottentomatoes.com/m/look_back_2026",
-    "genre": "Drama",
-    "director": "Hirokazu Koreeda",
-    "trailer": "https://www.amctheatres.com/movies/look-back-85319/videos/6408697089112",
-    "synopsis": "Confident grade-schooler Fujino draws comics for her school newspaper, earning the admiration of her classmates. When her artwork is surpassed by her reclusive peer Kyomoto, she becomes obsessed with honing her skills, eventually burning out and giving up drawing altogether. But when Fujino finally meets Kyomoto, she discovers that Kyomoto has been her devoted fan all along. Bound by their shared passion, they spend irreplaceable years drawing manga together until a fateful event changes their lives forever. From Palme d'Or winner Hirokazu Koreeda, Look Back is a love letter to the artistic process, hand-written in ink on paper, and a meditation on how mutual pursuit of a craft creates the deepest etches in our memory."
-   }
-  },
-  {
-   "id": "club-kid-84493",
-   "title": "Club Kid",
-   "runtime": 122,
-   "rating": "R",
-   "image": "v1792184696/amc-cdn/content/general/yywszrdsfqblklmtmt2z.jpg",
-   "about": {
-    "score": 98,
-    "verdict": "certified",
-    "reviews": "https://rottentomatoes.com/m/club_kid",
-    "genre": "Comedy",
-    "director": "Jordan Firstman",
-    "trailer": null,
-    "synopsis": "An organizer of underground parties is forced to take care of a son whose existence he was completely unaware of."
-   }
-  },
-  {
-   "id": "the-angry-birds-movie-3-79467",
-   "title": "The Angry Birds Movie 3",
-   "runtime": 98,
-   "rating": "PG",
-   "image": "v1789643093/amc-cdn/production/2/movies/79500/79467/Poster/365700R1.jpg",
-   "about": {
-    "score": 28,
-    "verdict": "rotten",
-    "reviews": "https://www.rottentomatoes.com/m/the_angry_birds_movie_3",
-    "genre": "Animation",
-    "director": "John Rice",
-    "trailer": "https://www.amctheatres.com/movies/the-angry-birds-movie-3-79467/videos/6405185049112",
-    "synopsis": "This holiday season, one angry bird will face his greatest challenge yet, surviving fatherhood - while saving the world!"
-   }
-  },
-  {
    "id": "disney-s-hexed-72478",
    "title": "Disney's Hexed",
    "runtime": 109,
@@ -257,19 +193,51 @@
    }
   },
   {
-   "id": "dada-85251",
-   "title": "Dada",
-   "runtime": 157,
-   "rating": "NR",
-   "image": "v1793386898/amc-cdn/content/general/ppxtqvhy54ep0rx8yeew.jpg",
+   "id": "violent-night-2-77282",
+   "title": "Violent Night 2",
+   "runtime": 110,
+   "rating": "R",
+   "image": "v1785856288/amc-cdn/content/general/qrs01kirjviebcjocv0n.jpg",
    "about": {
-    "score": null,
-    "verdict": null,
-    "reviews": "https://www.rottentomatoes.com/m/dada_2026",
+    "score": 42,
+    "verdict": "rotten",
+    "reviews": "https://www.rottentomatoes.com/m/violent_night_2",
     "genre": "Action",
-    "director": "Gopichandh Malineni",
-    "trailer": null,
-    "synopsis": "A stylish and uncompromising underworld don aggressively conquers the lawless Mumbai streets, weaponizing his fierce trademark justice to systematically dismantle a lethal corporate criminal syndicate."
+    "director": "Tommy Wirkola",
+    "trailer": "https://www.amctheatres.com/movies/violent-night-2-77282/videos/6402832659112",
+    "synopsis": "If you're nice, you get presents from the Big Guy. If you're naughty, you get justice. David Harbour reprises his role as Santa Claus in a propulsive new chapter in yuletide mayhem from 87North--the powerhouse producers of Bullet Train, John Wick, The Fall Guy, Atomic Blonde and the Nobody franchise--and returning action director Tommy Wirkola. In 2022's bare-knuckle holiday sensation, VIOLENT NIGHT, an embittered Santa, armed with lethal combat skills, took out a team of mercenaries to rescue a girl and her family. Now, not-so-jolly Saint Nick suits up again to take on a ruthless gangster (Emmy and Golden Globe nominee Jared Harris) terrorizing the merchants of the Silver Bell Mall. But when Santa forgets the true meaning of Christmas, he finds himself in the heart of a lively mall community in desperate need of his help. Sapped of his magic, he'll need another way to take on the goons threatening the mall, and time is running out. Santa has to rediscover his faith in goodness and call in some last-minute reinforcements from the one person no baddie wants to tangle with: Mrs. Claus (Emmy and Golden Globe nominee Kristen Bell). Along with David Harbour, Jared Harris and Kristen Bell, the dynamic cast includes Emmy winning screen legend Joe Pantoliano (The Last of Us, The Sopranos), Daniela Melchior (Fast X, Guardians of the Galaxy Vol. 3), Andrew Bachelor (Greenland, The Walking Dead), and AEW professional wrestler Maxwell Friedman (The Iron Claw, Happy Gilmore 2). VIOLENT NIGHT 2 is directed by returning filmmaker Tommy Wirkola and produced again by 87North founders Kelly McCormick and David Leitch. The film's returning screenwriters are Pat Casey and Josh Miller. Violent Night 2 will be released by Universal Pictures."
+   }
+  },
+  {
+   "id": "look-back-85319",
+   "title": "Look Back",
+   "runtime": 100,
+   "rating": "PG13",
+   "image": "v1797450058/amc-cdn/content/general/mubozjmavnsi4adbudn9.jpg",
+   "about": {
+    "score": 88,
+    "verdict": "certified",
+    "reviews": "https://rottentomatoes.com/m/look_back_2026",
+    "genre": "Drama",
+    "director": "Hirokazu Koreeda",
+    "trailer": "https://www.amctheatres.com/movies/look-back-85319/videos/6408697089112",
+    "synopsis": "Confident grade-schooler Fujino draws comics for her school newspaper, earning the admiration of her classmates. When her artwork is surpassed by her reclusive peer Kyomoto, she becomes obsessed with honing her skills, eventually burning out and giving up drawing altogether. But when Fujino finally meets Kyomoto, she discovers that Kyomoto has been her devoted fan all along. Bound by their shared passion, they spend irreplaceable years drawing manga together until a fateful event changes their lives forever. From Palme d'Or winner Hirokazu Koreeda, Look Back is a love letter to the artistic process, hand-written in ink on paper, and a meditation on how mutual pursuit of a craft creates the deepest etches in our memory."
+   }
+  },
+  {
+   "id": "all-of-a-sudden-84512",
+   "title": "All of a Sudden",
+   "runtime": 196,
+   "rating": "PG13",
+   "image": "v1791544155/amc-cdn/production/2/movies/84500/84512/Poster/392089R1.jpg",
+   "about": {
+    "score": 94,
+    "verdict": "certified",
+    "reviews": "https://rottentomatoes.com/m/all_of_a_sudden_2026",
+    "genre": "Drama",
+    "director": "Ryusuke Hamaguchi",
+    "trailer": "https://www.amctheatres.com/movies/all-of-a-sudden-84512/videos/6406110092112",
+    "synopsis": "Two scholars exchange letters about chance and risk. As the philosopher falls ill, their academic correspondence evolves into intimate discussions about mortality and a deeper connection forms between them. (Spoken French and Japanese with English Subtitles)"
    }
   },
   {
@@ -286,6 +254,22 @@
     "director": "Kiran Abbavaram",
     "trailer": null,
     "synopsis": "REALITY, starring Kiran Abbavaram, is an upcoming Telugu family entertainer blending romance, emotions, humor, and relatable middle-class experiences. The film follows a young man navigating family responsibilities, financial challenges, and personal relationships, offering an engaging story with strong emotional appeal."
+   }
+  },
+  {
+   "id": "club-kid-84493",
+   "title": "Club Kid",
+   "runtime": 122,
+   "rating": "R",
+   "image": "v1792184696/amc-cdn/content/general/yywszrdsfqblklmtmt2z.jpg",
+   "about": {
+    "score": 98,
+    "verdict": "certified",
+    "reviews": "https://rottentomatoes.com/m/club_kid",
+    "genre": "Comedy",
+    "director": "Jordan Firstman",
+    "trailer": null,
+    "synopsis": "An organizer of underground parties is forced to take care of a son whose existence he was completely unaware of."
    }
   },
   {
@@ -337,6 +321,22 @@
    }
   },
   {
+   "id": "irandu-vaanam-85696",
+   "title": "Irandu Vaanam",
+   "runtime": 159,
+   "rating": "NR",
+   "image": "v1797624624/amc-cdn/content/general/glvktxskm77jztswbfex.jpg",
+   "about": {
+    "score": null,
+    "verdict": null,
+    "reviews": "https://www.rottentomatoes.com/m/irandu_vaanam",
+    "genre": "Drama",
+    "director": "Ram Kumar",
+    "trailer": null,
+    "synopsis": "Jeeva and Kayal connect through an old radio phone, only to discover they are living in two different timelines. As their friendship blossoms into love, they face unexpected challenges caused by their different realities. Together, they embark on an emotional journey to overcome time and destiny. Out of options, they hand the investigation over to a retired officer named Pulavar, who is famous for his ruthless psychological tactics."
+   }
+  },
+  {
    "id": "you-can-see-everything-85142",
    "title": "You Can See Everything",
    "runtime": 174,
@@ -385,19 +385,19 @@
    }
   },
   {
-   "id": "irandu-vaanam-85696",
-   "title": "Irandu Vaanam",
-   "runtime": 159,
+   "id": "visa-vintara-saradaga-85937",
+   "title": "VISA - Vintara Saradaga",
+   "runtime": 150,
    "rating": "NR",
-   "image": "v1797624624/amc-cdn/content/general/glvktxskm77jztswbfex.jpg",
+   "image": null,
    "about": {
     "score": null,
     "verdict": null,
-    "reviews": "https://www.rottentomatoes.com/m/irandu_vaanam",
-    "genre": "Drama",
-    "director": "Ram Kumar",
+    "reviews": null,
+    "genre": "Comedy",
+    "director": "Udbhav Raghu",
     "trailer": null,
-    "synopsis": "Jeeva and Kayal connect through an old radio phone, only to discover they are living in two different timelines. As their friendship blossoms into love, they face unexpected challenges caused by their different realities. Together, they embark on an emotional journey to overcome time and destiny. Out of options, they hand the investigation over to a retired officer named Pulavar, who is famous for his ruthless psychological tactics."
+    "synopsis": "VISA - Vintara Saradaga is a youthful romantic comedy entertainer set against the backdrop of the United States, exploring the lives, relationships, aspirations and challenges of Indian students living abroad. Featuring Ashok Galla, Sri Gouri Priya, Rahul Vijay and Shivathmika Rajasekhar, the film blends relatable humor, romance and emotional storytelling."
    }
   },
   {
@@ -662,170 +662,8 @@
    "id": "magic-johnson",
    "name": "Magic Johnson",
    "area": "Harlem",
-   "scrapedAt": "2026-12-30T02:12:00Z",
+   "scrapedAt": "2026-12-30T14:54:00Z",
    "showings": [
-    {
-     "id": "149865202",
-     "movieId": "mr-irrelevant-82875",
-     "date": "2026-12-29",
-     "listed": 1275,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "149739930",
-     "movieId": "avengers-doomsday-70533",
-     "date": "2026-12-29",
-     "listed": 1290,
-     "screen": "xl",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "149865249",
-     "movieId": "avengers-doomsday-70533",
-     "date": "2026-12-29",
-     "listed": 1350,
-     "screen": "dolby",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": {
-      "taken": 34,
-      "total": 117
-     }
-    },
-    {
-     "id": "148982519",
-     "movieId": "jumanji-open-world-78614",
-     "date": "2026-12-29",
-     "listed": 1355,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "148907104",
-     "movieId": "werwulf-79305",
-     "date": "2026-12-29",
-     "listed": 1365,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "149865188",
-     "movieId": "avengers-doomsday-70533",
-     "date": "2026-12-29",
-     "listed": 1380,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": true,
-     "seats": null
-    },
-    {
-     "id": "149865284",
-     "movieId": "the-debut-84449",
-     "date": "2026-12-29",
-     "listed": 1380,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "149865229",
-     "movieId": "dune-part-three-77032",
-     "date": "2026-12-29",
-     "listed": 1395,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": true,
-     "seats": null
-    },
-    {
-     "id": "149865250",
-     "movieId": "avengers-doomsday-70533",
-     "date": "2026-12-30",
-     "listed": 495,
-     "screen": "dolby",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": {
-      "taken": 7,
-      "total": 117
-     }
-    },
-    {
-     "id": "149865281",
-     "movieId": "the-debut-84449",
-     "date": "2026-12-30",
-     "listed": 510,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "149865197",
-     "movieId": "mr-irrelevant-82875",
-     "date": "2026-12-30",
-     "listed": 525,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "149865294",
-     "movieId": "the-angry-birds-movie-3-79467",
-     "date": "2026-12-30",
-     "listed": 555,
-     "screen": "laser",
-     "is3D": true,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
     {
      "id": "149865194",
      "movieId": "jumanji-open-world-78614",
@@ -903,7 +741,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 64,
+      "taken": 73,
       "total": 117
      }
     },
@@ -1023,7 +861,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 45,
+      "taken": 49,
       "total": 117
      }
     },
@@ -1143,7 +981,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 69,
+      "taken": 72,
       "total": 117
      }
     },
@@ -1250,7 +1088,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 6,
+      "taken": 8,
       "total": 117
      }
     },
@@ -1331,7 +1169,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 0,
+      "taken": 2,
       "total": 117
      }
     },
@@ -1438,7 +1276,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 10,
+      "taken": 13,
       "total": 117
      }
     },
@@ -1824,7 +1662,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 2,
+      "taken": 7,
       "total": 117
      }
     },
@@ -1879,7 +1717,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 0,
+      "taken": 1,
       "total": 117
      }
     },
@@ -2132,7 +1970,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 25,
+      "taken": 35,
       "total": 117
      }
     },
@@ -2465,7 +2303,10 @@
      "language": null,
      "trailers": true,
      "soldOut": false,
-     "seats": null
+     "seats": {
+      "taken": 6,
+      "total": 117
+     }
     },
     {
      "id": "149908359",
@@ -2582,7 +2423,10 @@
      "language": null,
      "trailers": true,
      "soldOut": false,
-     "seats": null
+     "seats": {
+      "taken": 17,
+      "total": 117
+     }
     },
     {
      "id": "149908342",
@@ -2712,7 +2556,10 @@
      "language": null,
      "trailers": true,
      "soldOut": false,
-     "seats": null
+     "seats": {
+      "taken": 14,
+      "total": 117
+     }
     },
     {
      "id": "149908222",
@@ -2842,7 +2689,10 @@
      "language": null,
      "trailers": true,
      "soldOut": false,
-     "seats": null
+     "seats": {
+      "taken": 22,
+      "total": 117
+     }
     },
     {
      "id": "149908333",
@@ -2985,7 +2835,10 @@
      "language": null,
      "trailers": true,
      "soldOut": false,
-     "seats": null
+     "seats": {
+      "taken": 0,
+      "total": 117
+     }
     },
     {
      "id": "149908286",
@@ -5307,254 +5160,8 @@
    "id": "lincoln-square",
    "name": "Lincoln Square",
    "area": "Upper West Side",
-   "scrapedAt": "2026-12-30T02:12:00Z",
+   "scrapedAt": "2026-12-30T14:55:00Z",
    "showings": [
-    {
-     "id": "149773037",
-     "movieId": "artificial-85018",
-     "date": "2026-12-29",
-     "listed": 1260,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "149773010",
-     "movieId": "look-back-85319",
-     "date": "2026-12-29",
-     "listed": 1275,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": "Japanese with English subtitles",
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "149368841",
-     "movieId": "dune-part-three-77032",
-     "date": "2026-12-29",
-     "listed": 1290,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "149080562",
-     "movieId": "jumanji-open-world-78614",
-     "date": "2026-12-29",
-     "listed": 1320,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "149368724",
-     "movieId": "artificial-85018",
-     "date": "2026-12-29",
-     "listed": 1320,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "146204126",
-     "movieId": "avengers-doomsday-70533",
-     "date": "2026-12-29",
-     "listed": 1335,
-     "screen": "dolby",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": {
-      "taken": 220,
-      "total": 297
-     }
-    },
-    {
-     "id": "149773002",
-     "movieId": "the-debut-84449",
-     "date": "2026-12-29",
-     "listed": 1350,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "149368811",
-     "movieId": "mr-irrelevant-82875",
-     "date": "2026-12-29",
-     "listed": 1365,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "149773015",
-     "movieId": "look-back-85319",
-     "date": "2026-12-29",
-     "listed": 1365,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": "Japanese with English subtitles",
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "149368773",
-     "movieId": "avengers-doomsday-70533",
-     "date": "2026-12-29",
-     "listed": 1380,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "146174303",
-     "movieId": "dune-part-three-77032",
-     "date": "2026-12-29",
-     "listed": 1380,
-     "screen": "film",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": {
-      "taken": 441,
-      "total": 480
-     }
-    },
-    {
-     "id": "148940224",
-     "movieId": "werwulf-79305",
-     "date": "2026-12-29",
-     "listed": 1380,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "149751574",
-     "movieId": "dune-part-three-77032",
-     "date": "2026-12-29",
-     "listed": 1590,
-     "screen": "film",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": {
-      "taken": 346,
-      "total": 480
-     }
-    },
-    {
-     "id": "149368777",
-     "movieId": "avengers-doomsday-70533",
-     "date": "2026-12-30",
-     "listed": 540,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "146174292",
-     "movieId": "dune-part-three-77032",
-     "date": "2026-12-30",
-     "listed": 540,
-     "screen": "film",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": {
-      "taken": 442,
-      "total": 480
-     }
-    },
-    {
-     "id": "149773018",
-     "movieId": "look-back-85319",
-     "date": "2026-12-30",
-     "listed": 540,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": "Japanese with English subtitles",
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "149773045",
-     "movieId": "artificial-85018",
-     "date": "2026-12-30",
-     "listed": 540,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "149933448",
-     "movieId": "wild-horse-nine-82937",
-     "date": "2026-12-30",
-     "listed": 540,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
     {
      "id": "149080563",
      "movieId": "jumanji-open-world-78614",
@@ -5619,7 +5226,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 221,
+      "taken": 222,
       "total": 297
      }
     },
@@ -5726,7 +5333,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 465,
+      "taken": 462,
       "total": 480
      }
     },
@@ -5833,7 +5440,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 246,
+      "taken": 245,
       "total": 297
      }
     },
@@ -5914,7 +5521,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 461,
+      "taken": 462,
       "total": 480
      }
     },
@@ -6034,7 +5641,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 244,
+      "taken": 248,
       "total": 297
      }
     },
@@ -6115,7 +5722,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 474,
+      "taken": 476,
       "total": 480
      }
     },
@@ -6248,7 +5855,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 165,
+      "taken": 167,
       "total": 297
      }
     },
@@ -6303,7 +5910,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 443,
+      "taken": 442,
       "total": 480
      }
     },
@@ -6332,7 +5939,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 357,
+      "taken": 360,
       "total": 480
      }
     },
@@ -6361,22 +5968,9 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 448,
+      "taken": 449,
       "total": 480
      }
-    },
-    {
-     "id": "149773027",
-     "movieId": "look-back-85319",
-     "date": "2026-12-31",
-     "listed": 540,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": "Japanese with English subtitles",
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
     },
     {
      "id": "149773040",
@@ -6387,6 +5981,19 @@
      "is3D": false,
      "openCaption": false,
      "language": null,
+     "trailers": true,
+     "soldOut": false,
+     "seats": null
+    },
+    {
+     "id": "149773027",
+     "movieId": "look-back-85319",
+     "date": "2026-12-31",
+     "listed": 540,
+     "screen": "laser",
+     "is3D": false,
+     "openCaption": false,
+     "language": "Japanese with English subtitles",
      "trailers": true,
      "soldOut": false,
      "seats": null
@@ -6468,7 +6075,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 187,
+      "taken": 192,
       "total": 297
      }
     },
@@ -6575,7 +6182,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 457,
+      "taken": 461,
       "total": 480
      }
     },
@@ -6682,7 +6289,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 208,
+      "taken": 213,
       "total": 297
      }
     },
@@ -6763,7 +6370,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 451,
+      "taken": 452,
       "total": 480
      }
     },
@@ -6883,7 +6490,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 183,
+      "taken": 185,
       "total": 297
      }
     },
@@ -6964,7 +6571,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 443,
+      "taken": 442,
       "total": 480
      }
     },
@@ -7152,7 +6759,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 413,
+      "taken": 410,
       "total": 480
      }
     },
@@ -7314,7 +6921,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 171,
+      "taken": 174,
       "total": 297
      }
     },
@@ -7395,7 +7002,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 464,
+      "taken": 465,
       "total": 480
      }
     },
@@ -7515,7 +7122,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 232,
+      "taken": 234,
       "total": 297
      }
     },
@@ -7716,7 +7323,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 208,
+      "taken": 211,
       "total": 297
      }
     },
@@ -7784,7 +7391,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 454,
+      "taken": 456,
       "total": 480
      }
     },
@@ -7904,7 +7511,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 78,
+      "taken": 79,
       "total": 297
      }
     },
@@ -7998,7 +7605,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 428,
+      "taken": 427,
       "total": 480
      }
     },
@@ -8014,7 +7621,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 389,
+      "taken": 392,
       "total": 480
      }
     },
@@ -8042,7 +7649,10 @@
      "language": null,
      "trailers": true,
      "soldOut": false,
-     "seats": null
+     "seats": {
+      "taken": 444,
+      "total": 480
+     }
     },
     {
      "id": "149915910",
@@ -8159,7 +7769,10 @@
      "language": null,
      "trailers": true,
      "soldOut": false,
-     "seats": null
+     "seats": {
+      "taken": 185,
+      "total": 297
+     }
     },
     {
      "id": "148940242",
@@ -8237,7 +7850,10 @@
      "language": null,
      "trailers": true,
      "soldOut": false,
-     "seats": null
+     "seats": {
+      "taken": 456,
+      "total": 480
+     }
     },
     {
      "id": "149080579",
@@ -8354,7 +7970,10 @@
      "language": null,
      "trailers": true,
      "soldOut": false,
-     "seats": null
+     "seats": {
+      "taken": 219,
+      "total": 297
+     }
     },
     {
      "id": "149915911",
@@ -8419,7 +8038,10 @@
      "language": null,
      "trailers": true,
      "soldOut": false,
-     "seats": null
+     "seats": {
+      "taken": 455,
+      "total": 480
+     }
     },
     {
      "id": "149751469",
@@ -8549,7 +8171,10 @@
      "language": null,
      "trailers": true,
      "soldOut": false,
-     "seats": null
+     "seats": {
+      "taken": 221,
+      "total": 297
+     }
     },
     {
      "id": "149080581",
@@ -8614,7 +8239,10 @@
      "language": null,
      "trailers": true,
      "soldOut": false,
-     "seats": null
+     "seats": {
+      "taken": 462,
+      "total": 480
+     }
     },
     {
      "id": "149933473",
@@ -8731,7 +8359,10 @@
      "language": null,
      "trailers": true,
      "soldOut": false,
-     "seats": null
+     "seats": {
+      "taken": 88,
+      "total": 297
+     }
     },
     {
      "id": "149933499",
@@ -8822,7 +8453,10 @@
      "language": null,
      "trailers": true,
      "soldOut": false,
-     "seats": null
+     "seats": {
+      "taken": 438,
+      "total": 480
+     }
     },
     {
      "id": "146378065",
@@ -8835,7 +8469,10 @@
      "language": null,
      "trailers": true,
      "soldOut": false,
-     "seats": null
+     "seats": {
+      "taken": 402,
+      "total": 480
+     }
     },
     {
      "id": "149915901",
@@ -13347,6 +12984,71 @@
      "trailers": true,
      "soldOut": false,
      "seats": null
+    },
+    {
+     "id": "149355290",
+     "movieId": "bunker-85387",
+     "date": "2027-01-19",
+     "listed": 645,
+     "screen": "laser",
+     "is3D": false,
+     "openCaption": false,
+     "language": null,
+     "trailers": true,
+     "soldOut": false,
+     "seats": null
+    },
+    {
+     "id": "149355289",
+     "movieId": "bunker-85387",
+     "date": "2027-01-19",
+     "listed": 825,
+     "screen": "laser",
+     "is3D": false,
+     "openCaption": false,
+     "language": null,
+     "trailers": true,
+     "soldOut": false,
+     "seats": null
+    },
+    {
+     "id": "149355288",
+     "movieId": "bunker-85387",
+     "date": "2027-01-19",
+     "listed": 1005,
+     "screen": "laser",
+     "is3D": false,
+     "openCaption": false,
+     "language": null,
+     "trailers": true,
+     "soldOut": false,
+     "seats": null
+    },
+    {
+     "id": "149355287",
+     "movieId": "bunker-85387",
+     "date": "2027-01-19",
+     "listed": 1185,
+     "screen": "laser",
+     "is3D": false,
+     "openCaption": false,
+     "language": null,
+     "trailers": true,
+     "soldOut": false,
+     "seats": null
+    },
+    {
+     "id": "149355291",
+     "movieId": "bunker-85387",
+     "date": "2027-01-19",
+     "listed": 1365,
+     "screen": "laser",
+     "is3D": false,
+     "openCaption": false,
+     "language": null,
+     "trailers": true,
+     "soldOut": false,
+     "seats": null
     }
    ]
   },
@@ -13354,446 +13056,8 @@
    "id": "empire",
    "name": "Empire 25",
    "area": "Times Square",
-   "scrapedAt": "2026-12-30T02:13:00Z",
+   "scrapedAt": "2026-12-30T14:55:00Z",
    "showings": [
-    {
-     "id": "149117761",
-     "movieId": "the-debut-84449",
-     "date": "2026-12-29",
-     "listed": 1245,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "149527307",
-     "movieId": "look-back-85319",
-     "date": "2026-12-29",
-     "listed": 1245,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": "Japanese with English subtitles",
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "149859413",
-     "movieId": "look-back-85319",
-     "date": "2026-12-29",
-     "listed": 1275,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": "Japanese with English subtitles",
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "149736453",
-     "movieId": "avengers-doomsday-70533",
-     "date": "2026-12-29",
-     "listed": 1290,
-     "screen": "xl",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "149117882",
-     "movieId": "jumanji-open-world-78614",
-     "date": "2026-12-29",
-     "listed": 1290,
-     "screen": "laser",
-     "is3D": true,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "149736499",
-     "movieId": "dune-part-three-77032",
-     "date": "2026-12-29",
-     "listed": 1290,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "149859426",
-     "movieId": "werwulf-79305",
-     "date": "2026-12-29",
-     "listed": 1305,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "149859342",
-     "movieId": "werwulf-79305",
-     "date": "2026-12-29",
-     "listed": 1320,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "149956510",
-     "movieId": "the-debut-84449",
-     "date": "2026-12-29",
-     "listed": 1320,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "149859233",
-     "movieId": "look-back-85319",
-     "date": "2026-12-29",
-     "listed": 1320,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": "Japanese with English subtitles",
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "148110756",
-     "movieId": "club-kid-84493",
-     "date": "2026-12-29",
-     "listed": 1320,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "145378865",
-     "movieId": "avengers-doomsday-70533",
-     "date": "2026-12-29",
-     "listed": 1335,
-     "screen": "dolby",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": {
-      "taken": 137,
-      "total": 212
-     }
-    },
-    {
-     "id": "149611621",
-     "movieId": "all-of-a-sudden-84512",
-     "date": "2026-12-29",
-     "listed": 1335,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "148946541",
-     "movieId": "werwulf-79305",
-     "date": "2026-12-29",
-     "listed": 1350,
-     "screen": "prime",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "149736470",
-     "movieId": "king-84718",
-     "date": "2026-12-29",
-     "listed": 1350,
-     "screen": "xl",
-     "is3D": false,
-     "openCaption": false,
-     "language": "Hindi with English subtitles",
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "145282370",
-     "movieId": "avengers-doomsday-70533",
-     "date": "2026-12-29",
-     "listed": 1365,
-     "screen": "xl",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "149956509",
-     "movieId": "mr-irrelevant-82875",
-     "date": "2026-12-29",
-     "listed": 1365,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "146092496",
-     "movieId": "dune-part-three-77032",
-     "date": "2026-12-29",
-     "listed": 1375,
-     "screen": "imax",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": {
-      "taken": 105,
-      "total": 302
-     }
-    },
-    {
-     "id": "149859188",
-     "movieId": "avengers-doomsday-70533",
-     "date": "2026-12-29",
-     "listed": 1380,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "149859296",
-     "movieId": "hunger-games-sunrise-on-the-reaping-77249",
-     "date": "2026-12-29",
-     "listed": 1380,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "149859453",
-     "movieId": "king-84718",
-     "date": "2026-12-29",
-     "listed": 1380,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": "Hindi with English subtitles",
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "149859349",
-     "movieId": "focker-in-law-79564",
-     "date": "2026-12-29",
-     "listed": 1380,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "149859371",
-     "movieId": "violent-night-2-77282",
-     "date": "2026-12-29",
-     "listed": 1380,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "146092606",
-     "movieId": "avengers-doomsday-70533",
-     "date": "2026-12-29",
-     "listed": 1395,
-     "screen": "laser",
-     "is3D": true,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "149117770",
-     "movieId": "the-debut-84449",
-     "date": "2026-12-29",
-     "listed": 1410,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "149527308",
-     "movieId": "look-back-85319",
-     "date": "2026-12-29",
-     "listed": 1410,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": "Japanese with English subtitles",
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "149117889",
-     "movieId": "jumanji-open-world-78614",
-     "date": "2026-12-30",
-     "listed": 540,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "149859359",
-     "movieId": "werwulf-79305",
-     "date": "2026-12-30",
-     "listed": 540,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "149859288",
-     "movieId": "i-play-rocky-82739",
-     "date": "2026-12-30",
-     "listed": 540,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "149527310",
-     "movieId": "look-back-85319",
-     "date": "2026-12-30",
-     "listed": 540,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": "Japanese with English subtitles",
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "146092719",
-     "movieId": "avengers-doomsday-70533",
-     "date": "2026-12-30",
-     "listed": 555,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
-     "id": "146092488",
-     "movieId": "dune-part-three-77032",
-     "date": "2026-12-30",
-     "listed": 555,
-     "screen": "imax",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": {
-      "taken": 93,
-      "total": 302
-     }
-    },
-    {
-     "id": "149859447",
-     "movieId": "dada-85251",
-     "date": "2026-12-30",
-     "listed": 555,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": "Telugu with English subtitles",
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
     {
      "id": "149117925",
      "movieId": "jumanji-open-world-78614",
@@ -13923,7 +13187,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 146,
+      "taken": 142,
       "total": 212
      }
     },
@@ -14108,7 +13372,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 217,
+      "taken": 232,
       "total": 302
      }
     },
@@ -14293,7 +13557,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 166,
+      "taken": 170,
       "total": 212
      }
     },
@@ -14465,7 +13729,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 246,
+      "taken": 250,
       "total": 302
      }
     },
@@ -14650,7 +13914,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 174,
+      "taken": 179,
       "total": 212
      }
     },
@@ -14822,7 +14086,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 255,
+      "taken": 262,
       "total": 302
      }
     },
@@ -15020,7 +14284,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 104,
+      "taken": 105,
       "total": 212
      }
     },
@@ -15127,7 +14391,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 48,
+      "taken": 52,
       "total": 302
      }
     },
@@ -15234,7 +14498,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 93,
+      "taken": 96,
       "total": 212
      }
     },
@@ -15406,7 +14670,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 116,
+      "taken": 119,
       "total": 302
      }
     },
@@ -15604,7 +14868,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 20,
+      "taken": 25,
       "total": 302
      }
     },
@@ -15700,8 +14964,8 @@
      "seats": null
     },
     {
-     "id": "149965213",
-     "movieId": "the-only-living-pickpocket-in-new-york-84370",
+     "id": "149965301",
+     "movieId": "club-kid-84493",
      "date": "2027-01-01",
      "listed": 600,
      "screen": "laser",
@@ -15713,8 +14977,8 @@
      "seats": null
     },
     {
-     "id": "149965301",
-     "movieId": "club-kid-84493",
+     "id": "149965213",
+     "movieId": "the-only-living-pickpocket-in-new-york-84370",
      "date": "2027-01-01",
      "listed": 600,
      "screen": "laser",
@@ -15802,7 +15066,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 97,
+      "taken": 96,
       "total": 212
      }
     },
@@ -15961,7 +15225,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 192,
+      "taken": 207,
       "total": 302
      }
     },
@@ -16146,7 +15410,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 120,
+      "taken": 122,
       "total": 212
      }
     },
@@ -16237,6 +15501,19 @@
      "is3D": false,
      "openCaption": false,
      "language": null,
+     "trailers": true,
+     "soldOut": false,
+     "seats": null
+    },
+    {
+     "id": "149965214",
+     "movieId": "visa-vintara-saradaga-85937",
+     "date": "2027-01-01",
+     "listed": 930,
+     "screen": "laser",
+     "is3D": false,
+     "openCaption": false,
+     "language": "Telugu with English subtitles",
      "trailers": true,
      "soldOut": false,
      "seats": null
@@ -16344,7 +15621,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 220,
+      "taken": 223,
       "total": 302
      }
     },
@@ -16490,7 +15767,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 105,
+      "taken": 113,
       "total": 212
      }
     },
@@ -16534,8 +15811,8 @@
      "seats": null
     },
     {
-     "id": "149965241",
-     "movieId": "club-kid-84493",
+     "id": "149918424",
+     "movieId": "all-of-a-sudden-84512",
      "date": "2027-01-01",
      "listed": 1125,
      "screen": "laser",
@@ -16547,8 +15824,8 @@
      "seats": null
     },
     {
-     "id": "149918424",
-     "movieId": "all-of-a-sudden-84512",
+     "id": "149965241",
+     "movieId": "club-kid-84493",
      "date": "2027-01-01",
      "listed": 1125,
      "screen": "laser",
@@ -16612,6 +15889,19 @@
      "seats": null
     },
     {
+     "id": "149918328",
+     "movieId": "visa-vintara-saradaga-85937",
+     "date": "2027-01-01",
+     "listed": 1140,
+     "screen": "laser",
+     "is3D": false,
+     "openCaption": false,
+     "language": "Telugu with English subtitles",
+     "trailers": true,
+     "soldOut": false,
+     "seats": null
+    },
+    {
      "id": "149117919",
      "movieId": "jumanji-open-world-78614",
      "date": "2027-01-01",
@@ -16649,7 +15939,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 195,
+      "taken": 202,
       "total": 302
      }
     },
@@ -16980,7 +16270,7 @@
      "trailers": true,
      "soldOut": false,
      "seats": {
-      "taken": 15,
+      "taken": 22,
       "total": 302
      }
     },
@@ -17128,6 +16418,19 @@
      "seats": null
     },
     {
+     "id": "149965215",
+     "movieId": "visa-vintara-saradaga-85937",
+     "date": "2027-01-02",
+     "listed": 540,
+     "screen": "laser",
+     "is3D": false,
+     "openCaption": false,
+     "language": "Telugu with English subtitles",
+     "trailers": true,
+     "soldOut": false,
+     "seats": null
+    },
+    {
      "id": "146092708",
      "movieId": "avengers-doomsday-70533",
      "date": "2027-01-02",
@@ -17151,7 +16454,10 @@
      "language": null,
      "trailers": true,
      "soldOut": false,
-     "seats": null
+     "seats": {
+      "taken": 72,
+      "total": 302
+     }
     },
     {
      "id": "149918555",
@@ -17307,7 +16613,10 @@
      "language": null,
      "trailers": true,
      "soldOut": false,
-     "seats": null
+     "seats": {
+      "taken": 79,
+      "total": 212
+     }
     },
     {
      "id": "149918389",
@@ -17440,19 +16749,6 @@
      "seats": null
     },
     {
-     "id": "149918554",
-     "movieId": "pendulum-82510",
-     "date": "2027-01-02",
-     "listed": 720,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
      "id": "149965294",
      "movieId": "you-can-see-everything-85142",
      "date": "2027-01-02",
@@ -17460,6 +16756,19 @@
      "screen": "laser",
      "is3D": false,
      "openCaption": true,
+     "language": null,
+     "trailers": true,
+     "soldOut": false,
+     "seats": null
+    },
+    {
+     "id": "149918554",
+     "movieId": "pendulum-82510",
+     "date": "2027-01-02",
+     "listed": 720,
+     "screen": "laser",
+     "is3D": false,
+     "openCaption": false,
      "language": null,
      "trailers": true,
      "soldOut": false,
@@ -17502,7 +16811,10 @@
      "language": null,
      "trailers": true,
      "soldOut": false,
-     "seats": null
+     "seats": {
+      "taken": 209,
+      "total": 302
+     }
     },
     {
      "id": "146092709",
@@ -17671,7 +16983,10 @@
      "language": null,
      "trailers": true,
      "soldOut": false,
-     "seats": null
+     "seats": {
+      "taken": 158,
+      "total": 212
+     }
     },
     {
      "id": "149918388",
@@ -17866,7 +17181,10 @@
      "language": null,
      "trailers": true,
      "soldOut": false,
-     "seats": null
+     "seats": {
+      "taken": 225,
+      "total": 302
+     }
     },
     {
      "id": "149117491",
@@ -18035,7 +17353,10 @@
      "language": null,
      "trailers": true,
      "soldOut": false,
-     "seats": null
+     "seats": {
+      "taken": 141,
+      "total": 212
+     }
     },
     {
      "id": "149918364",
@@ -18142,6 +17463,19 @@
      "seats": null
     },
     {
+     "id": "149918332",
+     "movieId": "visa-vintara-saradaga-85937",
+     "date": "2027-01-02",
+     "listed": 1145,
+     "screen": "laser",
+     "is3D": false,
+     "openCaption": false,
+     "language": "Telugu with English subtitles",
+     "trailers": true,
+     "soldOut": false,
+     "seats": null
+    },
+    {
      "id": "149117915",
      "movieId": "jumanji-open-world-78614",
      "date": "2027-01-02",
@@ -18178,7 +17512,10 @@
      "language": null,
      "trailers": true,
      "soldOut": false,
-     "seats": null
+     "seats": {
+      "taken": 208,
+      "total": 302
+     }
     },
     {
      "id": "149918496",
@@ -18399,7 +17736,10 @@
      "language": null,
      "trailers": true,
      "soldOut": false,
-     "seats": null
+     "seats": {
+      "taken": 46,
+      "total": 212
+     }
     },
     {
      "id": "149918390",
@@ -18490,7 +17830,10 @@
      "language": null,
      "trailers": true,
      "soldOut": false,
-     "seats": null
+     "seats": {
+      "taken": 4,
+      "total": 302
+     }
     },
     {
      "id": "149965345",
@@ -19619,6 +18962,19 @@
      "is3D": false,
      "openCaption": false,
      "language": null,
+     "trailers": true,
+     "soldOut": false,
+     "seats": null
+    },
+    {
+     "id": "149918335",
+     "movieId": "visa-vintara-saradaga-85937",
+     "date": "2027-01-03",
+     "listed": 1145,
+     "screen": "laser",
+     "is3D": false,
+     "openCaption": false,
+     "language": "Telugu with English subtitles",
      "trailers": true,
      "soldOut": false,
      "seats": null
@@ -21132,6 +20488,19 @@
      "seats": null
     },
     {
+     "id": "149918338",
+     "movieId": "visa-vintara-saradaga-85937",
+     "date": "2027-01-04",
+     "listed": 1145,
+     "screen": "laser",
+     "is3D": false,
+     "openCaption": false,
+     "language": "Telugu with English subtitles",
+     "trailers": true,
+     "soldOut": false,
+     "seats": null
+    },
+    {
      "id": "149117907",
      "movieId": "jumanji-open-world-78614",
      "date": "2027-01-04",
@@ -22211,19 +21580,6 @@
      "seats": null
     },
     {
-     "id": "149918340",
-     "movieId": "mysaa-85481",
-     "date": "2027-01-05",
-     "listed": 930,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": "Telugu with English subtitles",
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
      "id": "149965363",
      "movieId": "irandu-vaanam-85696",
      "date": "2027-01-05",
@@ -22232,6 +21588,19 @@
      "is3D": false,
      "openCaption": false,
      "language": "Tamil with English subtitles",
+     "trailers": true,
+     "soldOut": false,
+     "seats": null
+    },
+    {
+     "id": "149918340",
+     "movieId": "mysaa-85481",
+     "date": "2027-01-05",
+     "listed": 930,
+     "screen": "laser",
+     "is3D": false,
+     "openCaption": false,
+     "language": "Telugu with English subtitles",
      "trailers": true,
      "soldOut": false,
      "seats": null
@@ -22596,6 +21965,19 @@
      "is3D": false,
      "openCaption": true,
      "language": null,
+     "trailers": true,
+     "soldOut": false,
+     "seats": null
+    },
+    {
+     "id": "149918341",
+     "movieId": "visa-vintara-saradaga-85937",
+     "date": "2027-01-05",
+     "listed": 1145,
+     "screen": "laser",
+     "is3D": false,
+     "openCaption": false,
+     "language": "Telugu with English subtitles",
      "trailers": true,
      "soldOut": false,
      "seats": null
@@ -23108,8 +22490,8 @@
      "seats": null
     },
     {
-     "id": "149918565",
-     "movieId": "pendulum-82510",
+     "id": "149965217",
+     "movieId": "club-kid-84493",
      "date": "2027-01-06",
      "listed": 555,
      "screen": "laser",
@@ -23121,8 +22503,8 @@
      "seats": null
     },
     {
-     "id": "149965217",
-     "movieId": "club-kid-84493",
+     "id": "149918565",
+     "movieId": "pendulum-82510",
      "date": "2027-01-06",
      "listed": 555,
      "screen": "laser",
@@ -23415,6 +22797,19 @@
      "is3D": false,
      "openCaption": true,
      "language": null,
+     "trailers": true,
+     "soldOut": false,
+     "seats": null
+    },
+    {
+     "id": "149965216",
+     "movieId": "visa-vintara-saradaga-85937",
+     "date": "2027-01-06",
+     "listed": 735,
+     "screen": "laser",
+     "is3D": false,
+     "openCaption": false,
+     "language": "Telugu with English subtitles",
      "trailers": true,
      "soldOut": false,
      "seats": null
@@ -24161,6 +23556,19 @@
      "seats": null
     },
     {
+     "id": "149918344",
+     "movieId": "visa-vintara-saradaga-85937",
+     "date": "2027-01-06",
+     "listed": 1170,
+     "screen": "laser",
+     "is3D": false,
+     "openCaption": false,
+     "language": "Telugu with English subtitles",
+     "trailers": true,
+     "soldOut": false,
+     "seats": null
+    },
+    {
      "id": "149702956",
      "movieId": "puella-magi-madoka-magica-the-movie-rebellion-85840",
      "date": "2027-01-06",
@@ -24512,19 +23920,6 @@
      "seats": null
     },
     {
-     "id": "149965226",
-     "movieId": "hurricanna-84621",
-     "date": "2027-01-06",
-     "listed": 1380,
-     "screen": "laser",
-     "is3D": false,
-     "openCaption": false,
-     "language": null,
-     "trailers": true,
-     "soldOut": false,
-     "seats": null
-    },
-    {
      "id": "149965325",
      "movieId": "irandu-vaanam-85696",
      "date": "2027-01-06",
@@ -24533,6 +23928,19 @@
      "is3D": false,
      "openCaption": false,
      "language": "Tamil with English subtitles",
+     "trailers": true,
+     "soldOut": false,
+     "seats": null
+    },
+    {
+     "id": "149965226",
+     "movieId": "hurricanna-84621",
+     "date": "2027-01-06",
+     "listed": 1380,
+     "screen": "laser",
+     "is3D": false,
+     "openCaption": false,
+     "language": null,
      "trailers": true,
      "soldOut": false,
      "seats": null
@@ -24876,8 +24284,8 @@
      "seats": null
     },
     {
-     "id": "149954817",
-     "movieId": "hurricanna-84621",
+     "id": "149527298",
+     "movieId": "artificial-85018",
      "date": "2027-01-07",
      "listed": 1035,
      "screen": "laser",
@@ -24889,8 +24297,8 @@
      "seats": null
     },
     {
-     "id": "149527298",
-     "movieId": "artificial-85018",
+     "id": "149954817",
+     "movieId": "hurricanna-84621",
      "date": "2027-01-07",
      "listed": 1035,
      "screen": "laser",
@@ -25201,8 +24609,8 @@
      "seats": null
     },
     {
-     "id": "149954816",
-     "movieId": "hurricanna-84621",
+     "id": "149527363",
+     "movieId": "artificial-85018",
      "date": "2027-01-07",
      "listed": 1365,
      "screen": "laser",
@@ -25214,8 +24622,8 @@
      "seats": null
     },
     {
-     "id": "149527363",
-     "movieId": "artificial-85018",
+     "id": "149954816",
+     "movieId": "hurricanna-84621",
      "date": "2027-01-07",
      "listed": 1365,
      "screen": "laser",
@@ -28961,6 +28369,214 @@
      "id": "149689368",
      "movieId": "bunker-85387",
      "date": "2027-01-18",
+     "listed": 1350,
+     "screen": "laser",
+     "is3D": false,
+     "openCaption": false,
+     "language": null,
+     "trailers": true,
+     "soldOut": false,
+     "seats": null
+    },
+    {
+     "id": "148607281",
+     "movieId": "fing-83951",
+     "date": "2027-01-19",
+     "listed": 765,
+     "screen": "laser",
+     "is3D": false,
+     "openCaption": false,
+     "language": null,
+     "trailers": true,
+     "soldOut": false,
+     "seats": null
+    },
+    {
+     "id": "149689671",
+     "movieId": "the-liberation-84503",
+     "date": "2027-01-19",
+     "listed": 780,
+     "screen": "laser",
+     "is3D": false,
+     "openCaption": false,
+     "language": null,
+     "trailers": true,
+     "soldOut": false,
+     "seats": null
+    },
+    {
+     "id": "149527279",
+     "movieId": "artificial-85018",
+     "date": "2027-01-19",
+     "listed": 795,
+     "screen": "laser",
+     "is3D": false,
+     "openCaption": false,
+     "language": null,
+     "trailers": true,
+     "soldOut": false,
+     "seats": null
+    },
+    {
+     "id": "149689370",
+     "movieId": "bunker-85387",
+     "date": "2027-01-19",
+     "listed": 810,
+     "screen": "laser",
+     "is3D": false,
+     "openCaption": false,
+     "language": null,
+     "trailers": true,
+     "soldOut": false,
+     "seats": null
+    },
+    {
+     "id": "148607282",
+     "movieId": "fing-83951",
+     "date": "2027-01-19",
+     "listed": 930,
+     "screen": "laser",
+     "is3D": false,
+     "openCaption": true,
+     "language": null,
+     "trailers": true,
+     "soldOut": false,
+     "seats": null
+    },
+    {
+     "id": "149689668",
+     "movieId": "the-liberation-84503",
+     "date": "2027-01-19",
+     "listed": 960,
+     "screen": "laser",
+     "is3D": false,
+     "openCaption": false,
+     "language": null,
+     "trailers": true,
+     "soldOut": false,
+     "seats": null
+    },
+    {
+     "id": "149689371",
+     "movieId": "bunker-85387",
+     "date": "2027-01-19",
+     "listed": 990,
+     "screen": "laser",
+     "is3D": false,
+     "openCaption": false,
+     "language": null,
+     "trailers": true,
+     "soldOut": false,
+     "seats": null
+    },
+    {
+     "id": "149701568",
+     "movieId": "puella-magi-madoka-magica-the-movie-walpurgisnacht-rising-85770",
+     "date": "2027-01-19",
+     "listed": 990,
+     "screen": "laser",
+     "is3D": false,
+     "openCaption": false,
+     "language": "Japanese with English subtitles",
+     "trailers": false,
+     "soldOut": false,
+     "seats": null
+    },
+    {
+     "id": "149689669",
+     "movieId": "the-liberation-84503",
+     "date": "2027-01-19",
+     "listed": 1140,
+     "screen": "laser",
+     "is3D": false,
+     "openCaption": false,
+     "language": null,
+     "trailers": true,
+     "soldOut": false,
+     "seats": null
+    },
+    {
+     "id": "149376827",
+     "movieId": "puella-magi-madoka-magica-the-movie-walpurgisnacht-rising-85770",
+     "date": "2027-01-19",
+     "listed": 1140,
+     "screen": "laser",
+     "is3D": false,
+     "openCaption": false,
+     "language": "Dubbed in English",
+     "trailers": false,
+     "soldOut": false,
+     "seats": null
+    },
+    {
+     "id": "149366601",
+     "movieId": "cowboy-bebop-the-movie-85850",
+     "date": "2027-01-19",
+     "listed": 1140,
+     "screen": "laser",
+     "is3D": false,
+     "openCaption": false,
+     "language": "Japanese with English subtitles",
+     "trailers": true,
+     "soldOut": false,
+     "seats": null
+    },
+    {
+     "id": "149291780",
+     "movieId": "bunker-85387",
+     "date": "2027-01-19",
+     "listed": 1170,
+     "screen": "laser",
+     "is3D": false,
+     "openCaption": true,
+     "language": null,
+     "trailers": true,
+     "soldOut": false,
+     "seats": null
+    },
+    {
+     "id": "149527272",
+     "movieId": "artificial-85018",
+     "date": "2027-01-19",
+     "listed": 1185,
+     "screen": "laser",
+     "is3D": false,
+     "openCaption": false,
+     "language": null,
+     "trailers": true,
+     "soldOut": false,
+     "seats": null
+    },
+    {
+     "id": "149932899",
+     "movieId": "cowboy-bebop-the-movie-85850",
+     "date": "2027-01-19",
+     "listed": 1200,
+     "screen": "laser",
+     "is3D": false,
+     "openCaption": false,
+     "language": "Japanese with English subtitles",
+     "trailers": true,
+     "soldOut": false,
+     "seats": null
+    },
+    {
+     "id": "149689670",
+     "movieId": "the-liberation-84503",
+     "date": "2027-01-19",
+     "listed": 1320,
+     "screen": "laser",
+     "is3D": false,
+     "openCaption": false,
+     "language": null,
+     "trailers": true,
+     "soldOut": false,
+     "seats": null
+    },
+    {
+     "id": "149689372",
+     "movieId": "bunker-85387",
+     "date": "2027-01-19",
      "listed": 1350,
      "screen": "laser",
      "is3D": false,

@@ -18,9 +18,11 @@ If the user names one theater, refresh only that one. The others are left as the
 
 ## 1. Start
 
+Each refresh replaces the last one in `data/`, and git is the only history we have. If `git status` shows an earlier refresh that isn't committed, ask the user about committing it first.
+
 1. Note the start time in UTC: `date -u +%Y-%m-%dT%H:%M:%SZ`. You'll pass it as `--since`, so pages read earlier in the session don't leak in.
 2. Load the Chrome tools, open a new tab, and go to a theater page below.
-3. Run all of [readers.js](readers.js) in that tab with the JavaScript tool. It clears the last run's leftovers and stores the readers in the tab. Use the same tab throughout, and don't run it again partway: that discards what's been collected.
+3. Run all of [readers.js](readers.js) in that tab with the JavaScript tool. It clears the last run's leftovers and stores the readers in the tab. If the waiting room came up, let it finish first. Use the same tab throughout, and don't run it again partway: that discards what's been collected.
 
 | Theater | Page |
 |---|---|
@@ -56,7 +58,7 @@ For each ID, about 28 per batch:
 - `navigate` to `https://www.amctheatres.com/showtimes/<id>/seats` (go straight there; without `/seats` the page redirects while you're reading it, and iframes don't work)
 - `javascript_tool`: `await eval(sessionStorage.readSeats)`
 
-Skip a showing that has started or sold out since. Then run `eval(sessionStorage.printSeats)` and run the save command again with the same `--since`.
+If a page reloads while it's being read, the batch stops there: carry on from that ID. Skip a showing that has started or sold out since. Then run `eval(sessionStorage.printSeats)` and run the save command again with the same `--since`.
 
 ## 4. Read what new movies are about
 
@@ -84,12 +86,24 @@ A banner may ask to accept Rotten Tomatoes' terms. Leave it for the user; the re
 bun run data && bun test && bun run lint && bun run build
 ```
 
-- **Unknown format error:** AMC added a screen or language type. Map it in `scripts/build-data.ts` (`screenOf` or `languageOf`). A new screen type also needs a place in `src/model.ts`, `src/images.ts`, `src/components/Emblem.tsx`, `src/App.tsx` and `src/index.css`. Never let it pass as laser.
+- **Unknown format error:** AMC added or reworded a screen, language or attribute. Reopen that day's page first, since wording has changed back within minutes. Then map it in `scripts/build-data.ts` (`screenOf` or `languageOf`), or add it to `KNOWN` if it doesn't affect the screen. A new screen type also needs a place in `src/model.ts`, `src/images.ts`, `src/components/Emblem.tsx`, `src/App.tsx` and `src/index.css`. Never let it pass as laser.
 - **Test failures:** some tests in `test/model.test.ts` state facts about one snapshot: a 7:00pm showing's ID, the one "No Trailers" showing, which dates are barely posted, room sizes. Update those only after confirming the new data is right. Rooms overlapping or repeated IDs are real errors.
 - **Spot check:** reopen one busy day per theater and compare its number of times and a few showings with `data/<theater>.txt`.
 - `bun run build` updates `localhost:4818` if `bun run serve` is running. Load it and look at each theater.
 
 Don't commit unless asked.
+
+### What AMC changed
+
+```sh
+bun scripts/check-changes.ts
+```
+
+We're still learning how AMC posts and changes its schedule, so do this every time until the user says we know enough. It compares this refresh with the last one: what was added, removed, moved or swapped, and how full each week was at each read.
+
+1. Go through every row of [assumptions.md](assumptions.md) and update its evidence and the "out of date" table. Add any new assumption you catch us making.
+2. If a lot changed at once, or in a way we haven't seen, reopen that day's page and make sure it's AMC and not our reader. A showing's own seat page doesn't settle it: those outlive the showing.
+3. If something in the app rests on an assumption that's now wrong, tell the user and suggest a fix. Don't change the app's rules without asking.
 
 ### Movies marked as leaving
 
@@ -106,6 +120,8 @@ The app marks a movie "Til Dec 31" when it's missing from the next Friday-to-Thu
 
 Per theater: dates covered, showings before and after, movies that arrived or left. Also seat counts read, anything skipped or unresolved, and when the data was captured. Say how many of the leaving banners have been right and wrong so far. A refresh after 5pm on a Wednesday is the first that can show new ones, so mention that if this one was earlier in the week. Movies new to the user get a "New" tag in the app by themselves.
 
+Then say what this refresh taught us: which assumptions got stronger, weaker or broke, how much of the last refresh had gone out of date, and when the next one would teach us the most. Suggest committing, so this read stays in the history.
+
 ## Things that look wrong but aren't
 
 - Listed times before 4am (12:00a, 2:30a) belong to the night before. `build-data.ts` handles it.
@@ -113,7 +129,8 @@ Per theater: dates covered, showings before and after, movies that arrived or le
 - "Private Theatre Rental" is not a movie and is left out of the app.
 - Today's page only lists showings that haven't started.
 - Empire had only 23 morning showings on New Year's Eve 2026. It really does close early.
-- Friday onward is usually posted by Wednesday afternoon, so later days are thin before then. The app says so on those days.
+- Days beyond the posted week are thin. The app says so on those days. When a week fills in is in [assumptions.md](assumptions.md).
+- Showings vanish, move by 15 to 30 minutes, or switch movies between refreshes, mostly at Empire. That's AMC.
 - Today's option in AMC's date menu has an empty value; the reader handles it.
 - The browser tool cuts strings at 1,000 characters and blocks text that looks like `key=value`. The readers avoid both, so keep that in mind if you change them.
 
@@ -125,5 +142,7 @@ Per theater: dates covered, showings before and after, movies that arrived or le
 - `data/scores.txt`: Rotten Tomatoes scores AMC doesn't show
 - `scripts/save-scrape.ts`: transcript to `data/`
 - `scripts/build-data.ts` (`bun run data`): `data/` to `src/data/showtimes.json`
+- `scripts/check-changes.ts`: what AMC changed between refreshes, from git history
+- `assumptions.md` (next to this file): what we believe about AMC's schedule, and the evidence
 - `scripts/check-leaving.ts`: whether movies marked as leaving really left
 - `scripts/theaters.ts`: the list of theaters

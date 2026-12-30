@@ -35,7 +35,7 @@ Rows in the timeline can be sorted by movie, start time or screen. With one movi
 
 ## Data
 
-A snapshot read from AMC's site, not a live feed: the app's footer and `data/captured.json` say when. Each theater has a file of showtimes in `data/`, covering about three weeks. `data/seats.txt` has seat counts for the first few days of Dolby and IMAX showings. `bun run data` turns them into `src/data/showtimes.json`.
+A snapshot read from AMC's site, not a live feed: the app's footer and `data/captured.json` say when. AMC removes and moves showings after posting them, so a day-old snapshot can be wrong about a few percent of today's; `bun scripts/check-changes.ts` compares every refresh in git. Each theater has a file of showtimes in `data/`, covering about three weeks. `data/seats.txt` has seat counts for the first few days of Dolby and IMAX showings. `bun run data` turns them into `src/data/showtimes.json`.
 
 Movies are assumed to start 25 minutes after the listed time (`TRAILER_MINUTES` in `src/model.ts`), except showings AMC marks "No Trailers".
 

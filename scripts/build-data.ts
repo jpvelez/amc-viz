@@ -43,12 +43,17 @@ for (const line of (await read('movies.txt')).trim().split('\n')) {
 }
 const unknown = new Set<string>()
 
+// AMC's wording can change: for a few minutes, some film showings said "70mm" instead of "70MM at AMC", and would have
+// passed as digital IMAX. So anything new stops the build until someone decides what it means.
+const KNOWN = /^((Laser|XL|IMAX|70MM) at AMC|70mm|No Trailers|Open Caption.*|ID Required|Alternative Content|Special Guest In-Person Q&A|Excluded from .*|Choose from .*)$/i
+const isFilm = (kind: string, attributes: string[]) => /70mm/i.test([kind, ...attributes].join())
+
 function screenOf(kind: string, attributes: string[]): Screen {
   // 3D, captions and languages are listed as their own groups, with the screen given as an attribute.
   if (kind === 'dolbycinemaatamcprime') return 'dolby'
   const imax = kind.startsWith('imax') || attributes.includes('IMAX at AMC')
-  if (imax) return attributes.includes('70MM at AMC') ? 'film' : 'imax'
-  if (attributes.includes('70MM at AMC')) unknown.add('70mm outside IMAX')
+  if (imax) return isFilm(kind, attributes) ? 'film' : 'imax'
+  if (isFilm(kind, attributes)) unknown.add('70mm outside IMAX')
   if (kind === 'amcprime' || kind === 'prime3d') return 'prime'
   if (kind === 'xl' || attributes.includes('XL at AMC')) return 'xl'
   if (kind === 'laseratamc' || attributes.includes('Laser at AMC')) return 'laser'
@@ -91,6 +96,7 @@ async function readShowings(theater: string) {
       if (!match) throw new Error(`Bad group: ${group}`)
       const [, kind, attrText, times] = match
       const attributes = attrText ? attrText.split(',') : []
+      for (const a of attributes) if (!KNOWN.test(a)) unknown.add(`"${a}"`)
       for (const entry of times.split(' ')) {
         const [id, time] = entry.replace('!', '').split('@')
         if (!/^\d+$/.test(id) || showings.has(id)) throw new Error(`Bad or repeated ID: ${entry}`)
@@ -116,7 +122,7 @@ async function readShowings(theater: string) {
 const theaters: Theater[] = []
 // Backwards, so the Empire comes first: it plays nearly everything, which keeps the movie order steady.
 for (const { id, name, area } of THEATERS.toReversed()) theaters.unshift({ id, name, area, scrapedAt: captured[id], showings: await readShowings(id) })
-if (unknown.size) throw new Error(`AMC formats this script doesn't know. Add them to screenOf or languageOf:\n${[...unknown].join('\n')}`)
+if (unknown.size) throw new Error(`AMC formats this script doesn't know. Add them to KNOWN, screenOf or languageOf:\n${[...unknown].join('\n')}`)
 
 const schedule: Schedule = { movies: [...movies.values()], theaters }
 await Bun.write(new URL('../src/data/showtimes.json', import.meta.url), JSON.stringify(schedule, null, 1))

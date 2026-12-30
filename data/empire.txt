@@ -1,22 +1,8 @@
-# 2026-12-29
-avengers-doomsday-70533|Avengers: Doomsday|2 HR 31 MIN|PG13|dolbycinemaatamcprime-0()145378865@10:15p|reald3d-1(Laser at AMC)146092606@11:15p|xl-2()149736453@9:30p 145282370@10:45p|laseratamc-3()149859188@11:00p
-jumanji-open-world-78614|Jumanji: Open World|2 HR 6 MIN|PG13|reald3d-3(Laser at AMC)149117882@9:30p
-dune-part-three-77032|Dune: Part Three|2 HR 30 MIN|PG13|imaxwithlaseratamc-0(IMAX at AMC)146092496@10:55p|laseratamc-3()149736499@9:30p
-werwulf-79305|Werwulf|2 HR 0 MIN|R|amcprime-0()148946541@10:30p|laseratamc-2()149859426@9:45p 149859342@10:00p
-mr-irrelevant-82875|Mr. Irrelevant|2 HR 5 MIN|PG13|laseratamc-1()149956509@10:45p
-the-debut-84449|The Debut|1 HR 45 MIN|R|laseratamc-1()149117761@8:45p 149956510@10:00p 149117770@11:30p
-hunger-games-sunrise-on-the-reaping-77249|The Hunger Games: Sunrise on the Reaping|2 HR 38 MIN|PG13|laseratamc-0()149859296@11:00p
-king-84718|King|3 HR 17 MIN|NR|hindienglishsubtitle-0(XL at AMC)149736470@10:30p|hindienglishsubtitle-1(Laser at AMC)149859453@11:00p
-focker-in-law-79564|Focker In-Law|1 HR 45 MIN|PG13|laseratamc-1()149859349@11:00p
-violent-night-2-77282|Violent Night 2|1 HR 50 MIN|R|laseratamc-0()149859371@11:00p
-all-of-a-sudden-84512|All of a Sudden|3 HR 16 MIN|PG13|laseratamc-0()149611621@10:15p
-look-back-85319|Look Back|1 HR 40 MIN|PG13|japaneseenglishsubtitle-0(Laser at AMC)149527307@8:45p 149859413@9:15p 149859233@10:00p 149527308@11:30p
-club-kid-84493|Club Kid|2 HR 2 MIN|R|laseratamc-1()148110756@10:00p
 # 2026-12-30
-avengers-doomsday-70533|Avengers: Doomsday|2 HR 31 MIN|PG13|dolbycinemaatamcprime-0()145378866@11:00a 145282363@2:45p 145282364@6:30p 145378867@10:15p|opencaption-1(Laser at AMC)146092718@1:00p|reald3d-2(Laser at AMC)146092599@12:00p 146092601@3:45p 146092600@7:30p 146092602@11:15p|xl-3()149736454@10:30a 145282371@11:30a 149736455@2:15p 145282367@3:15p 149736456@6:00p 145282365@7:00p 149736457@9:30p 145282366@10:45p|laseratamc-4()146092719@9:15a 149859450@11:15a 149859226@3:30p 146092721@4:45p 149859414@6:15p 149859225@7:15p 146092720@8:15p 149859193@11:00p 149859446@11:30p
-jumanji-open-world-78614|Jumanji: Open World|2 HR 6 MIN|PG13|prime3d-0()149117918@12:50p|amcprime-1()149117925@9:45a 149117924@4:00p 149117923@7:15p|opencaption-2(Laser at AMC)149117886@6:15p|englishspanishsubtitle-3(Laser at AMC)149859192@2:00p|reald3d-4(Laser at AMC)149117890@3:00p 149117887@9:30p|laseratamc-5()149117889@9:00a 149117888@12:00p
-dune-part-three-77032|Dune: Part Three|2 HR 30 MIN|PG13|imaxwithlaseratamc-0(IMAX at AMC)146092488@9:15a|imaxwithlaseratamc-1(IMAX at AMC)146092489@12:40p 146092490@4:05p 146092491@7:30p 146092487@10:55p|opencaption-2(Laser at AMC)148110762@6:30p|laseratamc-3()149736492@10:00a 148110758@11:30a 149736493@1:00p 148110760@3:00p 149736494@4:30p 149736495@8:00p 149736487@9:15p 148110764@10:00p
-werwulf-79305|Werwulf|2 HR 0 MIN|R|amcprime-0()148946542@10:30p|laseratamc-1()149859359@9:00a 148946531@11:15a 148946533@2:15p 149961024@3:15p 148946532@5:15p 148946530@8:15p 149117561@9:15p 149859347@11:15p
+avengers-doomsday-70533|Avengers: Doomsday|2 HR 31 MIN|PG13|dolbycinemaatamcprime-0()145378866@11:00a 145282363@2:45p 145282364@6:30p 145378867@10:15p|opencaption-1(Laser at AMC)146092718@1:00p|reald3d-2(Laser at AMC)146092599@12:00p 146092601@3:45p 146092600@7:30p 146092602@11:15p|xl-3()149736454@10:30a 145282371@11:30a 149736455@2:15p 145282367@3:15p 149736456@6:00p 145282365@7:00p 149736457@9:30p 145282366@10:45p|laseratamc-4()149859450@11:15a 149859226@3:30p 146092721@4:45p 149859414@6:15p 149859225@7:15p 146092720@8:15p 149859193@11:00p 149859446@11:30p
+jumanji-open-world-78614|Jumanji: Open World|2 HR 6 MIN|PG13|prime3d-0()149117918@12:50p|amcprime-1()149117925@9:45a 149117924@4:00p 149117923@7:15p|opencaption-2(Laser at AMC)149117886@6:15p|englishspanishsubtitle-3(Laser at AMC)149859192@2:00p|reald3d-4(Laser at AMC)149117890@3:00p 149117887@9:30p|laseratamc-5()149117888@12:00p
+dune-part-three-77032|Dune: Part Three|2 HR 30 MIN|PG13|imaxwithlaseratamc-1(IMAX at AMC)146092489@12:40p 146092490@4:05p 146092491@7:30p 146092487@10:55p|opencaption-2(Laser at AMC)148110762@6:30p|laseratamc-3()149736492@10:00a 148110758@11:30a 149736493@1:00p 148110760@3:00p 149736494@4:30p 149736495@8:00p 149736487@9:15p 148110764@10:00p
+werwulf-79305|Werwulf|2 HR 0 MIN|R|amcprime-0()148946542@10:30p|laseratamc-1()148946531@11:15a 148946533@2:15p 149961024@3:15p 148946532@5:15p 148946530@8:15p 149117561@9:15p 149859347@11:15p
 the-angry-birds-movie-3-79467|The Angry Birds Movie 3|1 HR 38 MIN|PG|opencaption-0(Laser at AMC)149117560@6:40p|spanishdubbed-1(Laser at AMC)149117482@3:15p|reald3d-2(Laser at AMC)149117562@4:00p|laseratamc-3()149117564@10:30a 149117563@1:15p
 mr-irrelevant-82875|Mr. Irrelevant|2 HR 5 MIN|PG13|laseratamc-0()149155522@10:00a 149155518@1:00p 149155519@4:00p 149155520@7:00p 149155521@10:00p
 the-debut-84449|The Debut|1 HR 45 MIN|R|opencaption-0(Laser at AMC)149117772@6:00p|laseratamc-1()149117781@9:45a 149117778@12:30p 149117776@3:15p 149117774@8:45p 149117783@11:30p
@@ -24,10 +10,9 @@ hunger-games-sunrise-on-the-reaping-77249|The Hunger Games: Sunrise on the Reapi
 king-84718|King|3 HR 17 MIN|NR|hindienglishsubtitle-0(XL at AMC)149736474@10:00a 149736475@2:15p 149859305@6:30p 149736476@10:45p|hindienglishsubtitle-1(Laser at AMC)149493409@12:00p 149859410@4:45p 149493557@6:45p 149859448@11:00p
 focker-in-law-79564|Focker In-Law|1 HR 45 MIN|PG13|opencaption-0(Laser at AMC)149859191@8:20p|laseratamc-1()149859360@10:15p
 disney-s-hexed-72478|Disney's Hexed|1 HR 49 MIN|PG|opencaption-0(Laser at AMC)149859411@2:00p|laseratamc-1()149859189@11:15a
-i-play-rocky-82739|I Play Rocky|2 HR 8 MIN|PG13|laseratamc-0()149859288@9:00a 149859190@5:15p
+i-play-rocky-82739|I Play Rocky|2 HR 8 MIN|PG13|laseratamc-0()149859190@5:15p
 violent-night-2-77282|Violent Night 2|1 HR 50 MIN|R|opencaption-0(Laser at AMC)149859228@10:45p
-dada-85251|Dada|2 HR 37 MIN|NR|teluguenglishsubtitle-0(Laser at AMC)149859447@9:15a
-look-back-85319|Look Back|1 HR 40 MIN|PG13|japaneseenglishsubtitle-0(Laser at AMC)149527310@9:00a 149527311@11:45a 149961021@2:00p 149527312@2:30p 149961022@4:40p 149527313@5:10p 149859343@7:15p 149527309@7:45p 149859344@9:45p 149527314@10:30p
+look-back-85319|Look Back|1 HR 40 MIN|PG13|japaneseenglishsubtitle-0(Laser at AMC)149527311@11:45a 149961021@2:00p 149527312@2:30p 149961022@4:40p 149527313@5:10p 149859343@7:15p 149527309@7:45p 149859344@9:45p 149527314@10:30p
 all-of-a-sudden-84512|All of a Sudden|3 HR 16 MIN|PG13|opencaption-0(Laser at AMC)149611625@6:15p|laseratamc-1()149611623@9:45a 149611624@2:00p 149611626@10:30p
 reality-85667|Reality|2 HR 40 MIN|NR|teluguenglishsubtitle-0(Laser at AMC)149859416@11:30a 149859415@9:45p
 club-kid-84493|Club Kid|2 HR 2 MIN|R|opencaption-0(Laser at AMC)149921084@12:35p|laseratamc-1()149859362@4:15p 149961023@7:15p
@@ -48,8 +33,8 @@ i-play-rocky-82739|I Play Rocky|2 HR 8 MIN|PG13|laseratamc-0()149859286@10:00a
 violent-night-2-77282|Violent Night 2|1 HR 50 MIN|R|laseratamc-0()149859311@11:00a
 look-back-85319|Look Back|1 HR 40 MIN|PG13|japaneseenglishsubtitle-0(Laser at AMC)149859258@10:00a
 all-of-a-sudden-84512|All of a Sudden|3 HR 16 MIN|PG13|laseratamc-0()149859364@10:00a
-club-kid-84493|Club Kid|2 HR 2 MIN|R|laseratamc-0()149859451@10:00a
 reality-85667|Reality|2 HR 40 MIN|NR|teluguenglishsubtitle-0(Laser at AMC)149966803@10:45a
+club-kid-84493|Club Kid|2 HR 2 MIN|R|laseratamc-0()149859451@10:00a
 pendulum-82510|Pendulum|1 HR 49 MIN|R|laseratamc-0()149859195@12:00p
 # 2027-01-01
 pendulum-special-q-a-with-writer-director-mark-heyman-inspired-by-his-true-life-story-85955|PENDULUM Special Q&A with writer/director Mark Heyman, inspired by his true-life story|2 HR 19 MIN|R|xl-0(Special Guest In-Person Q&A)149698038@7:00p
@@ -68,13 +53,14 @@ disney-s-hexed-72478|Disney's Hexed|1 HR 49 MIN|PG|laseratamc-0()149965347@1:15p
 i-play-rocky-82739|I Play Rocky|2 HR 8 MIN|PG13|laseratamc-0()149965348@4:10p
 violent-night-2-77282|Violent Night 2|1 HR 50 MIN|R|laseratamc-0()149965349@10:15p
 look-back-85319|Look Back|1 HR 40 MIN|PG13|japaneseenglishsubtitle-0(Laser at AMC)149527316@9:00a 149527317@11:45a 149527318@2:30p 149527319@5:10p 149527315@7:45p 149527320@10:30p
-pendulum-82510|Pendulum|1 HR 49 MIN|R|laseratamc-0()149918550@9:15a 149918549@12:00p 149918548@3:00p 149918547@5:45p 149292101@8:30p 149918551@11:15p
+irandu-vaanam-85696|Irandu Vaanam|2 HR 39 MIN|NR|tamilenglishsubtitle-0(Laser at AMC)149965341@10:45p
+all-of-a-sudden-84512|All of a Sudden|3 HR 16 MIN|PG13|laseratamc-0()149918427@10:15a 149918426@2:30p 149918424@6:45p 149918425@11:00p
+club-kid-84493|Club Kid|2 HR 2 MIN|R|laseratamc-0()149965301@10:00a 149965336@1:15p 149965241@6:45p
 you-can-see-everything-85142|You Can See Everything|2 HR 54 MIN|R|laseratamc-0()149965340@9:25a 149965237@9:45p
+pendulum-82510|Pendulum|1 HR 49 MIN|R|laseratamc-0()149918550@9:15a 149918549@12:00p 149918548@3:00p 149918547@5:45p 149292101@8:30p 149918551@11:15p
 mysaa-85481|Mysaa|2 HR 37 MIN|NR|teluguenglishsubtitle-0(Laser at AMC)149965357@9:30a 149918485@4:15p
 the-only-living-pickpocket-in-new-york-84370|The Only Living Pickpocket In New York|1 HR 28 MIN|R|fanfaves-0(Laser at AMC)149965213@10:00a
-club-kid-84493|Club Kid|2 HR 2 MIN|R|laseratamc-0()149965301@10:00a 149965336@1:15p 149965241@6:45p
-all-of-a-sudden-84512|All of a Sudden|3 HR 16 MIN|PG13|laseratamc-0()149918427@10:15a 149918426@2:30p 149918424@6:45p 149918425@11:00p
-irandu-vaanam-85696|Irandu Vaanam|2 HR 39 MIN|NR|tamilenglishsubtitle-0(Laser at AMC)149965341@10:45p
+visa-vintara-saradaga-85937|VISA - Vintara Saradaga|2 HR 30 MIN|NR|teluguenglishsubtitle-0(Laser at AMC)149965214@3:30p 149918328@7:00p
 # 2027-01-02
 avengers-doomsday-70533|Avengers: Doomsday|2 HR 31 MIN|PG13|dolbycinemaatamcprime-0()146092641@11:00a 146092642@2:45p 146092643@6:30p 146092644@10:15p|opencaption-1(Laser at AMC)146092709@12:45p|reald3d-2(Laser at AMC)146092592@12:00p 146092593@3:45p 146092594@7:30p 146092591@11:15p|xl-3()149918409@10:30a 146092785@11:30a 149918408@2:15p 146092782@3:15p 149918406@6:00p 146092783@7:00p 149918407@9:30p 146092784@10:45p|laseratamc-4()146092708@9:15a 149918389@11:15a 149918388@3:00p 146092710@4:30p 149918387@6:45p 146092711@8:15p 149918390@10:30p 146092712@12:00a
 jumanji-open-world-78614|Jumanji: Open World|2 HR 6 MIN|PG13|prime3d-0()149117910@12:50p|amcprime-1()149117917@9:45a 149117916@4:00p 149117915@7:15p|opencaption-2(Laser at AMC)149117898@12:00p|reald3d-3(Laser at AMC)149117900@3:10p 149117897@9:30p|laseratamc-4()149117899@9:00a 149117896@6:15p
@@ -91,14 +77,15 @@ disney-s-hexed-72478|Disney's Hexed|1 HR 49 MIN|PG|opencaption-0(Laser at AMC)14
 i-play-rocky-82739|I Play Rocky|2 HR 8 MIN|PG13|opencaption-0(Laser at AMC)149965346@5:15p|laseratamc-1()149965223@9:45p
 violent-night-2-77282|Violent Night 2|1 HR 50 MIN|R|opencaption-0(Laser at AMC)149965221@12:45p|laseratamc-1()149965345@11:00p
 look-back-85319|Look Back|1 HR 40 MIN|PG13|japaneseenglishsubtitle-0(Laser at AMC)149527322@9:00a 149527323@11:45a 149527324@2:30p 149527325@5:10p 149527321@7:45p 149527326@10:30p
+irandu-vaanam-85696|Irandu Vaanam|2 HR 39 MIN|NR|tamilenglishsubtitle-0(Laser at AMC)149965235@9:00p
+all-of-a-sudden-84512|All of a Sudden|3 HR 16 MIN|PG13|opencaption-0(Laser at AMC)149918464@2:15p|laseratamc-1()149918463@10:00a 149918465@6:30p 149918466@10:45p
+club-kid-84493|Club Kid|2 HR 2 MIN|R|opencaption-0(Laser at AMC)149965296@4:00p|laseratamc-1()149965302@7:00p
+you-can-see-everything-85142|You Can See Everything|2 HR 54 MIN|R|opencaption-0(Laser at AMC)149965294@12:00p
+visa-vintara-saradaga-85937|VISA - Vintara Saradaga|2 HR 30 MIN|NR|teluguenglishsubtitle-0(Laser at AMC)149965215@9:00a 149918332@7:05p
 pendulum-82510|Pendulum|1 HR 49 MIN|R|opencaption-0(Laser at AMC)149918552@5:45p|englishspanishsubtitle-1(Laser at AMC)149965358@2:20p|laseratamc-2()149918555@9:15a 149918554@12:00p 149918553@3:00p 149292102@8:30p 149918556@11:15p
 the-only-living-pickpocket-in-new-york-84370|The Only Living Pickpocket In New York|1 HR 28 MIN|R|fanfaves-0(Open Caption (On-screen Subtitles),Laser at AMC)149965231@9:30a
-all-of-a-sudden-84512|All of a Sudden|3 HR 16 MIN|PG13|opencaption-0(Laser at AMC)149918464@2:15p|laseratamc-1()149918463@10:00a 149918465@6:30p 149918466@10:45p
-you-can-see-everything-85142|You Can See Everything|2 HR 54 MIN|R|opencaption-0(Laser at AMC)149965294@12:00p
 puella-magi-madoka-magica-the-movie-rebellion-85840|Puella Magi Madoka Magica the Movie -Rebellion-|1 HR 56 MIN|NR|englishdubbed-0(Laser at AMC,Alternative Content)149702954@3:00p 149918399@6:00p
 mysaa-85481|Mysaa|2 HR 37 MIN|NR|teluguenglishsubtitle-0(Laser at AMC)149918331@3:30p
-club-kid-84493|Club Kid|2 HR 2 MIN|R|opencaption-0(Laser at AMC)149965296@4:00p|laseratamc-1()149965302@7:00p
-irandu-vaanam-85696|Irandu Vaanam|2 HR 39 MIN|NR|tamilenglishsubtitle-0(Laser at AMC)149965235@9:00p
 # 2027-01-03
 avengers-doomsday-70533|Avengers: Doomsday|2 HR 31 MIN|PG13|dolbycinemaatamcprime-0()146092637@11:00a 146092638@2:45p 146092639@6:30p 146092640@10:15p|opencaption-1(Laser at AMC)146092704@4:30p|reald3d-2(Laser at AMC)146092587@12:00p 146092588@3:45p 146092589@7:30p 146092590@11:15p|xl-3()146092779@3:15p 149918418@4:00p 146092780@7:00p 149918400@7:30p 146092781@10:45p 149918401@11:00p|laseratamc-4()146092706@9:15a 149918393@11:15a 146092707@12:45p 149918392@3:00p 149918391@6:45p 146092705@8:15p 149918394@10:30p
 jumanji-open-world-78614|Jumanji: Open World|2 HR 6 MIN|PG13|prime3d-0()149117906@12:50p|amcprime-1()149117913@9:45a 149117912@4:00p 149117911@7:15p|opencaption-2(Laser at AMC)149117903@12:00p|reald3d-3(Laser at AMC)149117905@3:00p 149117902@9:30p|laseratamc-4()149117904@9:00a 149117901@6:15p
@@ -115,14 +102,15 @@ disney-s-hexed-72478|Disney's Hexed|1 HR 49 MIN|PG|opencaption-0(Laser at AMC)14
 i-play-rocky-82739|I Play Rocky|2 HR 8 MIN|PG13|opencaption-0(Laser at AMC)149965342@5:25p|laseratamc-1()149965284@8:45p
 violent-night-2-77282|Violent Night 2|1 HR 50 MIN|R|opencaption-0(Laser at AMC)149965222@12:30p|laseratamc-1()149965224@9:45p
 look-back-85319|Look Back|1 HR 40 MIN|PG13|japaneseenglishsubtitle-0(Laser at AMC)149527328@9:00a 149527329@11:45a 149527330@2:30p 149527331@5:10p 149527327@7:45p 149527332@10:30p
+irandu-vaanam-85696|Irandu Vaanam|2 HR 39 MIN|NR|tamilenglishsubtitle-0(Laser at AMC)149965236@9:00p
+all-of-a-sudden-84512|All of a Sudden|3 HR 16 MIN|PG13|opencaption-0(Laser at AMC)149918456@2:15p|laseratamc-1()149918455@10:00a 149918457@6:30p 149918458@10:45p
+club-kid-84493|Club Kid|2 HR 2 MIN|R|opencaption-0(Laser at AMC)149965298@4:00p|laseratamc-1()149965297@7:00p
+you-can-see-everything-85142|You Can See Everything|2 HR 54 MIN|R|opencaption-0(Laser at AMC)149965367@11:45a
 pendulum-82510|Pendulum|1 HR 49 MIN|R|opencaption-0(Laser at AMC)149292103@8:30p|laseratamc-1()149918540@9:15a 149918539@12:00p 149918538@3:00p 149918537@5:45p 149918541@11:25p
 the-only-living-pickpocket-in-new-york-84370|The Only Living Pickpocket In New York|1 HR 28 MIN|R|fanfaves-0(Laser at AMC)149965280@9:45a
-all-of-a-sudden-84512|All of a Sudden|3 HR 16 MIN|PG13|opencaption-0(Laser at AMC)149918456@2:15p|laseratamc-1()149918455@10:00a 149918457@6:30p 149918458@10:45p
-you-can-see-everything-85142|You Can See Everything|2 HR 54 MIN|R|opencaption-0(Laser at AMC)149965367@11:45a
 puella-magi-madoka-magica-the-movie-rebellion-85840|Puella Magi Madoka Magica the Movie -Rebellion-|1 HR 56 MIN|NR|japaneseenglishsubtitle-0(Laser at AMC,Alternative Content)149702955@3:00p 149918423@6:00p
 mysaa-85481|Mysaa|2 HR 37 MIN|NR|teluguenglishsubtitle-0(Laser at AMC)149918334@3:30p
-club-kid-84493|Club Kid|2 HR 2 MIN|R|opencaption-0(Laser at AMC)149965298@4:00p|laseratamc-1()149965297@7:00p
-irandu-vaanam-85696|Irandu Vaanam|2 HR 39 MIN|NR|tamilenglishsubtitle-0(Laser at AMC)149965236@9:00p
+visa-vintara-saradaga-85937|VISA - Vintara Saradaga|2 HR 30 MIN|NR|teluguenglishsubtitle-0(Laser at AMC)149918335@7:05p
 # 2027-01-04
 avengers-doomsday-70533|Avengers: Doomsday|2 HR 31 MIN|PG13|dolbycinemaatamcprime-0()146092633@11:00a 146092634@2:45p 146092635@6:30p 146092636@10:15p|opencaption-1(Laser at AMC)146092703@8:15p|reald3d-2(Laser at AMC)146092583@12:00p 146092584@3:45p 146092585@7:30p 146092586@11:15p|xl-3()149918413@10:30a 146092771@11:30a 149918412@2:15p 146092778@3:15p 149918410@6:00p 146092776@7:00p 149918411@9:30p 146092777@10:45p|laseratamc-4()146092700@9:00a 149918377@11:15a 146092701@12:45p 149918376@3:00p 146092702@4:30p 149918375@6:45p 149918378@10:30p
 jumanji-open-world-78614|Jumanji: Open World|2 HR 6 MIN|PG13|prime3d-0()149117939@12:50p|amcprime-1()149117909@9:45a 149117908@4:00p 149117907@7:15p|opencaption-2(Laser at AMC)149117851@6:15p|reald3d-3(Laser at AMC)149117855@3:00p 149117852@9:30p|laseratamc-4()149117854@9:00a 149117853@12:00p
@@ -139,13 +127,14 @@ disney-s-hexed-72478|Disney's Hexed|1 HR 49 MIN|PG|opencaption-0(Laser at AMC)14
 i-play-rocky-82739|I Play Rocky|2 HR 8 MIN|PG13|opencaption-0(Laser at AMC)149965249@7:00p|laseratamc-1()149965354@5:25p
 violent-night-2-77282|Violent Night 2|1 HR 50 MIN|R|opencaption-0(Laser at AMC)149965359@3:15p|laseratamc-1()149965272@10:00p
 look-back-85319|Look Back|1 HR 40 MIN|PG13|japaneseenglishsubtitle-0(Laser at AMC)149527334@9:00a 149527335@11:45a 149527336@2:30p 149527337@5:10p 149527333@7:45p 149527338@10:30p
+irandu-vaanam-85696|Irandu Vaanam|2 HR 39 MIN|NR|tamilenglishsubtitle-0(Laser at AMC)149965225@9:45p
+all-of-a-sudden-84512|All of a Sudden|3 HR 16 MIN|PG13|opencaption-0(Laser at AMC)149918461@6:30p|laseratamc-1()149918459@10:00a 149918460@2:15p 149918462@10:45p
+club-kid-84493|Club Kid|2 HR 2 MIN|R|opencaption-0(Laser at AMC)149965312@1:00p|laseratamc-1()149965322@4:00p 149965321@7:00p
+you-can-see-everything-85142|You Can See Everything|2 HR 54 MIN|R|laseratamc-0()149965365@11:30a
 pendulum-82510|Pendulum|1 HR 49 MIN|R|englishspanishsubtitle-0(Laser at AMC)149965219@12:45p|laseratamc-1()149918545@9:15a 149918544@12:00p 149918543@3:00p 149918542@5:45p 149292104@8:30p 149918546@11:15p
 the-only-living-pickpocket-in-new-york-84370|The Only Living Pickpocket In New York|1 HR 28 MIN|R|fanfaves-0(Laser at AMC)149965339@9:25a
 mysaa-85481|Mysaa|2 HR 37 MIN|NR|teluguenglishsubtitle-0(Laser at AMC)149965277@9:30a 149918337@3:30p
-all-of-a-sudden-84512|All of a Sudden|3 HR 16 MIN|PG13|opencaption-0(Laser at AMC)149918461@6:30p|laseratamc-1()149918459@10:00a 149918460@2:15p 149918462@10:45p
-you-can-see-everything-85142|You Can See Everything|2 HR 54 MIN|R|laseratamc-0()149965365@11:30a
-club-kid-84493|Club Kid|2 HR 2 MIN|R|opencaption-0(Laser at AMC)149965312@1:00p|laseratamc-1()149965322@4:00p 149965321@7:00p
-irandu-vaanam-85696|Irandu Vaanam|2 HR 39 MIN|NR|tamilenglishsubtitle-0(Laser at AMC)149965225@9:45p
+visa-vintara-saradaga-85937|VISA - Vintara Saradaga|2 HR 30 MIN|NR|teluguenglishsubtitle-0(Laser at AMC)149918338@7:05p
 # 2027-01-05
 avengers-doomsday-70533|Avengers: Doomsday|2 HR 31 MIN|PG13|dolbycinemaatamcprime-0()146092631@11:00a 146092632@2:45p 146092629@6:30p 146092630@10:15p|opencaption-1(Laser at AMC)146092698@12:45p|reald3d-2(Laser at AMC)146092582@12:00p 146092579@3:45p 146092580@7:30p 146092581@11:15p|xl-3()149918417@10:30a 146092772@11:30a 149918416@2:15p 146092773@3:15p 149918414@6:00p 146092774@7:00p 149918415@9:30p 146092775@10:45p|laseratamc-4()146092697@9:00a 149918385@11:15a 149918384@3:00p 146092699@4:30p 149918383@6:45p 146092695@8:15p 149918386@10:30p
 jumanji-open-world-78614|Jumanji: Open World|2 HR 6 MIN|PG13|prime3d-0()149117938@12:50p|amcprime-1()149117942@9:45a 149117941@4:00p 149117940@7:15p|reald3d-2(Laser at AMC)149117860@3:00p 149117857@9:30p|laseratamc-3()149117859@9:00a 149117858@12:00p 149117856@6:15p
@@ -162,13 +151,14 @@ disney-s-hexed-72478|Disney's Hexed|1 HR 49 MIN|PG|opencaption-0(Laser at AMC)14
 i-play-rocky-82739|I Play Rocky|2 HR 8 MIN|PG13|laseratamc-0()149965247@5:00p
 violent-night-2-77282|Violent Night 2|1 HR 50 MIN|R|opencaption-0(Laser at AMC)149965360@6:45p|laseratamc-1()149965276@10:00p
 look-back-85319|Look Back|1 HR 40 MIN|PG13|japaneseenglishsubtitle-0(Laser at AMC)149527340@9:00a 149527341@11:45a 149527342@2:30p 149527343@5:10p 149527339@7:45p 149527344@10:30p
+irandu-vaanam-85696|Irandu Vaanam|2 HR 39 MIN|NR|tamilenglishsubtitle-0(Laser at AMC)149965363@3:30p
+all-of-a-sudden-84512|All of a Sudden|3 HR 16 MIN|PG13|opencaption-0(Laser at AMC)149918476@2:15p|laseratamc-1()149918475@10:00a 149918477@6:30p 149918478@10:45p
+club-kid-84493|Club Kid|2 HR 2 MIN|R|opencaption-0(Laser at AMC)149965314@7:00p|laseratamc-1()149965218@9:45a 149965316@4:00p
+you-can-see-everything-85142|You Can See Everything|2 HR 54 MIN|R|opencaption-0(Laser at AMC)149965364@11:30a
 pendulum-82510|Pendulum|1 HR 49 MIN|R|opencaption-0(Laser at AMC)149918558@3:00p|laseratamc-1()149918560@9:15a 149918559@12:00p 149918557@5:45p 149292105@8:30p 149918561@11:15p
 mysaa-85481|Mysaa|2 HR 37 MIN|NR|teluguenglishsubtitle-0(Laser at AMC)149965279@9:30a 149918340@3:30p
-club-kid-84493|Club Kid|2 HR 2 MIN|R|opencaption-0(Laser at AMC)149965314@7:00p|laseratamc-1()149965218@9:45a 149965316@4:00p
-all-of-a-sudden-84512|All of a Sudden|3 HR 16 MIN|PG13|opencaption-0(Laser at AMC)149918476@2:15p|laseratamc-1()149918475@10:00a 149918477@6:30p 149918478@10:45p
-you-can-see-everything-85142|You Can See Everything|2 HR 54 MIN|R|opencaption-0(Laser at AMC)149965364@11:30a
 the-only-living-pickpocket-in-new-york-84370|The Only Living Pickpocket In New York|1 HR 28 MIN|R|fanfaves-0(Open Caption (On-screen Subtitles),Laser at AMC)149965220@1:00p
-irandu-vaanam-85696|Irandu Vaanam|2 HR 39 MIN|NR|tamilenglishsubtitle-0(Laser at AMC)149965363@3:30p
+visa-vintara-saradaga-85937|VISA - Vintara Saradaga|2 HR 30 MIN|NR|teluguenglishsubtitle-0(Laser at AMC)149918341@7:05p
 hurricanna-84621|Hurricanna|1 HR 44 MIN|R|laseratamc-0()149965245@8:00p 149965246@10:45p
 # 2027-01-06
 avengers-doomsday-70533|Avengers: Doomsday|2 HR 31 MIN|PG13|dolbycinemaatamcprime-0()149611588@12:00p 149611589@3:30p 149611590@7:00p 149611591@10:30p|opencaption-1(Laser at AMC)149918429@12:45p|reald3d-2(Laser at AMC)146092575@12:30p 146092576@4:00p 146092577@7:30p 146092578@11:00p|xl-3()149918422@10:30a 146092696@11:30a 149918421@2:15p 146092692@3:00p 149918419@6:00p 146092693@6:30p 149918420@9:30p 146092694@10:00p|laseratamc-4()149918428@9:00a 149918398@11:15a 149918396@3:00p 149918430@4:30p 149918395@6:45p 149918431@8:15p 149918397@10:30p
@@ -186,15 +176,16 @@ disney-s-hexed-72478|Disney's Hexed|1 HR 49 MIN|PG|laseratamc-0()149965368@3:20p
 i-play-rocky-82739|I Play Rocky|2 HR 8 MIN|PG13|opencaption-0(Laser at AMC)149965269@4:25p
 violent-night-2-77282|Violent Night 2|1 HR 50 MIN|R|laseratamc-0()149965266@10:30p
 look-back-85319|Look Back|1 HR 40 MIN|PG13|japaneseenglishsubtitle-0(Laser at AMC)149527355@9:15a 149527346@12:00p 149527347@2:45p 149527348@5:30p 149527345@8:15p 149527349@11:00p
-pendulum-82510|Pendulum|1 HR 49 MIN|R|opencaption-0(Laser at AMC)149292106@8:30p|laseratamc-1()149918565@9:15a 149918564@12:00p 149918563@3:00p 149918562@5:45p 149918566@11:15p
+irandu-vaanam-85696|Irandu Vaanam|2 HR 39 MIN|NR|tamilenglishsubtitle-0(Laser at AMC)149965325@11:00p
+all-of-a-sudden-84512|All of a Sudden|3 HR 16 MIN|PG13|laseratamc-0()149918471@10:00a 149918472@2:15p 149918473@6:30p 149918474@10:45p
 club-kid-84493|Club Kid|2 HR 2 MIN|R|laseratamc-0()149965217@9:15a 149965305@4:00p 149965304@7:00p
+you-can-see-everything-85142|You Can See Everything|2 HR 54 MIN|R|opencaption-0(Laser at AMC)149965227@7:00p
+pendulum-82510|Pendulum|1 HR 49 MIN|R|opencaption-0(Laser at AMC)149292106@8:30p|laseratamc-1()149918565@9:15a 149918564@12:00p 149918563@3:00p 149918562@5:45p 149918566@11:15p
 the-only-living-pickpocket-in-new-york-84370|The Only Living Pickpocket In New York|1 HR 28 MIN|R|fanfaves-0(Laser at AMC)149965338@9:30a
 hurricanna-84621|Hurricanna|1 HR 44 MIN|R|opencaption-0(Laser at AMC)149965228@1:30p|laseratamc-1()149965230@9:45a 149965229@4:15p 149965356@8:35p 149965226@11:00p
-all-of-a-sudden-84512|All of a Sudden|3 HR 16 MIN|PG13|laseratamc-0()149918471@10:00a 149918472@2:15p 149918473@6:30p 149918474@10:45p
+visa-vintara-saradaga-85937|VISA - Vintara Saradaga|2 HR 30 MIN|NR|teluguenglishsubtitle-0(Laser at AMC)149965216@12:15p 149918344@7:30p
 mysaa-85481|Mysaa|2 HR 37 MIN|NR|teluguenglishsubtitle-0(Laser at AMC)149918343@3:45p
-you-can-see-everything-85142|You Can See Everything|2 HR 54 MIN|R|opencaption-0(Laser at AMC)149965227@7:00p
 puella-magi-madoka-magica-the-movie-rebellion-85840|Puella Magi Madoka Magica the Movie -Rebellion-|1 HR 56 MIN|NR|englishdubbed-0(Laser at AMC,Alternative Content)149702956@7:30p
-irandu-vaanam-85696|Irandu Vaanam|2 HR 39 MIN|NR|tamilenglishsubtitle-0(Laser at AMC)149965325@11:00p
 # 2027-01-07
 hurricanna-special-q-a-with-director-francesca-gregorini-85940|Hurricanna Special Q&A with Director, Francesca Gregorini|2 HR 14 MIN|R|laseratamc-0(Special Guest In-Person Q&A)149686744@7:00p
 avengers-doomsday-70533|Avengers: Doomsday|2 HR 31 MIN|PG13|dolbycinemaatamcprime-0()149611595@12:00p 149611594@3:30p 149611592@7:00p 149611593@10:30p|reald3d-1(Laser at AMC)146092573@12:30p 146092574@4:00p 146092571@7:30p 146092572@11:00p|xl-2()146092688@11:30a 146092689@3:00p 146092690@6:30p 146092691@10:00p
@@ -202,9 +193,9 @@ jumanji-open-world-78614|Jumanji: Open World|2 HR 6 MIN|PG13|opencaption-0(Laser
 dune-part-three-77032|Dune: Part Three|2 HR 30 MIN|PG13|imaxwithlaseratamc-0(IMAX at AMC)146199831@9:15a 146199833@12:40p 146199835@4:05p 146199837@7:30p 146199839@11:00p
 the-angry-birds-movie-3-79467|The Angry Birds Movie 3|1 HR 38 MIN|PG|reald3d-0(Laser at AMC)149117515@4:00p|laseratamc-1()149117517@10:30a 149117516@1:15p 149117513@6:40p 149117514@9:15p
 mr-irrelevant-82875|Mr. Irrelevant|2 HR 5 MIN|PG13|laseratamc-0()149155581@10:00a 149155577@1:00p 149155578@4:00p 149155579@7:00p 149155580@10:00p
+artificial-85018|Artificial|2 HR 20 MIN|PG13|amcprime-0()149954845@3:15p 149954846@6:30p 149954847@9:45p|laseratamc-1()149527297@2:00p 149527298@5:15p 149527299@8:30p 149527363@10:45p
 look-back-85319|Look Back|1 HR 40 MIN|PG13|japaneseenglishsubtitle-0(Laser at AMC)149527356@9:15a 149527351@12:00p 149527352@2:45p 149527353@5:30p 149527350@8:15p 149527354@11:00p
 hurricanna-84621|Hurricanna|1 HR 44 MIN|R|opencaption-0(Laser at AMC)149954815@8:00p|laseratamc-1()149954819@11:45a 149954818@2:30p 149954817@5:15p 149954816@10:45p
-artificial-85018|Artificial|2 HR 20 MIN|PG13|amcprime-0()149954845@3:15p 149954846@6:30p 149954847@9:45p|laseratamc-1()149527297@2:00p 149527298@5:15p 149527299@8:30p 149527363@10:45p
 billy-knight-85656|Billy Knight|1 HR 30 MIN|NR|laseratamc-0()149291701@7:00p
 coward-84351|Coward|2 HR 5 MIN|NR|frenchenglishsubtitle-0(ID Required,Laser at AMC)149650720@7:00p 149965287@7:45p
 blood-behind-us-85719|Blood Behind Us|1 HR 50 MIN|NR|laseratamc-0(ID Required)149611627@7:30p
@@ -277,38 +268,46 @@ billy-knight-85656|Billy Knight|1 HR 30 MIN|NR|opencaption-0(Laser at AMC)149291
 blood-behind-us-85719|Blood Behind Us|1 HR 50 MIN|NR|laseratamc-0(ID Required)149611638@5:30p 149611639@8:15p
 coward-84351|Coward|2 HR 5 MIN|NR|frenchenglishsubtitle-0(ID Required,Laser at AMC)149650719@7:30p
 # 2027-01-14
-private-theatre-rental-65421|Private Theatre Rental|||prvtrntall-0(Laser at AMC,Choose from Our Available Movie Selection)149199760@2:30p!
+private-theatre-rental-65421|Private Theatre Rental|||prvtrntall-0(Laser at AMC,Choose from Our Available Movie Selection)149199760@2:30p
 artificial-85018|Artificial|2 HR 20 MIN|PG13|laseratamc-0()149527261@10:00a 149527262@1:15p 149527263@4:30p 149527264@7:45p 149527265@11:00p
 fing-83951|Fing!|1 HR 40 MIN|PG|laseratamc-0()148607272@12:00p 148711461@6:00p
 bunker-85387|Bunker|1 HR 59 MIN|R|laseratamc-0()149291755@3:15p 149291756@6:15p 149291757@9:15p
 the-liberation-84503|The Liberation|2 HR 0 MIN|R|laseratamc-0()149689640@4:00p 149689641@7:00p 149689642@10:00p
 # 2027-01-15
 private-theatre-rental-65421|Private Theatre Rental|||prvtrntall-0(Laser at AMC,Choose from Our Available Movie Selection)149199739@2:30p
+artificial-85018|Artificial|2 HR 20 MIN|PG13|laseratamc-0()149527282@1:15p 149527275@7:45p
 the-liberation-84503|The Liberation|2 HR 0 MIN|R|laseratamc-0()149689652@10:00a 149689651@1:00p 149689648@4:00p 149689649@7:00p 149689650@10:00p
 bunker-85387|Bunker|1 HR 59 MIN|R|laseratamc-0()149291758@10:30a 149291759@1:30p 149291754@4:30p 149291760@7:30p 149291761@10:30p
 fing-83951|Fing!|1 HR 40 MIN|PG|laseratamc-0()148607273@12:45p 148607274@3:30p
-artificial-85018|Artificial|2 HR 20 MIN|PG13|laseratamc-0()149527282@1:15p 149527275@7:45p
 hurricanna-84621|Hurricanna|1 HR 44 MIN|R|laseratamc-0()149291884@4:30p
 # 2027-01-16
 private-theatre-rental-65421|Private Theatre Rental|||prvtrntall-0(Laser at AMC,Choose from Our Available Movie Selection)149199740@2:30p!
+artificial-85018|Artificial|2 HR 20 MIN|PG13|opencaption-0(Laser at AMC)149527278@1:15p|laseratamc-1()149527276@7:45p
 the-liberation-84503|The Liberation|2 HR 0 MIN|R|opencaption-0(Laser at AMC)149689656@1:00p|laseratamc-1()149689657@10:00a 149689653@4:00p 149689654@7:00p 149689655@10:00p
 puella-magi-madoka-magica-the-movie-walpurgisnacht-rising-85770|Puella Magi Madoka Magica The Movie -Walpurgisnacht Rising-|2 HR 0 MIN|NR|japaneseenglishsubtitle-0(No Trailers,Laser at AMC,Alternative Content)149965255@10:00a 149376824@3:00p 149689427@5:30p|englishdubbed-1(No Trailers,Laser at AMC,Alternative Content)149965254@12:30p 149701565@8:00p
 bunker-85387|Bunker|1 HR 59 MIN|R|opencaption-0(Laser at AMC)149291764@1:30p|laseratamc-1()149689357@10:30a 149689358@4:30p 149689359@7:30p 149689360@10:30p
 fing-83951|Fing!|1 HR 40 MIN|PG|opencaption-0(Laser at AMC)148607275@12:45p|laseratamc-1()148607276@3:30p
-artificial-85018|Artificial|2 HR 20 MIN|PG13|opencaption-0(Laser at AMC)149527278@1:15p|laseratamc-1()149527276@7:45p
 # 2027-01-17
 private-theatre-rental-65421|Private Theatre Rental|||prvtrntall-0(Laser at AMC,Choose from Our Available Movie Selection)149199741@2:30p!
+artificial-85018|Artificial|2 HR 20 MIN|PG13|opencaption-0(Laser at AMC)149527277@1:15p|laseratamc-1()149527273@7:45p
 the-liberation-84503|The Liberation|2 HR 0 MIN|R|opencaption-0(Laser at AMC)149689658@4:00p|laseratamc-1()149689662@10:00a 149689661@1:00p 149689659@7:00p 149689660@10:00p
 puella-magi-madoka-magica-the-movie-walpurgisnacht-rising-85770|Puella Magi Madoka Magica The Movie -Walpurgisnacht Rising-|2 HR 0 MIN|NR|japaneseenglishsubtitle-0(No Trailers,Laser at AMC,Alternative Content)149965257@10:00a 149701566@5:30p|englishdubbed-1(No Trailers,Laser at AMC,Alternative Content)149965256@12:30p 149376825@3:00p
 bunker-85387|Bunker|1 HR 59 MIN|R|opencaption-0(Laser at AMC)149291769@1:30p|laseratamc-1()149689361@10:30a 149689362@4:30p 149689363@7:30p 149689364@10:30p
 fing-83951|Fing!|1 HR 40 MIN|PG|opencaption-0(Laser at AMC)148607277@12:45p|laseratamc-1()148607278@3:30p
-artificial-85018|Artificial|2 HR 20 MIN|PG13|opencaption-0(Laser at AMC)149527277@1:15p|laseratamc-1()149527273@7:45p
 # 2027-01-18
 private-theatre-rental-65421|Private Theatre Rental|||prvtrntall-0(Laser at AMC,Choose from Our Available Movie Selection)149199742@2:30p!
+artificial-85018|Artificial|2 HR 20 MIN|PG13|opencaption-0(Laser at AMC)149527274@7:45p|laseratamc-1()149527280@1:15p
 the-liberation-84503|The Liberation|2 HR 0 MIN|R|opencaption-0(Laser at AMC)149689666@1:00p|laseratamc-1()149689667@10:00a 149689663@4:00p 149689664@7:00p 149689665@10:00p
 bunker-85387|Bunker|1 HR 59 MIN|R|opencaption-0(Laser at AMC)149291774@1:30p|laseratamc-1()149689365@10:30a 149689366@4:30p 149689367@7:30p 149689368@10:30p
 puella-magi-madoka-magica-the-movie-walpurgisnacht-rising-85770|Puella Magi Madoka Magica The Movie -Walpurgisnacht Rising-|2 HR 0 MIN|NR|englishdubbed-0(No Trailers,Laser at AMC,Alternative Content)149965259@11:30a 149701567@4:30p|japaneseenglishsubtitle-1(No Trailers,Laser at AMC,Alternative Content)149965258@2:00p 149376826@7:00p
 fing-83951|Fing!|1 HR 40 MIN|PG|opencaption-0(Laser at AMC)148607279@12:45p|laseratamc-1()148607280@3:30p
-artificial-85018|Artificial|2 HR 20 MIN|PG13|opencaption-0(Laser at AMC)149527274@7:45p|laseratamc-1()149527280@1:15p
 hurricanna-84621|Hurricanna|1 HR 44 MIN|R|laseratamc-0()149291889@4:30p
 cowboy-bebop-the-movie-85850|Cowboy Bebop: The Movie|1 HR 58 MIN||englishdubbed-0(ID Required,Laser at AMC)149366599@7:00p 149965369@8:00p 149932898@9:30p
+# 2027-01-19
+private-theatre-rental-65421|Private Theatre Rental|||prvtrntall-0(Laser at AMC,Excluded from 50% off Discount,Choose from Our Available Movie Selection)149199743@2:30p
+artificial-85018|Artificial|2 HR 20 MIN|PG13|laseratamc-0()149527279@1:15p 149527272@7:45p
+fing-83951|Fing!|1 HR 40 MIN|PG|opencaption-0(Laser at AMC)148607282@3:30p|laseratamc-1()148607281@12:45p
+the-liberation-84503|The Liberation|2 HR 0 MIN|R|laseratamc-0()149689671@1:00p 149689668@4:00p 149689669@7:00p 149689670@10:00p
+bunker-85387|Bunker|1 HR 59 MIN|R|opencaption-0(Laser at AMC)149291780@7:30p|laseratamc-1()149689370@1:30p 149689371@4:30p 149689372@10:30p
+puella-magi-madoka-magica-the-movie-walpurgisnacht-rising-85770|Puella Magi Madoka Magica The Movie -Walpurgisnacht Rising-|2 HR 0 MIN|NR|japaneseenglishsubtitle-0(No Trailers,Laser at AMC,Alternative Content,Excluded from 50% off Discount)149701568@4:30p|englishdubbed-1(No Trailers,Laser at AMC,Alternative Content,Excluded from 50% off Discount)149376827@7:00p
+cowboy-bebop-the-movie-85850|Cowboy Bebop: The Movie|1 HR 58 MIN||japaneseenglishsubtitle-0(ID Required,Laser at AMC)149366601@7:00p 149932899@8:00p
