@@ -109,10 +109,10 @@ td:has(> .until-start), .cell:has(> .until-start) { position: relative; }
 .until-start:hover svg { stroke: var(--muted); }
 .until-start button { position: sticky; z-index: 1; flex: none; padding: 3px 8px 3px 6px; color: var(--muted); font-size: 12px; white-space: nowrap; }
 .until-start:hover button { color: var(--text); }
-.cell > .until-start { flex-direction: row; top: 20px; left: -6px; }
+.cell > .until-start { flex-direction: row; top: 20px; }
 /* Comparing: a bar across every day starts each theater's times, like the dates in the timeline. Its name stays beside the movie. */
 td.banded { padding-block: 0; }
-.banded .cell { box-sizing: content-box; padding: 25px 0 3px; }
+.banded .cell { box-sizing: content-box; margin: 0 -6px; padding: 25px 6px 3px; } /* out to the lines between days, so lighting it up fills the column */
 .band-labels { position: absolute; top: 0; left: 100%; pointer-events: none; font-size: 11px; font-weight: 600; line-height: 20px; white-space: nowrap; }
 .band-labels span { position: sticky; top: 58px; display: block; padding-left: 7px; background: #1f232d; pointer-events: auto; }
 tbody th, .corner { position: sticky; left: 0; z-index: 1; background: var(--bg); text-align: left; font-weight: 400; }
