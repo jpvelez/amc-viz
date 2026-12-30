@@ -163,7 +163,8 @@ tbody .hidden-toggle { width: 100%; padding: 0 4px; }
 .hours > span { position: absolute; top: 12px; transform: translateX(-50%); white-space: nowrap; }
 .day { display: flex; border-top: 1px solid var(--line); min-height: 44px; }
 .day.weekend { background: #161921; }
-.day h2 { flex: none; margin: 0; padding: 6px 0 0 14px; font-size: 12px; font-weight: 400; color: var(--muted); line-height: 1.15; }
+/* Slides up into the corner beside the hours, and stays there while you scroll through its day. */
+.day h2 { position: sticky; top: 4px; z-index: 4; pointer-events: none; align-self: start; flex: none; margin: 0; padding: 6px 0 6px 14px; font-size: 12px; font-weight: 400; color: var(--muted); line-height: 1.15; }
 .day h2 strong { display: block; font-size: 15px; color: var(--text); }
 .track { position: relative; flex: 1; }
 .gridline { position: absolute; top: 0; bottom: 0; width: 1px; background: #1f222b; }
@@ -219,11 +220,13 @@ tbody .hidden-toggle { width: 100%; padding: 0 4px; }
 .window-slider input::-moz-range-thumb { box-sizing: border-box; width: 28px; height: 28px; border: 7px solid transparent; border-radius: 50%; background: var(--text); background-clip: padding-box; pointer-events: auto; cursor: ew-resize; }
 .window-slider input:focus-visible::-webkit-slider-thumb { box-shadow: inset 0 0 0 3px var(--muted); }
 
-.comparing h2 { position: relative; white-space: nowrap; }
+.day.comparing { display: grid; grid-template-columns: auto 1fr; }
+/* Across the whole day, below the hours and on top of its bars. The rest shares its row, so the day is all it can scroll through. */
+.comparing h2 { top: 52px; z-index: 2; grid-area: 1 / 1 / 2 / 3; height: 29px; background: #1f232d; white-space: nowrap; }
 .comparing h2 strong { display: inline; }
-.day.comparing { position: relative; }
-.day.comparing::before { content: ''; position: absolute; inset: 0 0 auto; height: 29px; background: #1f232d; }
-.day h2 .band-name { position: absolute; left: 24px; font-size: 11px; line-height: 20px; color: var(--muted); }
+.band-names { position: relative; grid-area: 1 / 1; }
+.band-names span { position: absolute; left: 24px; font-size: 11px; line-height: 20px; color: var(--muted); white-space: nowrap; }
+.comparing .track { grid-area: 1 / 2; }
 .band-line { position: absolute; left: -82px; right: 0; height: 1px; background: var(--line); opacity: 0.6; }
 .band-note { position: absolute; font-size: 12px; line-height: 20px; color: var(--muted); }
 .unposted { position: absolute; left: 12px; top: 12px; font-size: 12px; color: var(--muted); }

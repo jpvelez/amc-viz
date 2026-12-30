@@ -105,10 +105,12 @@ function Days({ days, movies, theaters, now, hours: [from, to], picks, only, sor
         const height = tops[tops.length - 1] + heights[heights.length - 1] + (comparing ? 6 : 2)
         return (
           <section key={date} className={`day ${comparing ? 'comparing' : ''} ${label.weekend ? 'weekend' : ''}`} style={{ height }} aria-label={`${label.name} ${label.date}`}>
-            <h2 style={{ width: LABEL_WIDTH }}>
-              <strong>{label.name}</strong> <span>{label.date}</span>
-              {comparing && bands.map((b, i) => <span key={b.theater.id} className="band-name" style={{ top: tops[i] }}>{b.theater.name}</span>)}
-            </h2>
+            <h2 style={comparing ? undefined : { width: LABEL_WIDTH }}><strong>{label.name}</strong> <span>{label.date}</span></h2>
+            {comparing && (
+              <div className="band-names" style={{ width: LABEL_WIDTH }}>
+                {bands.map((b, i) => <span key={b.theater.id} style={{ top: tops[i] }}>{b.theater.name}</span>)}
+              </div>
+            )}
             <div className="track">
               <span className="window-band" style={{ left: x(timeWindow[0]), width: x(timeWindow[1]) - x(timeWindow[0]) }} />
               {!comparing && bands[0].unposted && <span className="unposted">Most times not posted yet</span>}
