@@ -100,7 +100,7 @@ thead th { height: 58px; }
 .one-part .parts { margin-top: 2px; }
 td:has(> .until-start), .cell:has(> .until-start) { position: relative; }
 /* clip, not hidden: hidden would stop the label from staying in view. */
-.until-start { position: absolute; top: 0; bottom: 0; left: 0; display: flex; align-items: center; overflow: clip; cursor: pointer; }
+.until-start { position: absolute; top: 0; bottom: 0; left: 0; display: flex; align-items: center; overflow: clip; isolation: isolate; cursor: pointer; } /* isolated, so the label goes under the theater bars */
 /* A little grain, so it isn't mistaken for days without showings. The label has it too, to cover the arrow. */
 .until-start, .until-start button { background: #0d0f13 url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27160%27%20height=%27160%27%3E%3Cfilter%20id=%27g%27%3E%3CfeTurbulence%20type=%27fractalNoise%27%20baseFrequency=%270.9%27%20numOctaves=%272%27%20stitchTiles=%27stitch%27/%3E%3CfeColorMatrix%20values=%270%200%200%200%201%200%200%200%200%201%200%200%200%200%201%200.2%200%200%200%20-0.075%27/%3E%3C/filter%3E%3Crect%20width=%27160%27%20height=%27160%27%20filter=%27url%28%23g%29%27/%3E%3C/svg%3E"); }
 .until-start svg { position: absolute; left: 0; fill: none; stroke: #4a5060; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
