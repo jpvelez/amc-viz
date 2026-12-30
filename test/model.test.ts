@@ -14,7 +14,7 @@ test('trailers push the real start back 25 minutes', () => {
 
 test('no trailers means it starts on time', () => {
   expect(movieStart({ listed: 14 * 60, trailers: false })).toBe(14 * 60)
-  expect(theaters[0].showings.filter((s) => !s.trailers).map((s) => s.id)).toEqual(['148589935'])
+  expect([...new Set(showings.filter((s) => !s.trailers).map((s) => s.movieId))]).toEqual(['puella-magi-madoka-magica-the-movie-walpurgisnacht-rising-85770'])
 })
 
 test('late showings end after midnight', () => {
@@ -27,9 +27,9 @@ test('1am belongs to the night before', () => {
 })
 
 test('a showing is not past until its trailers are over', () => {
-  const s = showings.find((s) => s.id === '148963320')! // 7:00pm Dolby, Dec 28
-  expect(isPast(s, { date: s.date, minutes: 19 * 60 + 20 })).toBe(false)
-  expect(isPast(s, { date: s.date, minutes: 19 * 60 + 26 })).toBe(true)
+  const s = showings.find((s) => s.id === '149908253')! // 7:15pm Dolby, Jan 1
+  expect(isPast(s, { date: s.date, minutes: 19 * 60 + 35 })).toBe(false)
+  expect(isPast(s, { date: s.date, minutes: 19 * 60 + 41 })).toBe(true)
 })
 
 test('the 5 to 11 window needs the whole movie to fit', () => {

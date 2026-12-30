@@ -104,11 +104,16 @@ if (unresolved.length) throw new Error(unresolved.join('\n'))
 
 // Readers print a movie's title, length and rating once per refresh. Put them on every row, so each file stands alone.
 const isGroup = (field: string) => /^[a-z0-9]+-\d+\(/.test(field)
+// Always title|length|rating: a movie can lack a rating, and one whose showings today have all started has no groups.
+const detailsIn = (fields: string[]) => {
+  const own = fields.filter((field) => !isGroup(field))
+  return [own[0], own[1] ?? '', own[2] ?? ''].join('|')
+}
 const details = new Map<string, string>()
 const learn = (rows: string[]) => {
   for (const row of rows) {
     const [id, ...fields] = row.split('|')
-    if (fields.length && !isGroup(fields[0])) details.set(id, fields.slice(0, fields.findIndex(isGroup)).join('|'))
+    if (fields.length && !isGroup(fields[0])) details.set(id, detailsIn(fields))
   }
 }
 const oldFiles = new Map<string, string>()
@@ -120,7 +125,7 @@ for (const { rows } of days.values()) learn(rows)
 function complete(row: string) {
   const [id, ...fields] = row.split('|')
   if (!details.has(id)) throw new Error(`No title or length for ${id}`)
-  return [id, details.get(id), ...fields.slice(fields.findIndex(isGroup))].join('|')
+  return [id, details.get(id), ...fields.filter(isGroup)].join('|')
 }
 
 const captured: Record<string, string> = JSON.parse(await readOld('captured.json', '{}'))
@@ -138,7 +143,9 @@ for (const { id, slug, name } of THEATERS) {
   if (span !== mine.length) throw new Error(`${name}: missing days between ${mine[0].date} and ${mine.at(-1)!.date}. Read: ${mine.map((d) => d.date).join(' ')}`)
 
   refreshed.add(id)
-  files.set(id, `${mine.filter((d) => d.rows.length).map((d) => [`# ${d.date}`, ...d.rows.map(complete)].join('\n')).join('\n')}\n`)
+  // Movies listed with no times left that day are skipped.
+  const listed = mine.map((d) => ({ date: d.date, rows: d.rows.filter((row) => row.split('|').some(isGroup)).map(complete) }))
+  files.set(id, `${listed.filter((d) => d.rows.length).map((d) => [`# ${d.date}`, ...d.rows].join('\n')).join('\n')}\n`)
   captured[id] = `${mine.map((d) => d.at).sort().at(-1)!.slice(0, 16)}:00Z`
   const count = (text: string) => text.match(/@\d/g)?.length ?? 0
   console.log(`${name}: ${mine[0].date} to ${mine.at(-1)!.date}, ${count(files.get(id)!)} showings (was ${count(oldFiles.get(id)!)})`)
@@ -146,7 +153,7 @@ for (const { id, slug, name } of THEATERS) {
   for (const { rows } of mine.slice(0, Number(args['seat-days']))) {
     for (const row of rows) {
       for (const group of row.split('|').filter((f) => /^(dolby|imax)/.test(f) || (isGroup(f) && f.includes('IMAX at AMC')))) {
-        seatPages.push(...group.slice(group.indexOf(')') + 1).split(' ').filter((s) => !s.endsWith('!')).map((s) => s.split('@')[0]))
+        seatPages.push(...group.slice(group.lastIndexOf(')') + 1).split(' ').filter((s) => !s.endsWith('!')).map((s) => s.split('@')[0]))
       }
     }
   }

@@ -73,7 +73,7 @@ export function WeekGrid({ days, movies, theaters, now, picks, fresh, only, time
                       <span>
                         <strong>{movie.title}</strong>
                         {fresh.includes(movie.id) && <em className="new">New</em>}
-                        <small>{clock(movie.runtime + 720, false).replace(/^12:/, '0:')} · {movie.rating}</small>
+                        <small>{clock(movie.runtime + 720, false).replace(/^12:/, '0:')}{movie.rating && ` · ${movie.rating}`}</small>
                         {first && first > now.date && <small className="from">from {dayLabel(first, now.date).name} {dayLabel(first, now.date).date}</small>}
                       </span>
                     </button>

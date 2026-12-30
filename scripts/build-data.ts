@@ -87,7 +87,7 @@ async function readShowings(theater: string) {
     movies.set(movieId, { id: movieId, title, runtime: Number(h) * 60 + Number(m), rating, image: images[movieId] ?? null, about: about.get(movieId) ?? null })
 
     for (const group of groups) {
-      const match = group.match(/^([a-z0-9]+)-\d+\((.*?)\)(.*)$/)
+      const match = group.match(/^([a-z0-9]+)-\d+\((.*)\)(\d.*)$/) // attributes can have brackets of their own
       if (!match) throw new Error(`Bad group: ${group}`)
       const [, kind, attrText, times] = match
       const attributes = attrText ? attrText.split(',') : []
@@ -101,7 +101,7 @@ async function readShowings(theater: string) {
           listed: minutes(time),
           screen: screenOf(kind, attributes),
           is3D: kind === 'reald3d' || kind === 'prime3d',
-          openCaption: kind === 'opencaption',
+          openCaption: kind === 'opencaption' || attributes.some((a) => a.startsWith('Open Caption')),
           language: languageOf(kind),
           trailers: !attributes.includes('No Trailers'),
           soldOut: entry.endsWith('!'),
