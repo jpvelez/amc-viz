@@ -77,11 +77,9 @@ function Days({ days, movies, theaters, now, hours: [from, to], picks, only, sor
   const rows = days.map((date) => ({
     date,
     bands: theaters.map((theater) => {
-      const all = theater.showings.filter((s) => s.date === date && highlighted(s))
-      // Side by side there is too much to fade, so showings outside your hours are left out.
-      const shown = comparing ? all.filter(fits) : all
+      const shown = theater.showings.filter((s) => s.date === date && highlighted(s))
       const unposted = barelyPosted(theater.showings, date)
-      const note = shown.length > 0 ? '' : all.length > 0 ? `${all.length} outside your hours` : unposted ? 'Not posted yet' : 'Not showing'
+      const note = shown.length > 0 ? '' : unposted ? 'Not posted yet' : 'Not showing'
       return { theater, note, unposted, overlap: busiest(shown, end), ...layoutDay(shown, movies, only.length > 0 ? 'theater' : sort, timeWindow) }
     }),
   }))
