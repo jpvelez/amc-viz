@@ -134,6 +134,8 @@ export function WeekGrid({ days, movies, hidden, theaters, now, picks, fresh, on
               // Comparing makes rows tall, so movies you didn't pick shrink to their titles.
               const hasTimes = theaters.length === 1 || picks.length === 0 || picked
               const bands = theaters.length > 1 && hasTimes ? bandsOf(movie) : null
+              // The movie's title can make the row taller than its bands. The last one fills what's left.
+              const toBottom = bands && `calc(100% - ${bands.slice(0, -1).reduce((sum, b) => sum + b.height + BAND_EXTRA, BAND_EXTRA)}px)`
               const start = starts.get(movie.id) ?? 0
               return (
                 <tr key={movie.id} data-slide={movie.id} data-movie={picked ? undefined : movie.id} className={picks.length > 0 && !picked ? 'dimmed' : ''}>
@@ -158,7 +160,7 @@ export function WeekGrid({ days, movies, hidden, theaters, now, picks, fresh, on
                           // Some theaters get a movie later than others.
                           const startHere = bands ? startsAt.get(t.id)!.get(movie.id) ?? 0 : 0
                           return (any || height) && (
-                            <div key={t.id} className="cell" style={{ height }}>
+                            <div key={t.id} className="cell" style={{ minHeight: height, height: t === bands?.at(-1)?.theater ? toBottom! : height }}>
                               {theaters.length > 1 && any && <h3 className="visually-hidden">{t.name}</h3>}
                               {i === 0 && startHere > 0 && untilStart(startHere)}
                               {cell.map((p) => (
