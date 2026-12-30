@@ -9,6 +9,7 @@ import { SCREENS } from './images.ts'
 import { SORTS } from './layout.ts'
 import { fromQuery, LINK_DEFAULTS, toQuery, type Linked } from './link.ts'
 import { clock, filmOf, fitsWindow, isPast, movieEnd, onePerFilm, plainTitle, SCREEN_ORDER, theaterNow, type Schedule, type Screen, type Showing } from './model.ts'
+import { poof } from './poof.ts'
 import { mergeOrder, moveMovie, type Order } from './order.ts'
 
 const { theaters: allTheaters, movies: allMovies } = data as Schedule
@@ -193,7 +194,13 @@ export default function App() {
   const move = (id: string, to: number) => update({ order: moveMovie(state.order, unpicked, id, to), fresh: seen(id) })
   const togglePick = (id: string) => update({ fresh: seen(id), picks: state.picks.includes(id) ? state.picks.filter((p) => p !== id) : [...state.picks, id] })
 
-  const hide = (id: string) => {
+  // It goes up in smoke where it was let go, or else from its place in the list, if that's in view.
+  const hide = (id: string, dragged?: HTMLElement) => {
+    const inList = document.querySelector<HTMLElement>(`.movie[data-slide="${id}"], [data-slide="${id}"] .movie`)
+    const box = inList?.getBoundingClientRect()
+    const list = inList?.closest('[data-reorder]')?.getBoundingClientRect()
+    if (dragged) poof(dragged)
+    else if (inList && box && list && box.right > list.left && box.left < list.right && box.bottom > list.top && box.top < list.bottom) poof(inList)
     const name = film(id)
     const isFilm = (other: string) => film(other) === name
     update({ hidden: [...state.hidden, name], picks: state.picks.filter((p) => !isFilm(p)), fresh: state.fresh.filter((f) => !isFilm(f)) })
@@ -231,7 +238,7 @@ export default function App() {
       peek(id)
     },
   })
-  const movieClicks = clicksThat(togglePick, hide) // Option-click is the quick way to say "not interested"
+  const movieClicks = clicksThat(togglePick, (id) => hide(id)) // Option-click is the quick way to say "not interested"
   const hiddenClicks = clicksThat((id) => unhide(film(id)))
   const shared = { days, movies, hidden, hiddenClicks, theaters, now, picks, fresh: state.fresh, onMove: move, onHide: hide, only, movieClicks, onOpen: (s: Showing) => setOpen({ s }) }
 

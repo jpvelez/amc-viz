@@ -21,7 +21,7 @@ type Props = {
   picks: string[]
   fresh: string[]
   onMove: (movieId: string, to: number) => void
-  onHide: (movieId: string) => void
+  onHide: (movieId: string, dragged: HTMLElement) => void
   only: Screen[]
   sort: Sort
   timeWindow: TimeWindow
@@ -41,7 +41,7 @@ export function Timeline(props: Props) {
   const { movies, hidden, picks, fresh, onMove, onHide, movieClicks, hiddenClicks } = props
   const ref = useRef<HTMLDivElement>(null)
   const rail = useRef<HTMLDivElement>(null)
-  useSlide(rail, 'x', picks)
+  useSlide(rail, 'x', picks, hidden.map((m) => m.id).join())
   const { width } = useDimensions(ref)
 
   return (

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Movie, MovieClicks } from '../model.ts'
+import { isCalm } from '../poof.ts'
 import { Still } from './Still.tsx'
 
 type Props = { movies: Movie[]; clicks: MovieClicks }
@@ -9,8 +10,7 @@ function useExpand() {
   const [expanded, setExpanded] = useState(false)
   const ref = useRef<HTMLButtonElement>(null)
   useEffect(() => {
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (expanded) ref.current?.scrollIntoView({ block: 'start', inline: 'start', behavior: calm ? 'instant' : 'smooth' })
+    if (expanded) ref.current?.scrollIntoView({ block: 'start', inline: 'start', behavior: isCalm() ? 'instant' : 'smooth' })
   }, [expanded])
   return { expanded, toggle: { ref, 'aria-expanded': expanded, onClick: () => setExpanded(!expanded) } }
 }

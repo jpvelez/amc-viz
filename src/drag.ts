@@ -13,7 +13,7 @@ window.addEventListener('touchmove', () => {}, { passive: false })
 // `list` is the scrolling element; the things being sorted are the [data-movie] elements inside it.
 // Nothing moves in the page until the drop: items only slide with transforms, which keeps the touch alive.
 // Pulling a movie out of the list, down from a row or right from a column, hides it instead.
-export function dragToReorder(down: ReactPointerEvent<HTMLElement>, axis: 'x' | 'y', onDrop: (id: string, to: number) => void, onHide: (id: string) => void) {
+export function dragToReorder(down: ReactPointerEvent<HTMLElement>, axis: 'x' | 'y', onDrop: (id: string, to: number) => void, onHide: (id: string, dragged: HTMLElement) => void) {
   const button = down.currentTarget
   const item = down.currentTarget.closest<HTMLElement>('[data-movie]')
   const list = item?.closest<HTMLElement>('[data-reorder]')
@@ -123,13 +123,15 @@ export function dragToReorder(down: ReactPointerEvent<HTMLElement>, axis: 'x' | 
     item.style.opacity = ''
     delete item.dataset.dragging
     zone?.remove()
-    ghost?.remove()
     // Letting go also counts as a click, which would pick the movie.
     const swallow = (e: Event) => { e.stopPropagation(); e.preventDefault() }
     window.addEventListener('click', swallow, { capture: true, once: true })
     setTimeout(() => window.removeEventListener('click', swallow, { capture: true }), 100)
-    if (drop && armed) onHide(item.dataset.movie!)
-    else if (drop && to !== from) onDrop(item.dataset.movie!, to)
+    if (drop && armed) {
+      list.dataset.settled = ''
+      onHide(item.dataset.movie!, ghost!)
+    } else if (drop && to !== from) onDrop(item.dataset.movie!, to)
+    ghost?.remove()
   }
 
   const hold = touch ? setTimeout(start, HOLD_MS) : undefined

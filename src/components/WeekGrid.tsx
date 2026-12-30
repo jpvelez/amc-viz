@@ -17,7 +17,7 @@ type Props = {
   picks: string[]
   fresh: string[]
   onMove: (movieId: string, to: number) => void
-  onHide: (movieId: string) => void
+  onHide: (movieId: string, dragged: HTMLElement) => void
   only: Screen[]
   timeMode: TimeMode
   movieClicks: MovieClicks
@@ -38,7 +38,7 @@ export function WeekGrid({ days, movies, hidden, theaters, now, picks, fresh, on
   const showings = theaters.flatMap((t) => t.showings)
   const ref = useRef<HTMLDivElement>(null)
   const { width } = useDimensions(ref)
-  useSlide(ref, 'y', picks)
+  useSlide(ref, 'y', picks, hidden.map((m) => m.id).join())
   const movieWidth = width < 700 ? 116 : 176
   const stillWidth = movieWidth < 150 ? 92 : 64
   const room = width - movieWidth
