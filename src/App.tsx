@@ -223,17 +223,17 @@ export default function App() {
     setOpen({ s, note: inHours ? `Next showing between ${from} and ${to}` : next[0] ? 'Next showing' : 'Last showing' })
     if (state.fresh.includes(id)) update({ fresh: seen(id) })
   }
-  const clicksThat = (act: (id: string) => void) => (id: string) => ({
-    onClick: (e: MouseEvent) => (e.metaKey || e.ctrlKey ? peek(id) : act(id)),
+  const clicksThat = (act: (id: string) => void, altAct = act) => (id: string) => ({
+    onClick: (e: MouseEvent) => (e.metaKey || e.ctrlKey ? peek(id) : e.altKey ? altAct(id) : act(id)),
     onContextMenu: (e: MouseEvent) => {
       if ((e.nativeEvent as PointerEvent).pointerType === 'touch') return // a long press is for dragging
       e.preventDefault()
       peek(id)
     },
   })
-  const movieClicks = clicksThat(togglePick)
+  const movieClicks = clicksThat(togglePick, hide) // Option-click is the quick way to say "not interested"
   const hiddenClicks = clicksThat((id) => unhide(film(id)))
-  const shared = { days, movies, hidden, hiddenClicks, theaters, now, picks, fresh: state.fresh, onMove: move, only, movieClicks, onOpen: (s: Showing) => setOpen({ s }) }
+  const shared = { days, movies, hidden, hiddenClicks, theaters, now, picks, fresh: state.fresh, onMove: move, onHide: hide, only, movieClicks, onOpen: (s: Showing) => setOpen({ s }) }
 
   const toggleHidden = () => {
     if (!open) return

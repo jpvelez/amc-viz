@@ -21,6 +21,7 @@ type Props = {
   picks: string[]
   fresh: string[]
   onMove: (movieId: string, to: number) => void
+  onHide: (movieId: string) => void
   only: Screen[]
   sort: Sort
   timeWindow: TimeWindow
@@ -37,7 +38,7 @@ const GROUP_GAP = 4
 const RIGHT_GAP = 16 // room for half a slider handle
 
 export function Timeline(props: Props) {
-  const { movies, hidden, picks, fresh, onMove, movieClicks, hiddenClicks } = props
+  const { movies, hidden, picks, fresh, onMove, onHide, movieClicks, hiddenClicks } = props
   const ref = useRef<HTMLDivElement>(null)
   const rail = useRef<HTMLDivElement>(null)
   useSlide(rail, 'x', picks)
@@ -47,7 +48,7 @@ export function Timeline(props: Props) {
     <div className="timeline">
       <div className="rail" ref={rail} data-reorder role="group" aria-label="Movies to show">
         {movies.map((m) => (
-          <button key={m.id} data-slide={m.id} data-movie={picks.includes(m.id) ? undefined : m.id} className="movie" aria-pressed={picks.includes(m.id)} {...movieClicks(m.id)} onPointerDown={(e) => dragToReorder(e, 'x', onMove)}>
+          <button key={m.id} data-slide={m.id} data-movie={picks.includes(m.id) ? undefined : m.id} className="movie" aria-pressed={picks.includes(m.id)} {...movieClicks(m.id)} onPointerDown={(e) => dragToReorder(e, 'x', onMove, onHide)}>
             <Still movie={m} width={48} height={34} />
             <strong>{m.title}</strong>
             {fresh.includes(m.id) && <em className="new">New</em>}

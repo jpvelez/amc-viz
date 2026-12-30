@@ -17,6 +17,7 @@ type Props = {
   picks: string[]
   fresh: string[]
   onMove: (movieId: string, to: number) => void
+  onHide: (movieId: string) => void
   only: Screen[]
   timeMode: TimeMode
   movieClicks: MovieClicks
@@ -33,7 +34,7 @@ const PARTS = [
 ]
 const partOf = (s: Showing) => PARTS.findIndex((p) => s.listed < p.until)
 
-export function WeekGrid({ days, movies, hidden, theaters, now, picks, fresh, only, timeMode, movieClicks, hiddenClicks, onMove, onOpen }: Props) {
+export function WeekGrid({ days, movies, hidden, theaters, now, picks, fresh, only, timeMode, movieClicks, hiddenClicks, onMove, onHide, onOpen }: Props) {
   const showings = theaters.flatMap((t) => t.showings)
   const ref = useRef<HTMLDivElement>(null)
   const { width } = useDimensions(ref)
@@ -72,7 +73,7 @@ export function WeekGrid({ days, movies, hidden, theaters, now, picks, fresh, on
               return (
                 <tr key={movie.id} data-slide={movie.id} data-movie={picked ? undefined : movie.id} className={picks.length > 0 && !picked ? 'dimmed' : ''}>
                   <th scope="row">
-                    <button className="movie" aria-pressed={picked} {...movieClicks(movie.id)} onPointerDown={(e) => dragToReorder(e, 'y', onMove)}>
+                    <button className="movie" aria-pressed={picked} {...movieClicks(movie.id)} onPointerDown={(e) => dragToReorder(e, 'y', onMove, onHide)}>
                       <Still movie={movie} width={stillWidth} height={44} />
                       <span>
                         <strong>{movie.title}</strong>

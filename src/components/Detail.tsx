@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { CERTIFIED_FRESH, poster, REAL_D_LOGO, SCREENS } from '../images.ts'
 import { clock, dayLabel, movieEnd, movieStart, percentTaken, plainTitle, seatsUrl, type Movie, type Showing } from '../model.ts'
 
+const ALT = /Mac/.test(navigator.platform) ? '⌥' : 'Alt'
+
 type Props = { s: Showing; note?: string; movie: Movie; today: string; theater: string; asOf: string; hidden: boolean; onHide: () => void; onClose: () => void }
 
 // The whole poster, beside what the movie is and this showing of it. On a narrow screen the poster goes on top.
@@ -49,7 +51,14 @@ function About({ movie, hidden, onHide }: Pick<Props, 'movie' | 'hidden' | 'onHi
       </p>
       {synopsis && <button className={`synopsis ${all ? 'all' : ''}`} aria-expanded={all} onClick={() => setAll(!all)}>{synopsis}</button>}
       {director && <p className="director">Directed by <span>{director}</span></p>}
-      <button className="hide" onClick={onHide}>{hidden ? 'Hidden · Show again' : 'Not interested'}</button>
+      <button className="hide" onClick={onHide}>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+          <path d="M1.500 8C3 5 5.300 3.500 8 3.500S13 5 14.500 8C13 11 10.700 12.500 8 12.500S3 11 1.500 8Z" /><circle cx="8" cy="8" r="2" />
+          {!hidden && <path d="M2.500 13.500L13.500 2.500" />}
+        </svg>
+        {hidden ? 'Show again' : 'Not interested'}
+        {!hidden && <kbd title="Do this to a movie in the list to hide it without opening its card">{ALT} click</kbd>}
+      </button>
     </section>
   )
 }

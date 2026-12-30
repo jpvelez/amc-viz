@@ -21,7 +21,7 @@ The title is a menu: tap a theater to switch to it, or "Compare" to show several
 
 Tap a showing for its real start and end, a synopsis, and links to Rotten Tomatoes and the trailer. Scores come from Rotten Tomatoes, since AMC only shows good ones. To open a movie's card without picking it, Command-click it (Control-click and right-click work too); the card shows its next showing.
 
-"Not interested" on a movie's card hides it from both views, along with its Q&As and early access screenings. The movie list ends with a count of what's hidden; open that and tap a movie to bring it back to its old place. Movies that have left theaters drop off that list but stay hidden if they return. A link that picks a movie you've hidden shows it for that visit.
+"Not interested" on a movie's card, or Option-clicking (Alt-clicking) it in the list, or dragging it out of the list, hides it from both views, along with its Q&As and early access screenings. The movie list ends with a count of what's hidden; open that and tap a movie to bring it back to its old place. Movies that have left theaters drop off that list but stay hidden if they return. A link that picks a movie you've hidden shows it for that visit.
 
 IMAX 70mm film has its own color, label and button. The IMAX button means digital IMAX; press both for all of it.
 
