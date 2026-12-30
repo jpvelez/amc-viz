@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, type RefObject } from 'react'
 import { isCalm } from '../poof.ts'
 
 const TIMING = { duration: 280, easing: 'cubic-bezier(0.2, 0, 0, 1)' }
-const MOVING = 'thead th:not(.corner), .parts button, tbody tr > *, .cell, .cell > *, .band-labels span, tbody .movie'
+const MOVING = 'thead th:not(.corner), thead .date, .parts button, tbody tr > *, .cell, .cell > *, .band-labels span, tbody .movie'
 
 type Press = { day: number; x: number; top: number; anchors: { el: HTMLElement; top: number }[]; boxes: Map<HTMLElement, DOMRect> }
 

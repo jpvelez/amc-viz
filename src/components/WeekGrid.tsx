@@ -113,8 +113,10 @@ export function WeekGrid({ days, movies, hidden, theaters, now, picks, fresh, on
                 const label = labels.get(date)!
                 return (
                   <th key={date} scope="col" className={label.weekend ? 'weekend' : ''} style={{ width: dayWidth }}>
-                    <strong>{label.name}</strong> {label.date}
-                    {theaters.every((t) => barelyPosted(t.showings, date)) && (part ? <em title="More to come" aria-label="more to come">…</em> : <em>more to come</em>)}
+                    <div className="date" style={{ left: movieWidth + 6 }}>
+                      <strong>{label.name}</strong> {label.date}
+                      {theaters.every((t) => barelyPosted(t.showings, date)) && (part ? <em title="More to come" aria-label="more to come">…</em> : <em>more to come</em>)}
+                    </div>
                     <span className="parts">
                       {shown.map((p) => {
                         const does = part ? `Only showing ${p.label}. Show the whole day` : `Show only ${p.label}`
