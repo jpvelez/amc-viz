@@ -55,6 +55,22 @@ export function shortTitle(title: string) {
   return main.length > 12 ? main.replace(/^The /, '') : main
 }
 
+// AMC lists Q&As and early access screenings as movies of their own.
+export const plainTitle = (title: string) => title.replace(/ (Special Q&A|Early Access).*/, '')
+
+// What "not interested" remembers. A name rather than an ID, so it covers a movie's special screenings too.
+export const filmOf = (title: string) => plainTitle(title).toLowerCase()
+
+// Each film once, in the order given, under its plainest name.
+export function onePerFilm(movies: Movie[]) {
+  const films = new Map<string, Movie>()
+  for (const m of movies) {
+    const other = films.get(filmOf(m.title))
+    if (!other || m.title.length < other.title.length) films.set(filmOf(m.title), m)
+  }
+  return [...films.values()]
+}
+
 export const seatsUrl = (s: Showing) => `https://www.amctheatres.com/showtimes/${s.id}`
 
 // Minutes can run past 1440 for showings that end after midnight.

@@ -21,13 +21,15 @@ The title is a menu: tap a theater to switch to it, or "Compare" to show several
 
 Tap a showing for its real start and end, a synopsis, and links to Rotten Tomatoes and the trailer. Scores come from Rotten Tomatoes, since AMC only shows good ones. To open a movie's card without picking it, Command-click it (Control-click and right-click work too); the card shows its next showing.
 
+"Not interested" on a movie's card hides it from both views, along with its Q&As and early access screenings. The movie list ends with a count of what's hidden; open that and tap a movie to bring it back to its old place. Movies that have left theaters drop off that list but stay hidden if they return. A link that picks a movie you've hidden shows it for that visit.
+
 IMAX 70mm film has its own color, label and button. The IMAX button means digital IMAX; press both for all of it.
 
 Rows in the timeline can be sorted by movie, start time or screen. With one movie picked, sorting by movie means nothing, so it uses start time instead. AMC doesn't publish auditorium numbers, so "screen" groups by screen type (Dolby, XL, laser) and the laser rows are only a guess at rooms.
 
 ## Data
 
-A snapshot read from AMC's site on Dec 28, 2026, not a live feed. Each theater has a file of showtimes in `data/`. `data/seats.txt` has the seat counts: Dolby at Magic Johnson, and Dolby and IMAX through Dec 31 at the other two. Lincoln Square and Empire are covered through Jan 17. `bun run data` turns them into `src/data/showtimes.json`.
+A snapshot read from AMC's site, not a live feed: the app's footer and `data/captured.json` say when. Each theater has a file of showtimes in `data/`, covering about three weeks. `data/seats.txt` has seat counts for the first few days of Dolby and IMAX showings. `bun run data` turns them into `src/data/showtimes.json`.
 
 Movies are assumed to start 25 minutes after the listed time (`TRAILER_MINUTES` in `src/model.ts`), except showings AMC marks "No Trailers".
 

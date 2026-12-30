@@ -7,12 +7,14 @@ import { SCREENS } from '../images.ts'
 import { busiest, layoutDay, type Sort } from '../layout.ts'
 import { barelyPosted, clock, dayLabel, fitsWindow, isPast, movieEnd, movieStart, percentTaken, shortTitle, type Movie, type MovieClicks, type Now, type Screen, type Showing, type Theater, type TimeWindow } from '../model.ts'
 import { Emblem } from './Emblem.tsx'
+import { HiddenInRail } from './Hidden.tsx'
 import { Still } from './Still.tsx'
 import { WindowSlider } from './WindowSlider.tsx'
 
 type Props = {
   days: string[]
   movies: Movie[]
+  hidden: Movie[]
   theaters: Theater[]
   now: Now
   hours: [from: number, to: number]
@@ -24,6 +26,7 @@ type Props = {
   timeWindow: TimeWindow
   onWindow: (value: TimeWindow) => void
   movieClicks: MovieClicks
+  hiddenClicks: MovieClicks
   onOpen: (s: Showing) => void
 }
 
@@ -34,7 +37,7 @@ const GROUP_GAP = 4
 const RIGHT_GAP = 16 // room for half a slider handle
 
 export function Timeline(props: Props) {
-  const { movies, picks, fresh, onMove, movieClicks } = props
+  const { movies, hidden, picks, fresh, onMove, movieClicks, hiddenClicks } = props
   const ref = useRef<HTMLDivElement>(null)
   const rail = useRef<HTMLDivElement>(null)
   useSlide(rail, 'x', picks)
@@ -50,6 +53,7 @@ export function Timeline(props: Props) {
             {fresh.includes(m.id) && <em className="new">New</em>}
           </button>
         ))}
+        {hidden.length > 0 && <HiddenInRail movies={hidden} clicks={hiddenClicks} />}
       </div>
       <div className="timeline-scroll" ref={ref}>
         {width > 0 && <Days {...props} width={width} />}
@@ -67,7 +71,7 @@ function Days({ days, movies, theaters, now, hours: [from, to], picks, only, sor
   const hours = d3.range(Math.ceil(from / hourStep) * hourStep, to, hourStep)
 
   const fits = (s: Showing) => fitsWindow(s, byId.get(s.movieId)!.runtime, timeWindow)
-  const highlighted = (s: Showing) => (picks.length === 0 || picks.includes(s.movieId)) && (only.length === 0 || only.includes(s.screen))
+  const highlighted = (s: Showing) => byId.has(s.movieId) && (picks.length === 0 || picks.includes(s.movieId)) && (only.length === 0 || only.includes(s.screen))
 
   const rows = days.map((date) => ({
     date,

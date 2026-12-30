@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { CERTIFIED_FRESH, poster, REAL_D_LOGO, SCREENS } from '../images.ts'
-import { clock, dayLabel, movieEnd, movieStart, percentTaken, seatsUrl, type Movie, type Showing } from '../model.ts'
+import { clock, dayLabel, movieEnd, movieStart, percentTaken, plainTitle, seatsUrl, type Movie, type Showing } from '../model.ts'
 
-type Props = { s: Showing; note?: string; movie: Movie; today: string; theater: string; asOf: string; onClose: () => void }
+type Props = { s: Showing; note?: string; movie: Movie; today: string; theater: string; asOf: string; hidden: boolean; onHide: () => void; onClose: () => void }
 
 // The whole poster, beside what the movie is and this showing of it. On a narrow screen the poster goes on top.
-export function Detail({ s, note, movie, today, theater, asOf, onClose }: Props) {
+export function Detail({ s, note, movie, today, theater, asOf, hidden, onHide, onClose }: Props) {
   const ref = useRef<HTMLDialogElement>(null)
   const image = poster(movie, 640)
   useEffect(() => {
@@ -19,7 +19,7 @@ export function Detail({ s, note, movie, today, theater, asOf, onClose }: Props)
         <div className="poster">{image ? <img src={image} alt="" /> : <span>{movie.title[0]}</span>}</div>
         <button className="close" onClick={onClose} aria-label="Close">×</button>
         <div className="info">
-          <About movie={movie} />
+          <About movie={movie} hidden={hidden} onHide={onHide} />
           <ThisShowing s={s} note={note} movie={movie} today={today} theater={theater} asOf={asOf} />
         </div>
       </div>
@@ -27,11 +27,11 @@ export function Detail({ s, note, movie, today, theater, asOf, onClose }: Props)
   )
 }
 
-function About({ movie }: { movie: Movie }) {
+function About({ movie, hidden, onHide }: Pick<Props, 'movie' | 'hidden' | 'onHide'>) {
   const [all, setAll] = useState(false)
   const { score, verdict, reviews, genre, director, trailer, synopsis } = movie.about ?? {}
   // Special screenings aren't listed under their full names.
-  const name = encodeURIComponent(movie.title.replace(/ (Special Q&A|Early Access).*/, ''))
+  const name = encodeURIComponent(plainTitle(movie.title))
   const length = `${Math.floor(movie.runtime / 60)}h ${movie.runtime % 60}m`.replace(' 0m', '')
   return (
     <section className="about">
@@ -49,6 +49,7 @@ function About({ movie }: { movie: Movie }) {
       </p>
       {synopsis && <button className={`synopsis ${all ? 'all' : ''}`} aria-expanded={all} onClick={() => setAll(!all)}>{synopsis}</button>}
       {director && <p className="director">Directed by <span>{director}</span></p>}
+      <button className="hide" onClick={onHide}>{hidden ? 'Hidden · Show again' : 'Not interested'}</button>
     </section>
   )
 }
@@ -75,7 +76,7 @@ function Splat() {
   )
 }
 
-function ThisShowing({ s, note, movie, today, theater, asOf }: Omit<Props, 'onClose'>) {
+function ThisShowing({ s, note, movie, today, theater, asOf }: Omit<Props, 'hidden' | 'onHide' | 'onClose'>) {
   const day = dayLabel(s.date, today)
   const percent = percentTaken(s)
   return (
