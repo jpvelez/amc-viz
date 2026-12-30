@@ -125,14 +125,44 @@ export function notStarted(showings: Showing[], days: string[]) {
 
 // AMC posts a few advance showings long before the rest of a day's schedule. A short day only counts if no
 // full day follows it: the Empire really does close early on New Year's Eve.
-export function barelyPosted(showings: Showing[], date: string) {
+export function barelyPosted(showings: Showing[], date: string, enough = 1 / 3) {
   const counts = new Map<string, number>()
   for (const s of showings) counts.set(s.date, (counts.get(s.date) ?? 0) + 1)
-  const full = Math.max(...counts.values()) / 3
+  const full = Math.max(...counts.values()) * enough
   return ![...counts].some(([d, n]) => d >= date && n >= full)
 }
 
 export type Now = ReturnType<typeof theaterNow>
+
+// Where and when you could still see a film. `starts` and `leaving` go on its picture, and `text` says the rest.
+// AMC's weeks start on Friday, and are filled in bit by bit until about the Wednesday before. A movie missing from the next week
+// isn't leaving until then: on a Monday, most of the ones that seem to be get another week.
+const WEEK_IS_UP = 17 * 60 // on Wednesday
+function isLast(t: Theater, date: string) {
+  const weekday = new Date(`${date}T12:00:00Z`).getUTCDay()
+  const friday = addDays(date, (5 - weekday + 7) % 7 || 7)
+  const read = theaterNow(new Date(t.scrapedAt))
+  const wednesday = addDays(friday, -2)
+  return (read.date > wednesday || (read.date === wednesday && read.minutes >= WEEK_IS_UP)) && !barelyPosted(t.showings, friday, 2 / 3)
+}
+
+export type WhereAndWhen = { text: string; starts?: string; leaving?: string }
+export function whereAndWhen(theaters: Theater[], isFilm: (movieId: string) => boolean, now: Now): WhereAndWhen {
+  const at = theaters
+    .map((t) => ({ t, dates: t.showings.filter((s) => isFilm(s.movieId) && !isPast(s, now)).map((s) => s.date).sort() }))
+    .filter(({ dates }) => dates.length > 0)
+  if (at.length === 0) return { text: '' }
+  const first = at.map((a) => a.dates[0]).sort()[0]
+  const last = at.map((a) => a.dates.at(-1)!).sort().at(-1)!
+  const ends = at.every(({ t, dates }) => isLast(t, dates.at(-1)!))
+  const day = (date: string) => dayLabel(date, now.date).date
+  const starts = first > addDays(now.date, 1) ? day(first) : undefined
+  const leaving = !ends || starts ? undefined : last === now.date ? 'Last day' : `Til ${day(last)}`
+  const when = starts ? (ends ? (first === last ? 'one day only' : `until ${day(last)}`) : '') : leaving ? '' : 'now playing'
+  const where = theaters.length === 1 ? '' : at.length === 1 ? at[0].t.name : `${at.length} theaters`
+  const text = [where, when].filter(Boolean).join(' · ')
+  return { text: text.charAt(0).toUpperCase() + text.slice(1), starts, leaving }
+}
 
 // "Gone" once the movie itself has started: during the trailers you can still make it from across the street.
 export const isPast = (s: Showing, now: Now) => s.date < now.date || (s.date === now.date && movieStart(s) < now.minutes)

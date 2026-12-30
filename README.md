@@ -23,7 +23,9 @@ The title is a menu: tap a theater to switch to it, or "Compare" to show several
 
 Tap a showing for its real start and end, a synopsis, and links to Rotten Tomatoes and the trailer. Scores come from Rotten Tomatoes, since AMC only shows good ones. To open a movie's card without picking it, Command-click it (Control-click and right-click work too); the card shows its next showing.
 
-"Not interested" on a movie's card, or Option-clicking (Alt-clicking) it in the list, or dragging it out of the list, hides it from both views, along with its Q&As and early access screenings. The movie list ends with a count of what's hidden; open that and tap a movie to bring it back to its old place. Movies that have left theaters drop off that list but stay hidden if they return. A link that picks a movie you've hidden shows it for that visit.
+"Not interested" on a movie's card, or Option-clicking (Alt-clicking) it in the list, or dragging it out of the list, hides it from both views, along with its Q&As and early access screenings. The movie list ends with a count of what's hidden; open that and tap a movie to bring it back to its old place. In the table, each one also says where and when you could still see it. Movies that have left theaters drop off that list but stay hidden if they return. A link that picks a movie you've hidden shows it for that visit.
+
+A movie marked "Til Dec 31" (or "Last day") in yellow isn't in the next week's schedule at any of the theaters you're looking at. AMC's weeks start on Friday and are filled in until about the Wednesday before, so this only shows up in schedules read after 5pm that Wednesday. `bun scripts/check-leaving.ts` says how often it has been right.
 
 Movies that haven't started have their first day on the picture, and an arrow pointing to it in the table view. That's the first showing at the theaters you've picked, so it could be playing elsewhere already.
 

@@ -91,9 +91,20 @@ bun run data && bun test && bun run lint && bun run build
 
 Don't commit unless asked.
 
+### Movies marked as leaving
+
+```sh
+bun scripts/check-leaving.ts
+```
+
+The app marks a movie "Til Dec 31" when it's missing from the next Friday-to-Thursday week, but only in schedules read after 5pm on the Wednesday before, when AMC should have finished posting that week. This checks every earlier claim against what AMC posted later.
+
+- **Wrong ones:** open the movie's theater page for the new date to confirm it, then tell the user. If they keep happening, AMC finishes later than we think: suggest a later `WEEK_IS_UP` in `src/model.ts`, or dropping the banner. Don't change it without asking.
+- **Too soon to tell:** for the movies marked in this refresh, reopen the theater's page for the next Friday and Saturday and make sure they really aren't listed.
+
 ## 6. Report
 
-Per theater: dates covered, showings before and after, movies that arrived or left. Also seat counts read, anything skipped or unresolved, and when the data was captured. Movies new to the user get a "New" tag in the app by themselves.
+Per theater: dates covered, showings before and after, movies that arrived or left. Also seat counts read, anything skipped or unresolved, and when the data was captured. Say how many of the leaving banners have been right and wrong so far. A refresh after 5pm on a Wednesday is the first that can show new ones, so mention that if this one was earlier in the week. Movies new to the user get a "New" tag in the app by themselves.
 
 ## Things that look wrong but aren't
 
@@ -114,4 +125,5 @@ Per theater: dates covered, showings before and after, movies that arrived or le
 - `data/scores.txt`: Rotten Tomatoes scores AMC doesn't show
 - `scripts/save-scrape.ts`: transcript to `data/`
 - `scripts/build-data.ts` (`bun run data`): `data/` to `src/data/showtimes.json`
+- `scripts/check-leaving.ts`: whether movies marked as leaving really left
 - `scripts/theaters.ts`: the list of theaters

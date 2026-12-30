@@ -8,7 +8,7 @@ import data from './data/showtimes.json'
 import { SCREENS } from './images.ts'
 import { SORTS } from './layout.ts'
 import { fromQuery, LINK_DEFAULTS, toQuery, type Linked } from './link.ts'
-import { clock, filmOf, fitsWindow, isPast, movieEnd, onePerFilm, plainTitle, SCREEN_ORDER, theaterNow, type Schedule, type Screen, type Showing } from './model.ts'
+import { clock, filmOf, fitsWindow, isPast, movieEnd, onePerFilm, plainTitle, SCREEN_ORDER, theaterNow, whereAndWhen, type Schedule, type Screen, type Showing } from './model.ts'
 import { poof } from './poof.ts'
 import { mergeOrder, moveMovie, type Order } from './order.ts'
 
@@ -16,7 +16,8 @@ const { theaters: allTheaters, movies: allMovies } = data as Schedule
 const everyShowing = allTheaters.flatMap((t) => t.showings)
 const count = (id: string) => everyShowing.filter((s) => s.movieId === id).length
 const movieById = new Map(allMovies.map((m) => [m.id, m]))
-const film = (id: string) => filmOf(movieById.get(id)!.title)
+const films = new Map(allMovies.map((m) => [m.id, filmOf(m.title)]))
+const film = (id: string) => films.get(id)!
 // Most showings first, until you drag them into your own order.
 const playing = [...movieById.keys()].sort((a, b) => count(b) - count(a))
 const at = allTheaters.map((t) => ({
@@ -240,7 +241,8 @@ export default function App() {
   })
   const movieClicks = clicksThat(togglePick, (id) => hide(id)) // Option-click is the quick way to say "not interested"
   const hiddenClicks = clicksThat((id) => unhide(film(id)))
-  const shared = { days, movies, hidden, hiddenClicks, theaters, now, picks, fresh: state.fresh, onMove: move, onHide: hide, only, movieClicks, onOpen: (s: Showing) => setOpen({ s }) }
+  const about = (id: string) => whereAndWhen(theaters, (other) => film(other) === film(id), now)
+  const shared = { about, days, movies, hidden, hiddenClicks, theaters, now, picks, fresh: state.fresh, onMove: move, onHide: hide, only, movieClicks, onOpen: (s: Showing) => setOpen({ s }) }
 
   const toggleHidden = () => {
     if (!open) return

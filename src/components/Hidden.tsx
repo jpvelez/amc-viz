@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { Movie, MovieClicks } from '../model.ts'
+import type { Movie, MovieClicks, WhereAndWhen } from '../model.ts'
 import { isCalm } from '../poof.ts'
 import { Still } from './Still.tsx'
 
@@ -23,7 +23,7 @@ export function HiddenInRail({ movies, clicks }: Props) {
       <button className="hidden-toggle" {...toggle}>{movies.length} hidden</button>
       {expanded && movies.map((m) => (
         <button key={m.id} className="movie is-hidden" {...clicks(m.id)}>
-          <Still movie={m} width={48} height={34} />
+          <Still movie={m} width={56} height={34} />
           <span><strong>{m.title}</strong><small>Show again</small></span>
         </button>
       ))}
@@ -31,8 +31,8 @@ export function HiddenInRail({ movies, clicks }: Props) {
   )
 }
 
-// The same, as the last rows of the week grid.
-export function HiddenRows({ movies, clicks, columns, stillWidth }: Props & { columns: number; stillWidth: number }) {
+// The same, at the end of the table. They fill the width of the screen, and stay there when the days scroll sideways.
+export function HiddenRows({ movies, clicks, columns, width, about }: Props & { columns: number; width: number; about: (movieId: string) => WhereAndWhen }) {
   const { expanded, toggle } = useExpand()
   return (
     <>
@@ -40,17 +40,23 @@ export function HiddenRows({ movies, clicks, columns, stillWidth }: Props & { co
         <th scope="row"><button className="hidden-toggle" {...toggle}>{movies.length} hidden</button></th>
         <td colSpan={columns} />
       </tr>
-      {expanded && movies.map((m) => (
-        <tr key={m.id}>
-          <th scope="row">
-            <button className="movie is-hidden" {...clicks(m.id)}>
-              <Still movie={m} width={stillWidth} height={44} />
-              <span><strong>{m.title}</strong><small>Show again</small></span>
-            </button>
-          </th>
-          <td colSpan={columns} />
+      {expanded && (
+        <tr className="hidden-movies">
+          <td colSpan={columns + 1}>
+            <div style={{ width }}>
+              {movies.map((m) => {
+                const { text, starts, leaving } = about(m.id)
+                return (
+                  <button key={m.id} className="movie is-hidden" {...clicks(m.id)}>
+                    <Still movie={m} width={64} height={44} starts={starts} leaving={leaving} />
+                    <span><strong>{m.title}</strong>{text && <small>{text}</small>}<small className="again">Show again</small></span>
+                  </button>
+                )
+              })}
+            </div>
+          </td>
         </tr>
-      ))}
+      )}
     </>
   )
 }

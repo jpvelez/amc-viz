@@ -5,7 +5,7 @@ import { useDimensions } from '../hooks/use-dimensions.ts'
 import { useSlide } from '../hooks/use-slide.ts'
 import { SCREENS } from '../images.ts'
 import { busiest, layoutDay, type Sort } from '../layout.ts'
-import { barelyPosted, clock, dayLabel, fitsWindow, isPast, movieEnd, movieStart, notStarted, percentTaken, shortTitle, type Movie, type MovieClicks, type Now, type Screen, type Showing, type Theater, type TimeWindow } from '../model.ts'
+import { barelyPosted, clock, dayLabel, fitsWindow, isPast, movieEnd, movieStart, notStarted, percentTaken, shortTitle, type Movie, type MovieClicks, type Now, type Screen, type Showing, type Theater, type TimeWindow, type WhereAndWhen } from '../model.ts'
 import { Emblem } from './Emblem.tsx'
 import { HiddenInRail } from './Hidden.tsx'
 import { Still } from './Still.tsx'
@@ -28,6 +28,7 @@ type Props = {
   onWindow: (value: TimeWindow) => void
   movieClicks: MovieClicks
   hiddenClicks: MovieClicks
+  about: (movieId: string) => WhereAndWhen
   onOpen: (s: Showing) => void
 }
 
@@ -38,7 +39,7 @@ const GROUP_GAP = 4
 const RIGHT_GAP = 16 // room for half a slider handle
 
 export function Timeline(props: Props) {
-  const { days, movies, theaters, now, hidden, picks, fresh, onMove, onHide, movieClicks, hiddenClicks } = props
+  const { days, movies, theaters, now, hidden, picks, fresh, onMove, onHide, movieClicks, hiddenClicks, about } = props
   const starts = notStarted(theaters.flatMap((t) => t.showings), days)
   const ref = useRef<HTMLDivElement>(null)
   const rail = useRef<HTMLDivElement>(null)
@@ -50,7 +51,7 @@ export function Timeline(props: Props) {
       <div className="rail" ref={rail} data-reorder role="group" aria-label="Movies to show">
         {movies.map((m) => (
           <button key={m.id} data-slide={m.id} data-movie={picks.includes(m.id) ? undefined : m.id} className="movie" aria-pressed={picks.includes(m.id)} {...movieClicks(m.id)} onPointerDown={(e) => dragToReorder(e, 'x', onMove, onHide)}>
-            <Still movie={m} width={48} height={34} starts={starts.has(m.id) ? dayLabel(days[starts.get(m.id)!], now.date).date : undefined} />
+            <Still movie={m} width={56} height={34} starts={starts.has(m.id) ? dayLabel(days[starts.get(m.id)!], now.date).date : undefined} leaving={about(m.id).leaving} />
             <strong>{m.title}</strong>
             {fresh.includes(m.id) && <em className="new">New</em>}
           </button>

@@ -3,7 +3,7 @@ import { dragToReorder } from '../drag.ts'
 import { useDimensions } from '../hooks/use-dimensions.ts'
 import { useFold } from '../hooks/use-fold.ts'
 import { useSlide } from '../hooks/use-slide.ts'
-import { barelyPosted, clock, dayLabel, isPast, notStarted, movieEnd, movieStart, percentTaken, type Movie, type MovieClicks, type Now, type Screen, type Showing, type Theater } from '../model.ts'
+import { barelyPosted, clock, dayLabel, isPast, notStarted, movieEnd, movieStart, percentTaken, type Movie, type MovieClicks, type Now, type Screen, type Showing, type Theater, type WhereAndWhen } from '../model.ts'
 import { partOf, PARTS, type Part } from '../parts.ts'
 import { isCalm } from '../poof.ts'
 import { HiddenRows } from './Hidden.tsx'
@@ -27,6 +27,7 @@ type Props = {
   onPart: (part: Part | null) => void
   movieClicks: MovieClicks
   hiddenClicks: MovieClicks
+  about: (movieId: string) => WhereAndWhen
   onOpen: (s: Showing) => void
 }
 
@@ -54,7 +55,7 @@ function intoColumns(theaters: Theater[]) {
   return (t: Theater, movie: Movie, date: string, part: Part) => columns.get([t.id, movie.id, date, part].join()) ?? []
 }
 
-export function WeekGrid({ days, movies, hidden, theaters, now, picks, fresh, only, timeMode, part, onPart, movieClicks, hiddenClicks, onMove, onHide, onOpen }: Props) {
+export function WeekGrid({ days, movies, hidden, theaters, now, picks, fresh, only, timeMode, part, onPart, movieClicks, hiddenClicks, about, onMove, onHide, onOpen }: Props) {
   const starts = notStarted(theaters.flatMap((t) => t.showings), days)
   const startsAt = new Map(theaters.map((t) => [t.id, notStarted(t.showings, days)]))
   const columnOf = intoColumns(theaters)
@@ -141,7 +142,7 @@ export function WeekGrid({ days, movies, hidden, theaters, now, picks, fresh, on
                 <tr key={movie.id} data-slide={movie.id} data-movie={picked ? undefined : movie.id} className={picks.length > 0 && !picked ? 'dimmed' : ''}>
                   <th scope="row">
                     <button className="movie" aria-pressed={picked} {...movieClicks(movie.id)} onPointerDown={(e) => dragToReorder(e, 'y', onMove, onHide)}>
-                      <Still movie={movie} width={stillWidth} height={44} starts={start > 0 ? labels.get(days[start])!.date : undefined} />
+                      <Still movie={movie} width={stillWidth} height={44} starts={start > 0 ? labels.get(days[start])!.date : undefined} leaving={about(movie.id).leaving} />
                       <span>
                         <strong>{movie.title}</strong>
                         {fresh.includes(movie.id) && <em className="new">New</em>}
@@ -179,7 +180,7 @@ export function WeekGrid({ days, movies, hidden, theaters, now, picks, fresh, on
                 </tr>
               )
             })}
-            {hidden.length > 0 && <HiddenRows movies={hidden} clicks={hiddenClicks} columns={days.length} stillWidth={stillWidth} />}
+            {hidden.length > 0 && <HiddenRows movies={hidden} clicks={hiddenClicks} columns={days.length} width={width} about={about} />}
           </tbody>
         </table>
       )}

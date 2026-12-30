@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 import data from '../src/data/showtimes.json'
 import { fillLanes, layoutDay } from '../src/layout.ts'
-import { barelyPosted, clock, DEFAULT_WINDOW, fitsWindow, isPast, movieEnd, movieStart, notStarted, shortTitle, theaterNow, type Schedule, type Showing } from '../src/model.ts'
+import { barelyPosted, clock, DEFAULT_WINDOW, fitsWindow, isPast, movieEnd, movieStart, notStarted, shortTitle, theaterNow, whereAndWhen, type Schedule, type Showing, type Theater } from '../src/model.ts'
 
 const { theaters, movies } = data as Schedule
 const showings = theaters.flatMap((t) => t.showings)
@@ -98,4 +98,26 @@ test('a movie has not started if its first showing is two or more days away', ()
   const on = (movieId: string, date: string) => ({ movieId, date }) as Showing
   const list = [on('later', '2027-01-04'), on('later', '2027-01-03'), on('playing', '2027-01-01'), on('playing', '2027-01-04'), on('tomorrow', '2027-01-02'), on('gone', '2026-12-30')]
   expect([...notStarted(list, days)]).toEqual([['later', 2]])
+})
+
+test('says where and when you could still see a film', () => {
+  const now = { date: '2026-12-30', minutes: 18 * 60 } // a Wednesday
+  const at = (movieId: string, ...dates: string[]) => dates.map((date) => ({ movieId, date, listed: 19 * 60, trailers: true }) as Showing)
+  const week = ['2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02', '2027-01-03']
+  const full = week.flatMap((d) => at('filler', ...Array(9).fill(d)))
+  const theater = (name: string, dates: string[], scrapedAt = '2026-12-30T17:30:00-05:00') => ({ name, scrapedAt, showings: [...full, ...at('it', ...dates)] }) as Theater
+  const about = (...theaters: Theater[]) => whereAndWhen(theaters, (id) => id === 'it', now)
+
+  expect(about(theater('A', week))).toEqual({ text: 'Now playing' })
+  expect(about(theater('A', week), theater('B', []))).toEqual({ text: 'A · now playing' })
+  expect(about(theater('A', ['2027-01-09']))).toEqual({ text: '', starts: 'Jan 9' })
+  expect(about(theater('A', []))).toEqual({ text: '' })
+
+  expect(about(theater('A', ['2026-12-30', '2026-12-31']))).toEqual({ text: '', leaving: 'Til Dec 31' })
+  expect(about(theater('A', ['2026-12-30']))).toEqual({ text: '', leaving: 'Last day' })
+  expect(about(theater('A', ['2026-12-30']), theater('B', week))).toEqual({ text: '2 theaters · now playing' })
+  // Friday's week might not have been up yet when this was read.
+  expect(about(theater('A', ['2026-12-31'], '2026-12-30T10:00:00-05:00'))).toEqual({ text: 'Now playing' })
+  // And the week after that isn't.
+  expect(about(theater('A', ['2026-12-30', '2027-01-02']))).toEqual({ text: 'Now playing' })
 })
