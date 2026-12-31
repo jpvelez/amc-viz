@@ -38,6 +38,7 @@ const LABEL_WIDTH = 106 // fits the longest theater name, so comparing doesn't m
 const DATE_LINE = 32 // when comparing, the date heads a strip above its theaters
 const BAND_GAP = 10
 const GROUP_GAP = 4
+const SKIPPED = 76 // days in a row without showings
 const NOTE_WIDTH = 170 // bars that start before this would run into the note about missing times
 const RIGHT_GAP = 16 // room for half a slider handle
 
@@ -67,6 +68,19 @@ export function Timeline(props: Props) {
         {width > 0 && <Days {...props} width={width} />}
       </div>
     </div>
+  )
+}
+
+// The table's wavy arrow, pointing down to the next day with showings.
+const WAVE = 8
+function SquiggleDown({ height }: { height: number }) {
+  const tip = height - 6 // just short of the line
+  const waves = Math.floor((tip - 12) / WAVE)
+  const from = tip - 4 - waves * WAVE
+  return (
+    <svg width="16" height={height} aria-hidden="true">
+      <path d={`M8 ${from} q-3.5 ${WAVE / 2} 0 ${WAVE} ${`t0 ${WAVE} `.repeat(waves - 1)} L8 ${tip} m-3 -3.5 l3 3.5 l3 -3.5`} />
+    </svg>
   )
 }
 
@@ -118,16 +132,15 @@ function Days({ days, movies, theaters, now, hours: [from, to], picks, only, sor
         ))}
         <WindowSlider value={timeWindow} domain={[from, to]} x={x} onChange={onWindow} />
       </div>
-      {inRuns(rows).map((run) => {
+      {inRuns(rows).map((run, i, runs) => {
         if (run.length > 1) {
-          const [from, to] = [run[0], run.at(-1)!].map((r) => dayLabel(r.date, now.date).date)
+          // Up to the next day with something, or after the last one.
+          const next = runs[i + 1]?.[0] ?? runs[i - 1]?.[0]
+          const label = next && dayLabel(next.date, now.date)
           return (
-            <section key={run[0].date} className="day" aria-label={`${from} to ${to}`}>
-              <h2 style={{ width: LABEL_WIDTH }}><strong>{from}</strong> <span>to {to}</span></h2>
-              <div className="track">
-                <span className="window-band" style={{ left: x(timeWindow[0]), width: x(timeWindow[1]) - x(timeWindow[0]) }} />
-                <span className="unposted">No showings</span>
-              </div>
+            <section key={run[0].date} className="day skipped">
+              {runs[i + 1] && <SquiggleDown height={SKIPPED} />}
+              <p>No showings{label && ` ${runs[i + 1] ? 'until' : 'after'} ${label.name} ${label.date}`}</p>
             </section>
           )
         }

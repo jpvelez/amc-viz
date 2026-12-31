@@ -107,8 +107,9 @@ td:has(> .until-start), .cell:has(> .until-start) { position: relative; }
 /* clip, not hidden: hidden would stop the label from staying in view. */
 .until-start { position: absolute; top: 0; bottom: 0; left: 0; display: flex; align-items: center; overflow: clip; isolation: isolate; cursor: pointer; } /* isolated, so the label goes under the theater bars */
 /* A little grain, so it isn't mistaken for days without showings. The label has it too, to cover the arrow. */
-.until-start, .until-start button { background: #0d0f13 url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27160%27%20height=%27160%27%3E%3Cfilter%20id=%27g%27%3E%3CfeTurbulence%20type=%27fractalNoise%27%20baseFrequency=%270.9%27%20numOctaves=%272%27%20stitchTiles=%27stitch%27/%3E%3CfeColorMatrix%20values=%270%200%200%200%201%200%200%200%200%201%200%200%200%200%201%200.2%200%200%200%20-0.075%27/%3E%3C/filter%3E%3Crect%20width=%27160%27%20height=%27160%27%20filter=%27url%28%23g%29%27/%3E%3C/svg%3E"); }
-.until-start svg { position: absolute; left: 0; fill: none; stroke: #4a5060; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.until-start, .until-start button, .day.skipped { background: #0d0f13 url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27160%27%20height=%27160%27%3E%3Cfilter%20id=%27g%27%3E%3CfeTurbulence%20type=%27fractalNoise%27%20baseFrequency=%270.9%27%20numOctaves=%272%27%20stitchTiles=%27stitch%27/%3E%3CfeColorMatrix%20values=%270%200%200%200%201%200%200%200%200%201%200%200%200%200%201%200.2%200%200%200%20-0.075%27/%3E%3C/filter%3E%3Crect%20width=%27160%27%20height=%27160%27%20filter=%27url%28%23g%29%27/%3E%3C/svg%3E"); }
+.until-start svg, .skipped svg { fill: none; stroke: #4a5060; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.until-start svg { position: absolute; left: 0; }
 .until-start:hover svg { stroke: var(--muted); }
 .until-start button { position: sticky; z-index: 1; flex: none; padding: 3px 8px 3px 6px; color: var(--muted); font-size: 12px; white-space: nowrap; }
 .until-start:hover button { color: var(--text); }
@@ -224,9 +225,12 @@ tr:has(.hidden-toggle) td, .hidden-movies td { border-left: 0; }
 .hours > span { position: absolute; top: 12px; transform: translateX(-50%); white-space: nowrap; }
 .day { display: flex; border-top: 1px solid var(--line); min-height: 44px; }
 .day.weekend { background: #161921; }
-/* Slides up into the corner beside the hours, and stays there while you scroll through its day. */
-.day h2 { position: sticky; top: 4px; z-index: 4; pointer-events: none; align-self: start; flex: none; margin: 0; padding: 6px 0 6px 14px; font-size: 12px; font-weight: 400; color: var(--muted); line-height: 1.15; }
+/* Stays below the hours while you scroll through its day. */
+.day h2 { position: sticky; top: 52px; z-index: 2; pointer-events: none; align-self: start; flex: none; margin: 0; padding: 6px 0 6px 14px; font-size: 12px; font-weight: 400; color: var(--muted); line-height: 1.15; }
 .day h2 strong { display: block; font-size: 15px; color: var(--text); }
+.day.skipped { align-items: center; gap: 10px; height: 76px; padding-left: 14px; }
+.skipped svg { flex: none; }
+.skipped p { margin: 0; color: var(--muted); font-size: 12px; }
 .track { position: relative; flex: 1; }
 .gridline { position: absolute; top: 0; bottom: 0; width: 1px; background: #1f222b; }
 .now { position: absolute; top: 0; bottom: 0; width: 2px; background: #fff; }
