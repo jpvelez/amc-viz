@@ -5,7 +5,9 @@ description: Refresh amc-viz's showtimes, seat counts, movie pictures, synopses 
 
 # Update the showtimes
 
-Read AMC's pages in the user's Chrome, save what was printed from the session transcript, rebuild the app. The user starts this by asking; don't schedule it. Run it in the main session, not a subagent, because the saver reads the main session's transcript.
+Read AMC's pages in the user's Chrome, save what was printed from the session transcript, rebuild the app. Run it in the main session, not a subagent, because the saver reads the main session's transcript.
+
+If the prompt says this is a **scheduled run**, nobody is there to answer: read [Scheduled runs](#scheduled-runs) first. Its rules win where they differ.
 
 If the user names one theater, refresh only that one. The others are left as they were.
 
@@ -87,11 +89,11 @@ bun run data && bun test && bun run lint && bun run build
 ```
 
 - **Unknown format error:** AMC added or reworded a screen, language or attribute. Reopen that day's page first, since wording has changed back within minutes. Then map it in `scripts/build-data.ts` (`screenOf` or `languageOf`), or add it to `KNOWN` if it doesn't affect the screen. A new screen type also needs a place in `src/model.ts`, `src/images.ts`, `src/components/Emblem.tsx`, `src/App.tsx` and `src/index.css`. Never let it pass as laser.
-- **Test failures:** some tests in `test/model.test.ts` state facts about one snapshot: a 7:00pm showing's ID, the one "No Trailers" showing, which dates are barely posted, room sizes. Update those only after confirming the new data is right. Rooms overlapping or repeated IDs are real errors.
+- **Test failures:** the tests should pass on any day's data. Overlapping rooms, repeated IDs or a Dolby or IMAX room of a new size mean something was misread, or AMC changed a room. Reopen the page before changing a test.
 - **Spot check:** reopen one busy day per theater and compare its number of times and a few showings with `data/<theater>.txt`.
 - `bun run build` updates `localhost:4818` if `bun run serve` is running. Load it and look at each theater.
 
-Don't commit unless asked.
+Don't commit unless asked, or on a scheduled run.
 
 ### What AMC changed
 
@@ -122,6 +124,45 @@ Per theater: dates covered, showings before and after, movies that arrived or le
 
 Then say what this refresh taught us: which assumptions got stronger, weaker or broke, how much of the last refresh had gone out of date, and when the next one would teach us the most. Suggest committing, so this read stays in the history.
 
+## Scheduled runs
+
+The user set up a daily task in the Claude desktop app and agreed that it can commit and push a refresh by itself, but only as described here. When in doubt, stop. A day-old site is better than a wrong one.
+
+### Before opening AMC
+
+1. Run `git fetch`, then `git status -sb`. Stop if there are uncommitted or untracked files, the branch isn't `main`, or it's ahead of `origin/main`: that's the user's unfinished work. If it's only behind, `git pull --ff-only`.
+2. If all three times in `data/captured.json` are under 6 hours old, there's nothing to do. Say so and finish. (A run missed while the laptop slept happens late.)
+3. If the Chrome tools aren't there or Chrome isn't connected, stop.
+
+### Along the way
+
+- The user may be using Chrome. Work only in the tab you opened, and close it at the end, including when you stop.
+- Give a waiting room 10 minutes, then stop. Stop at once at any challenge, CAPTCHA or block, on AMC or Rotten Tomatoes.
+- If you can't tell which Rotten Tomatoes page is a new movie's, leave it out of `scores.txt` and mention it.
+- Change only `data/`, `src/data/showtimes.json` and `assumptions.md`. Never change code, tests or the app's rules to get past an error, including an unknown format: that's a reason to stop. Report what you'd suggest.
+
+### Publish
+
+All of these must pass, and so must the spot check:
+
+```sh
+bun run data && bun scripts/check-refresh.ts && bun test && bun run lint && bun run build
+```
+
+If `check-refresh.ts` complains, reread those days once. If it still does, stop, even if AMC's page agrees.
+
+Then do "What AMC changed" and "Movies marked as leaving". Reopen pages only for something surprising. Run `git status`, and stop if anything outside those three paths changed. Commit them by name, with a message starting "Refresh showtimes for", and `git push origin main`. Never force. If the push is rejected, stop.
+
+Watch the deploy with `gh run watch`, then check that skipthetrailers.com serves the same `chunk-` files as `dist/index.html`.
+
+### If you have to stop
+
+- Before the commit: if this run changed files, put them back with `git restore data src/data/showtimes.json .claude/skills/update-showtimes/assumptions.md`. The tree was clean when you started, so this only undoes your own work, and leftovers would block tomorrow's run. If you stopped at step 1, restore nothing.
+- After the commit: leave it, and say whether it was pushed.
+- Start the report with "Not updated" and the reason, the date of the data that's still live, and what the user needs to do. Send it as a push notification too, if you have a tool for that.
+
+If it worked, keep the report short: showings per theater, movies that arrived or left, and anything new about how AMC works.
+
 ## Things that look wrong but aren't
 
 - Listed times before 4am (12:00a, 2:30a) belong to the night before. `build-data.ts` handles it.
@@ -144,5 +185,6 @@ Then say what this refresh taught us: which assumptions got stronger, weaker or 
 - `scripts/build-data.ts` (`bun run data`): `data/` to `src/data/showtimes.json`
 - `scripts/check-changes.ts`: what AMC changed between refreshes, from git history
 - `assumptions.md` (next to this file): what we believe about AMC's schedule, and the evidence
+- `scripts/check-refresh.ts`: whether a refresh is whole enough to publish, against the last commit
 - `scripts/check-leaving.ts`: whether movies marked as leaving really left
 - `scripts/theaters.ts`: the list of theaters

@@ -1,6 +1,6 @@
 // Turns the text read off AMC's pages (data/*.txt) into src/data/showtimes.json.
 // Run: bun scripts/build-data.ts
-import type { Movie, Schedule, Screen, Showing, Theater, Verdict } from '../src/model.ts'
+import { shortTitle, type Movie, type Schedule, type Screen, type Showing, type Theater, type Verdict } from '../src/model.ts'
 import { THEATERS } from './theaters.ts'
 
 const NOT_A_MOVIE = 'private-theatre-rental-65421'
@@ -8,7 +8,7 @@ const NOT_A_MOVIE = 'private-theatre-rental-65421'
 const read = (name: string) => Bun.file(new URL(`../data/${name}`, import.meta.url)).text()
 
 const seats = new Map<string, { taken: number; total: number }>()
-for (const line of (await read('seats.txt')).trim().split('\n')) {
+for (const line of (await read('seats.txt')).split('\n').filter(Boolean)) {
   const [id, count] = line.split(' ')
   const [taken, total] = count.split('/').map(Number)
   seats.set(id, { taken, total })
@@ -43,8 +43,8 @@ for (const line of (await read('movies.txt')).trim().split('\n')) {
 }
 const unknown = new Set<string>()
 
-// AMC's wording can change: for a few minutes, some film showings said "70mm" instead of "70MM at AMC", and would have
-// passed as digital IMAX. So anything new stops the build until someone decides what it means.
+// AMC's wording can change: film showings flip between "70MM at AMC" and "70mm" from one minute to the next, and would
+// have passed as digital IMAX. So anything new stops the build until someone decides what it means.
 const KNOWN = /^((Laser|XL|IMAX|70MM) at AMC|70mm|No Trailers|Open Caption.*|ID Required|Alternative Content|Special Guest In-Person Q&A|Excluded from .*|Choose from .*)$/i
 const isFilm = (kind: string, attributes: string[]) => /70mm/i.test([kind, ...attributes].join())
 
@@ -131,3 +131,6 @@ for (const t of theaters) {
   console.log(`${t.name}: ${t.showings.length} showings, ${n((s) => s.seats)} with seat counts, ${n((s) => s.soldOut)} sold out`)
 }
 console.log(`${movies.size} movies`)
+for (const [short, same] of Map.groupBy(movies.values(), (m) => shortTitle(m.title))) {
+  if (same.length > 1) console.log(`Look the same in the timeline's tightest rows, as "${short}": ${same.map((m) => m.title).join(', ')}`)
+}
