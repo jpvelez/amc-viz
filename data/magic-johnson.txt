@@ -1,20 +1,12 @@
-# 2026-12-30
-avengers-doomsday-70533|Avengers: Doomsday|2 HR 31 MIN|PG13|dolbycinemaatamcprime-0()148963331@11:45a 148963328@7:00p 149865251@10:30p|opencaption-1(XL at AMC)149739933@2:30p|reald3d-2(Laser at AMC)149865280@2:00p|xl-3()149739934@11:00a 145284497@6:00p 145284498@9:45p|laseratamc-4()149865238@4:30p 149865296@11:30p
-jumanji-open-world-78614|Jumanji: Open World|2 HR 6 MIN|PG13|opencaption-0(Laser at AMC)149865190@7:30p|reald3d-1(Laser at AMC)149865192@4:15p|laseratamc-2()149865194@9:45a 149865193@1:00p 149865191@10:35p
-dune-part-three-77032|Dune: Part Three|2 HR 30 MIN|PG13|dolbycinemaatamcprime-0()148963330@3:30p|opencaption-1(Laser at AMC)149865241@8:00p|laseratamc-2()149865262@10:15a 149865292@12:05p 149865237@11:30p
-werwulf-79305|Werwulf|2 HR 0 MIN|R|opencaption-0(Laser at AMC)148907110@1:45p|laseratamc-1()148907109@4:45p 148907107@7:45p 148907108@10:45p
-the-angry-birds-movie-3-79467|The Angry Birds Movie 3|1 HR 38 MIN|PG|reald3d-0(Laser at AMC)149865291@3:30p|laseratamc-1()148982478@11:25a 149865239@1:45p 149865295@6:05p 149865297@8:45p
-mr-irrelevant-82875|Mr. Irrelevant|2 HR 5 MIN|PG13|opencaption-0(Laser at AMC)149865196@11:45a|laseratamc-1()149865195@2:45p 149865199@6:00p 149865198@9:00p
-the-debut-84449|The Debut|1 HR 45 MIN|R|opencaption-0(Laser at AMC)149865283@8:15p|laseratamc-1()149865240@11:00a 149865282@5:30p 149865290@11:00p
 # 2026-12-31
-avengers-doomsday-70533|Avengers: Doomsday|2 HR 31 MIN|PG13|dolbycinemaatamcprime-0()149908243@8:30a 149908245@7:00p 149908246@10:30p|xl-1()149932924@10:15a 148424816@6:45p! 148431586@10:15p!|laseratamc-2()149908178@12:45p 149954451@4:15p
-jumanji-open-world-78614|Jumanji: Open World|2 HR 6 MIN|PG13|reald3d-0(Laser at AMC)148982529@1:00p 148982526@7:30p|laseratamc-1()149908356@9:45a 148982528@4:15p 148982527@10:35p
-dune-part-three-77032|Dune: Part Three|2 HR 30 MIN|PG13|dolbycinemaatamcprime-0()149908248@12:00p 149908247@3:30p|laseratamc-1()149908177@9:15a 149908232@6:45p 149908233@10:15p
-werwulf-79305|Werwulf|2 HR 0 MIN|R|laseratamc-0()149908301@10:45a 148907114@1:45p 148907113@4:45p 148907111@7:40p 148907112@10:35p
-the-angry-birds-movie-3-79467|The Angry Birds Movie 3|1 HR 38 MIN|PG|reald3d-0(Laser at AMC)149908310@1:15p 149908308@6:30p|laseratamc-1()149908311@10:30a 149908309@3:50p 149908307@9:15p
-mr-irrelevant-82875|Mr. Irrelevant|2 HR 5 MIN|PG13|laseratamc-0()149908184@11:00a 149908183@2:00p 149908182@5:00p 149908185@8:00p 149908176@10:30p
-the-debut-84449|The Debut|1 HR 45 MIN|R|laseratamc-0()149908236@10:30a 149908235@1:15p 149908234@4:00p 149908174@7:45p
-pendulum-82510|Pendulum|1 HR 49 MIN|R|xl-0()149932923@1:45p 149932922@4:30p 149932920@7:15p 149932921@10:00p
+avengers-doomsday-70533|Avengers: Doomsday|2 HR 31 MIN|PG13|dolbycinemaatamcprime-0()149908245@7:00p 149908246@10:30p|xl-1()148424816@6:45p 148431586@10:15p
+jumanji-open-world-78614|Jumanji: Open World|2 HR 6 MIN|PG13|reald3d-0(Laser at AMC)148982526@7:30p|laseratamc-1()148982527@10:35p
+dune-part-three-77032|Dune: Part Three|2 HR 30 MIN|PG13|laseratamc-1()149908232@6:45p 149908233@10:15p
+werwulf-79305|Werwulf|2 HR 0 MIN|R|laseratamc-0()148907113@4:45p 148907111@7:40p 148907112@10:35p
+the-angry-birds-movie-3-79467|The Angry Birds Movie 3|1 HR 38 MIN|PG|reald3d-0(Laser at AMC)149908308@6:30p|laseratamc-1()149908307@9:15p
+mr-irrelevant-82875|Mr. Irrelevant|2 HR 5 MIN|PG13|laseratamc-0()149908182@5:00p 149908185@8:00p 149908176@10:30p
+the-debut-84449|The Debut|1 HR 45 MIN|R|laseratamc-0()149908174@7:45p
+pendulum-82510|Pendulum|1 HR 49 MIN|R|xl-0()149932920@7:15p 149932921@10:00p
 # 2027-01-01
 avengers-doomsday-70533|Avengers: Doomsday|2 HR 31 MIN|PG13|dolbycinemaatamcprime-0()149908242@8:45a 149908253@7:15p 149908254@10:45p|xl-1()149908278@11:15a 149908277@2:45p 149908275@6:15p 149908276@9:45p|laseratamc-2()149908237@10:00a
 jumanji-open-world-78614|Jumanji: Open World|2 HR 6 MIN|PG13|reald3d-0(Laser at AMC)149908338@12:25p 149908335@6:45p|laseratamc-1()149908357@9:15a 149908337@3:30p 149908336@10:00p
