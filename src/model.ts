@@ -2,7 +2,7 @@ import type { MouseEventHandler } from 'react'
 
 // Best first. This is also the order of rows when sorting by theater.
 // 'film' is IMAX 70mm; 'imax' is digital.
-export const SCREEN_ORDER = ['dolby', 'film', 'imax', 'prime', 'xl', 'laser'] as const
+export const SCREEN_ORDER = ['dolby', 'film', 'imax', 'prime', 'xl', 'laser', 'digital'] as const
 export type Screen = (typeof SCREEN_ORDER)[number]
 
 export type Movie = { id: string; title: string; runtime: number; rating: string; image: string | null; about: About | null }
@@ -144,6 +144,38 @@ function isLast(t: Theater, date: string) {
   const read = theaterNow(new Date(t.scrapedAt))
   const wednesday = addDays(friday, -2)
   return (read.date > wednesday || (read.date === wednesday && read.minutes >= WEEK_IS_UP)) && !barelyPosted(t.showings, friday, 2 / 3)
+}
+
+// The table and timeline show every day until this much of a gap, when no theater has anything. AMC sells a few things,
+// mostly operas, months ahead. They'd be alone out there, so they go in a list of their own.
+const BIG_GAP = 7
+export function lastShown(theaters: Theater[]) {
+  const dates = [...new Set(theaters.flatMap((t) => t.showings.map((s) => s.date)))].sort()
+  return dates.find((date, i) => i === dates.length - 1 || dates[i + 1] > addDays(date, BIG_GAP)) ?? ''
+}
+
+export type EarlySale = { movie: Movie; first: Showing; places: { theater: Theater; showings: Showing[]; dates: string[]; screens: Screen[] }[] }
+
+// Films with tickets on sale that don't play at any theater until after that gap, soonest first.
+export function onSaleEarly(theaters: Theater[], movies: Movie[]): EarlySale[] {
+  const last = lastShown(theaters)
+  const films = new Map(movies.map((m) => [m.id, filmOf(m.title)]))
+  const soon = new Set(theaters.flatMap((t) => t.showings.filter((s) => s.date <= last).map((s) => films.get(s.movieId))))
+  const later = new Set(theaters.flatMap((t) => t.showings.map((s) => s.movieId)).filter((id) => !soon.has(films.get(id))))
+  return onePerFilm(movies.filter((m) => later.has(m.id)))
+    .map((movie) => {
+      const places = theaters
+        .map((theater) => ({ theater, showings: theater.showings.filter((s) => films.get(s.movieId) === filmOf(movie.title)).sort((a, b) => a.date.localeCompare(b.date) || a.listed - b.listed) }))
+        .filter((p) => p.showings.length > 0)
+      const first = places.flatMap((p) => p.showings).sort((a, b) => a.date.localeCompare(b.date) || a.listed - b.listed)[0]
+      return { movie, first, places: places.map(({ theater, showings }) => ({
+        theater,
+        showings,
+        dates: [...new Set(showings.map((s) => s.date))].sort(),
+        screens: SCREEN_ORDER.filter((screen) => showings.some((s) => s.screen === screen)),
+      })) }
+    })
+    .sort((a, b) => a.first.date.localeCompare(b.first.date) || a.first.listed - b.first.listed)
 }
 
 export type WhereAndWhen = { text: string; starts?: string; leaving?: string }

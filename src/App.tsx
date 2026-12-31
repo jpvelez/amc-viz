@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { Detail } from './components/Detail.tsx'
+import { Early } from './components/Early.tsx'
 import { Emblem } from './components/Emblem.tsx'
 import { TheaterPicker } from './components/TheaterPicker.tsx'
 import { Timeline } from './components/Timeline.tsx'
@@ -8,18 +9,22 @@ import data from './data/showtimes.json'
 import { SCREENS } from './images.ts'
 import { SORTS } from './layout.ts'
 import { fromQuery, LINK_DEFAULTS, toQuery, type Linked } from './link.ts'
-import { clock, filmOf, fitsWindow, isPast, movieEnd, onePerFilm, plainTitle, SCREEN_ORDER, theaterNow, whereAndWhen, type Schedule, type Screen, type Showing } from './model.ts'
+import { addDays, clock, filmOf, fitsWindow, isPast, lastShown, movieEnd, onePerFilm, onSaleEarly, plainTitle, SCREEN_ORDER, theaterNow, whereAndWhen, type EarlySale, type Schedule, type Screen, type Showing } from './model.ts'
 import { poof } from './poof.ts'
 import { mergeOrder, moveMovie, type Order } from './order.ts'
 
-const { theaters: allTheaters, movies: allMovies } = data as Schedule
+const { theaters: wholeSchedule, movies: allMovies } = data as Schedule
+// Everything but the "On sale early" list and links to its showings stops at the first big gap.
+const until = lastShown(wholeSchedule)
+const allTheaters = wholeSchedule.map((t) => ({ ...t, showings: t.showings.filter((s) => s.date <= until) }))
+const early = onSaleEarly(wholeSchedule, allMovies)
 const everyShowing = allTheaters.flatMap((t) => t.showings)
 const count = (id: string) => everyShowing.filter((s) => s.movieId === id).length
 const movieById = new Map(allMovies.map((m) => [m.id, m]))
 const films = new Map(allMovies.map((m) => [m.id, filmOf(m.title)]))
 const film = (id: string) => films.get(id)!
 // Most showings first, until you drag them into your own order.
-const playing = [...movieById.keys()].sort((a, b) => count(b) - count(a))
+const playing = [...new Set(everyShowing.map((s) => s.movieId))].sort((a, b) => count(b) - count(a))
 const at = allTheaters.map((t) => ({
   ...t,
   days: [...new Set(t.showings.map((s) => s.date))].sort(),
@@ -42,15 +47,19 @@ const PREMIUM = ['dolby', 'film', 'imax'] as const
 type Saved = Order & Linked & {
   knownTheaters: string[]
   hidden: string[] // films you're not interested in, including ones that have left
+  earlySeen: string[] // films in "on sale early" that aren't news to you
 }
 
-const DEFAULTS: Saved = { ...LINK_DEFAULTS, theaters: [at[0].id], knownTheaters: at.map((t) => t.id), order: [], fresh: [], hidden: [] }
+const earlyFilms = early.map((e) => filmOf(e.movie.title))
+const AT_FRONT = 3 // new ones at a time, since opera seasons go on sale all at once
+
+const DEFAULTS: Saved = { ...LINK_DEFAULTS, theaters: [at[0].id], knownTheaters: at.map((t) => t.id), order: [], fresh: [], hidden: [], earlySeen: earlyFilms }
 
 const readLink = () => {
   const showing = new URLSearchParams(location.search).get('showing')
   return {
     link: fromQuery(location.search, { theaters: DEFAULTS.knownTheaters, movies: playing, hours }),
-    showing: everyShowing.find((s) => s.id === showing),
+    showing: wholeSchedule.flatMap((t) => t.showings).find((s) => s.id === showing),
   }
 }
 
@@ -70,7 +79,9 @@ function load(): { state: Saved; linked: boolean; showing?: Showing } {
   const { link, showing } = readLink()
   const couldBeNew = (id: string) => at.some((t) => saved.knownTheaters.includes(t.id) && t.playing.includes(id))
   const selected = saved.theaters.filter((id) => at.some((t) => t.id === id))
-  const merged = mergeOrder(playing, saved, couldBeNew)
+  const inTwoWeeks = addDays(theaterNow(new Date()).date, 14)
+  const isFarOff = (id: string) => everyShowing.every((s) => s.movieId !== id || s.date > inTwoWeeks)
+  const merged = mergeOrder(playing, saved, couldBeNew, isFarOff)
   const state = {
     ...saved,
     ...merged,
@@ -83,7 +94,7 @@ function load(): { state: Saved; linked: boolean; showing?: Showing } {
   return { state, linked: Boolean(link.theaters), showing }
 }
 
-const LEGEND: Record<Screen, string> = { dolby: 'Dolby Theater', film: 'IMAX 70mm', imax: 'IMAX Theater', prime: 'PRIME Theater', xl: 'XL Screen', laser: 'Laser Screen' }
+const LEGEND: Record<Screen, string> = { dolby: 'Dolby Theater', film: 'IMAX 70mm', imax: 'IMAX Theater', prime: 'PRIME Theater', xl: 'XL Screen', laser: 'Laser Screen', digital: 'Digital Screen' }
 
 const TIME_MODES: { id: TimeMode; label: string }[] = [
   { id: 'listed', label: 'Listed' },
@@ -97,6 +108,7 @@ export default function App() {
   const [open, setOpen] = useState<{ s: Showing; note?: string } | null>(first.showing ? { s: first.showing } : null)
   // A link can pick a movie you've hidden. It's shown until you leave, and stays hidden after that.
   const [visiting, setVisiting] = useState(() => (first.linked ? first.state.picks.map(film) : []))
+  const [listingEarly, setListingEarly] = useState(false)
   const [undo, setUndo] = useState<{ film: string; title: string; picks: string[] } | null>(null)
   const [now, setNow] = useState(() => theaterNow(new Date()))
 
@@ -124,11 +136,16 @@ export default function App() {
   // The address always leads back to what's on screen, so it can be copied and shared.
   const query = toQuery(state, open?.s.id)
   const place = placeOf(state, open?.s.id)
-  const last = useRef({ query, place })
+  const last = useRef({ query, place, card: Boolean(open) })
   useEffect(() => {
     const from = last.current
-    last.current = { query, place }
+    last.current = { query, place, card: Boolean(open) }
     if (place !== from.place) {
+      // Another showing on the same card isn't a step to go back through.
+      if (open && from.card) {
+        history.replaceState(history.state, '', query)
+        return
+      }
       history.replaceState(history.state, '', from.query) // in case it was still waiting below
       history.pushState({ card: Boolean(open) }, '', query)
       return
@@ -213,8 +230,19 @@ export default function App() {
     setUndo(null)
   }
 
+  // Just went on sale, soonest first. Tapping one, or looking through the list, means you've seen it.
+  const earlyHere = early.filter((e) => !state.hidden.includes(filmOf(e.movie.title)))
+  const earlyFresh = earlyHere.filter((e) => !state.earlySeen.includes(filmOf(e.movie.title)))
+  const openEarly = (e: EarlySale) => {
+    setOpen({ s: e.first })
+    if (earlyFresh.includes(e)) update({ earlySeen: [...state.earlySeen, filmOf(e.movie.title)] })
+  }
+  const inFront = picks.length > 0 ? [] : earlyFresh.filter((e) => only.length === 0 || e.places.some((p) => p.screens.some((s) => only.includes(s)))).slice(0, AT_FRONT)
+  const earlyInList = { list: earlyHere, fresh: inFront, today: now.date, onOpen: openEarly, onList: () => setListingEarly(true) }
+
   const asOf = theaters.toSorted((a, b) => a.scrapedAt.localeCompare(b.scrapedAt))[0].asOf // the oldest, to be safe
-  const openAt = open && at.find((t) => t.showings.includes(open.s))
+  const openIn = open && wholeSchedule.find((t) => t.showings.includes(open.s))
+  const openAt = openIn && at.find((t) => t.id === openIn.id)
 
   // Command-click, Control-click or right-click on a movie opens its card without picking it.
   // The card needs a showing, so it gets the next one you could go to.
@@ -241,8 +269,8 @@ export default function App() {
   })
   const movieClicks = clicksThat(togglePick, (id) => hide(id)) // Option-click is the quick way to say "not interested"
   const hiddenClicks = clicksThat((id) => unhide(film(id)))
-  const about = (id: string) => whereAndWhen(theaters, (other) => film(other) === film(id), now)
-  const shared = { about, days, movies, hidden, hiddenClicks, theaters, now, picks, fresh: state.fresh, onMove: move, onHide: hide, only, movieClicks, onOpen: (s: Showing) => setOpen({ s }) }
+  const about = (id: string) => whereAndWhen(wholeSchedule.filter((t) => state.theaters.includes(t.id)), (other) => film(other) === film(id), now)
+  const shared = { about, days, movies, hidden, early: earlyInList, hiddenClicks, theaters, now, picks, fresh: state.fresh, onMove: move, onHide: hide, only, movieClicks, onOpen: (s: Showing) => setOpen({ s }) }
 
   const toggleHidden = () => {
     if (!open) return
@@ -283,7 +311,7 @@ export default function App() {
             aria-pressed={only.includes(screen)}
             onClick={() => update({ only: only.includes(screen) ? state.only.filter((o) => o !== screen) : [...state.only, screen] })}
           >
-            {screen === 'imax' ? <Emblem screen="imax" room={64} natural /> : <img className={screen} src={SCREENS[screen].logo} alt={SCREENS[screen].name} />} only
+            {screen === 'imax' ? <Emblem screen="imax" room={64} natural /> : <img className={screen} src={SCREENS[screen].logo!} alt={SCREENS[screen].name} />} only
           </button>
         ))}
         {picks.length > 0 && <button className="clear" onClick={() => update({ picks: [] })}>Clear picks</button>}
@@ -317,7 +345,9 @@ export default function App() {
         {undo && <p className="undo"><span>{undo.title} hidden</span> <button onClick={() => unhide(undo.film, undo.picks)}>Undo</button></p>}
       </div>
 
-      {open && openAt && <Detail key={open.s.id} s={open.s} note={open.note} movie={movieById.get(open.s.movieId)!} today={now.date} theater={openAt.name} asOf={openAt.asOf} hidden={state.hidden.includes(film(open.s.movieId))} onHide={toggleHidden} onClose={closeCard} />}
+      {listingEarly && <Early list={early} today={now.date} hidden={state.hidden} fresh={earlyFresh} onOpen={openEarly} onUnhide={(name) => unhide(name)} onClose={() => { setListingEarly(false); update({ earlySeen: earlyFilms }) }} />}
+
+      {open && openAt && <Detail key={film(open.s.movieId)} early={early.find((e) => filmOf(e.movie.title) === film(open.s.movieId))} onChoose={(s) => setOpen({ s })} s={open.s} note={open.note} movie={movieById.get(open.s.movieId)!} today={now.date} theater={openAt.name} asOf={openAt.asOf} hidden={state.hidden.includes(film(open.s.movieId))} onHide={toggleHidden} onClose={closeCard} />}
     </div>
   )
 }

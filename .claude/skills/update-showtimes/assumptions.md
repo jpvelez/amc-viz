@@ -20,6 +20,10 @@ Reads so far: Mon Dec 28 (about 1pm), Tue Dec 29 (9:12pm), Wed Dec 30 (9:55am), 
 | New showings have higher IDs | **False** | *VISA* appeared on Wed with IDs lower than ones we saw on Tue. IDs are handed out before AMC shows them, so they don't date a showing. |
 | AMC's wording for formats is fixed | **False** | On Dec 30 at 9:55am, five *Dune* 70mm showings said "70mm" and not "70MM at AMC", and were back to normal 20 minutes later. On Dec 31, 4 of 14 days said "70mm", and at least one of them (Jan 3) had flipped back minutes later. So it flickers all the time. `build-data.ts` now accepts both and stops on wording it doesn't know. |
 | Movies start 25 minutes after the listed time | Holds | AMC's page says "25-30 minutes after showtime". We use the earlier end, so nobody walks in late. |
+| Nothing worth showing is on sale past three weeks | **False** | On Thu Dec 31, *The Prestige* (from Jan 28) and *Iron Boy* (from Jan 21) were on sale, and operas and ballets as far as Jun 9. We only read 21 days until then, so we missed them. Now 42, plus later days AMC's lists point to. |
+| AMC's Coming Soon and Events lists show everything on sale | **False** | They're nationwide, and *Iron Boy* was in neither while on sale at two of our theaters. |
+| The "Opening" date in those lists is the first showing | **False** | *The Prestige* said Jan 29 but starts Jan 28 at Empire and Lincoln Square. |
+| AMC's date menu shows which days have showings | **False** | It's the same at every theater. Only opening the day tells. |
 | Today's page drops a showing once it starts | Roughly | A 9:45am showing was still listed at about 9:54. |
 
 ## How fast the app goes out of date

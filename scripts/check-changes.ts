@@ -3,6 +3,7 @@
 // Run: bun scripts/check-changes.ts [--all]    (only the latest refresh in detail, unless --all)
 import { $ } from 'bun'
 import { addDays, theaterNow, type Schedule, type Showing } from '../src/model.ts'
+import { DAYS_READ } from './theaters.ts'
 
 const FILE = 'src/data/showtimes.json'
 $.cwd(new URL('..', import.meta.url).pathname)
@@ -34,9 +35,12 @@ for (const id of ids) {
     if (i === 0 || (i < reads.length - 1 && !process.argv.includes('--all'))) return
 
     const before = new Map(reads[i - 1].showings.map((s) => [s.id, s]))
-    const lastDay = reads[i - 1].showings.at(-1)!.date // later days weren't read, so nothing there counts as added
+    // Later days weren't read, so nothing there counts as added. Past the days read every time are a few
+    // that are only looked at once a week, and those don't count either.
+    const everyDay = (read: number) => addDays(when[read].date, DAYS_READ - 1)
+    const lastDay = [reads[i - 1].showings.at(-1)!.date, everyDay(i - 1)].sort()[0]
     // AMC drops today's showings from the page around their listed time, which isn't a removal.
-    const ahead = [...before.values()].filter((s) => s.date > when[i].date || (s.date === when[i].date && s.listed > when[i].minutes + 15))
+    const ahead = [...before.values()].filter((s) => s.date <= everyDay(i - 1) && (s.date > when[i].date || (s.date === when[i].date && s.listed > when[i].minutes + 15)))
     const added = t.showings.filter((s) => !before.has(s.id) && s.date <= lastDay)
     const removed = ahead.filter((s) => !now.has(s.id))
     const kept = ahead.flatMap((s) => (now.has(s.id) ? [[s, now.get(s.id)!] as const] : []))

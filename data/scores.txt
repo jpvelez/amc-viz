@@ -28,3 +28,9 @@ mysaa-85481|2026-12-30|||mysaa
 irandu-vaanam-85696|2026-12-30|||irandu_vaanam
 blood-behind-us-85719|2026-12-30|||blood_behind_us
 cowboy-bebop-the-movie-85850|2026-12-30|69|fresh|cowboy_bebop_the_movie
+the-prestige-20th-anniversary-85502|2026-12-31|77|certified|prestige
+iron-boy-85085|2026-12-31|100|fresh|iron_boy
+love-war-85896|2026-12-31|||love_and_war_2
+cameron-winter-at-carnegie-hall-85686|2026-12-31|100|fresh|cameron_winter_at_carnegie_hall
+shen-yun-unbroken-the-battle-beyond-the-stage-85773|2026-12-31|||shen_yun_unbroken_the_battle_beyond_the_stage
+the-velocipastor-2-85786|2026-12-31|||the_velocipastor_2

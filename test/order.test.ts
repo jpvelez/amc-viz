@@ -31,3 +31,11 @@ test('moving lands at the position you see, past movies that have left', () => {
     }
   }
 })
+
+test('many far-off new movies at once go last, but keep their tag', () => {
+  const saved = { order: ['a'], fresh: [] }
+  const isFarOff = (id: string) => id.startsWith('far')
+  expect(mergeOrder(['a', 'b', 'far1'], saved, undefined, isFarOff).order).toEqual(['b', 'far1', 'a'])
+  const many = ['far1', 'far2', 'far3', 'far4']
+  expect(mergeOrder(['a', 'b', ...many], saved, undefined, isFarOff)).toEqual({ order: ['b', 'a', ...many], fresh: ['b', ...many] })
+})

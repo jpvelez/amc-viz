@@ -114,3 +114,15 @@ bunker-85387|Bunker|1 HR 59 MIN|R|opencaption-0(Laser at AMC)149355279@1:45p|las
 bunker-85387|Bunker|1 HR 59 MIN|R|opencaption-0(Laser at AMC)149355284@1:45p|laseratamc-1()149355285@10:45a 149355283@4:45p 149355282@7:45p 149355286@10:45p
 # 2027-01-19
 bunker-85387|Bunker|1 HR 59 MIN|R|laseratamc-0()149355290@10:45a 149355289@1:45p 149355288@4:45p 149355287@7:45p 149355291@10:45p
+# 2027-01-21
+iron-boy-85085|Iron Boy|1 HR 30 MIN|PG|frenchenglishsubtitle-0(Laser at AMC)149534631@3:00p 149534632@5:30p 149534633@8:00p 149534634@10:30p
+# 2027-01-22
+iron-boy-85085|Iron Boy|1 HR 30 MIN|PG|frenchenglishsubtitle-0(Laser at AMC)149534640@10:00a 149534639@12:30p 149534638@3:00p 149534636@5:30p 149534635@8:00p 149534637@10:30p
+# 2027-01-23
+iron-boy-85085|Iron Boy|1 HR 30 MIN|PG|opencaption-0(French Spoken with English Subtitles,Laser at AMC)149534645@12:30p|frenchenglishsubtitle-1(Laser at AMC)149534646@10:00a 149534644@3:00p 149534642@5:30p 149534641@8:00p 149534643@10:30p
+# 2027-01-24
+iron-boy-85085|Iron Boy|1 HR 30 MIN|PG|opencaption-0(French Spoken with English Subtitles,Laser at AMC)149534651@12:30p|frenchenglishsubtitle-1(Laser at AMC)149534652@10:00a 149534650@3:00p 149534648@5:30p 149534647@8:00p 149534649@10:30p
+# 2027-01-26
+iron-boy-85085|Iron Boy|1 HR 30 MIN|PG|frenchenglishsubtitle-0(Laser at AMC)149534658@10:00a 149534657@12:30p 149534656@3:00p 149534654@5:30p 149534653@8:00p 149534655@10:30p
+# 2027-01-28
+the-prestige-20th-anniversary-85502|The Prestige: 20th Anniversary|2 HR 10 MIN|PG13|laseratamc-0()149929623@2:00p 149929618@4:00p 149968503@6:30p 149929619@7:30p 149929620@10:45p

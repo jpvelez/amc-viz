@@ -12,6 +12,7 @@ const EMBLEMS = {
 
 export function Emblem({ screen, room, natural = false }: { screen: Screen; room: number; natural?: boolean }) {
   if (screen === 'film') return <FilmIcon width={Math.min(room, 26)} />
+  if (screen === 'digital') return <DigitalIcon width={Math.min(room, 14)} />
   if (screen === 'laser') return <LaserIcon width={Math.min(room, 18)} />
   const { file, x, w, h, ...draw } = EMBLEMS[screen]
   // `natural` fills the room at the logo's own proportions.
@@ -38,6 +39,15 @@ function FilmIcon({ width }: { width: number }) {
   return (
     <svg className="emblem" width={width} height={width * 0.45} viewBox="0 0 40 18" role="img" aria-label="IMAX 70mm">
       <text x="0" y="16" textLength="40" lengthAdjust="spacingAndGlyphs" fill="#fff" fontSize="20" fontWeight="800">70mm</text>
+    </svg>
+  )
+}
+
+// AMC has no logo for its plain digital screens.
+function DigitalIcon({ width }: { width: number }) {
+  return (
+    <svg className="emblem" width={width} height={width * 0.65} viewBox="0 0 20 13" aria-hidden="true">
+      <rect x="1" y="1" width="18" height="11" rx="1.5" fill="none" stroke="#a3a8b5" strokeWidth="2" />
     </svg>
   )
 }

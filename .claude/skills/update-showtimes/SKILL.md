@@ -34,7 +34,7 @@ Each refresh replaces the last one in `data/`, and git is the only history we ha
 
 ## 2. Read the schedules
 
-For each theater, every day from today through three weeks out (21 days). Don't skip days, even empty ones: the saver rejects gaps. You can stop a theater early after 7 empty days in a row. A few advance showings exist further out; leave them.
+For each theater, every day from today through six weeks out (42 days, `DAYS_READ` in `scripts/theaters.ts`). Don't skip days or stop early, even when many are empty: the saver rejects gaps. The app shows every day until there's more than a week with nothing at any theater. Movies that only start after that go in its "On sale early" list.
 
 Use `browser_batch` with about 10 days per call, alternating:
 
@@ -43,15 +43,24 @@ Use `browser_batch` with about 10 days per call, alternating:
 
 Check each result starts with `# <theater> <date> n<count>`. If it says `PROBLEM`, look at a screenshot, then reread that day or stop as above.
 
-After the last day, run `eval(sessionStorage.printImages)`.
+Then see what's on sale even later. Open each of these and run `await eval(sessionStorage.readOnSale)`:
 
-## 3. Save, then read seat counts
+- `https://www.amctheatres.com/movies?movie-list=coming-soon`
+- `https://www.amctheatres.com/movies?movie-list=events`
+
+They're nationwide and incomplete, so they only suggest days to look at. Reading the theaters' own days is what finds things.
+
+After the last page, run `eval(sessionStorage.printImages)`.
+
+## 3. Save, then read later days and seat counts
 
 ```sh
 bun scripts/save-scrape.ts --since <start time>
 ```
 
 It checks each day's count against the page, reports old and new totals, updates `data/`, and lists the seat pages to open: Dolby and IMAX, not sold out, first 4 days. If it can't tell which transcript is yours, pass `--transcript <file>` from `~/.claude/projects/`.
+
+It also lists "later days to open": days past six weeks when something in AMC's two lists opens. Open each at every refreshed theater with `readDay`, then `printImages`, and save again. `data/later.txt` remembers when each day was last looked at, so most refreshes have none; they come back after a week, or when something new opens that day. If you're refreshing only one theater, skip them.
 
 Seat counts go stale within hours, which is why only the next few days are read. Use `--seat-days` for more or fewer if the user asks. A refreshed theater's old counts are dropped, since the app labels them with the new time.
 
@@ -179,6 +188,7 @@ If it worked, keep the report short: showings per theater, movies that arrived o
 
 - `data/<theater>.txt`: showings by day, one line per movie
 - `data/seats.txt`, `data/images.json`, `data/captured.json`: seat counts, picture paths, capture times
+- `data/later.txt`: days past six weeks with something on sale, when they were last looked at, and what opens
 - `data/movies.txt`: id, day read, score, verdict, reviews link, genre, director, trailer, synopsis
 - `data/scores.txt`: Rotten Tomatoes scores AMC doesn't show
 - `scripts/save-scrape.ts`: transcript to `data/`

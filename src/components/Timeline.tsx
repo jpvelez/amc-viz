@@ -7,6 +7,7 @@ import { SCREENS } from '../images.ts'
 import { busiest, layoutDay, type Sort } from '../layout.ts'
 import { barelyPosted, clock, dayLabel, fitsWindow, isPast, movieEnd, movieStart, notStarted, percentTaken, shortTitle, type Movie, type MovieClicks, type Now, type Screen, type Showing, type Theater, type TimeWindow, type WhereAndWhen } from '../model.ts'
 import { Emblem } from './Emblem.tsx'
+import { EarlyTile, NewEarly, type EarlyInList } from './Early.tsx'
 import { HiddenInRail } from './Hidden.tsx'
 import { Still } from './Still.tsx'
 import { WindowSlider } from './WindowSlider.tsx'
@@ -15,6 +16,7 @@ type Props = {
   days: string[]
   movies: Movie[]
   hidden: Movie[]
+  early: EarlyInList
   theaters: Theater[]
   now: Now
   hours: [from: number, to: number]
@@ -36,10 +38,11 @@ const LABEL_WIDTH = 106 // fits the longest theater name, so comparing doesn't m
 const DATE_LINE = 32 // when comparing, the date heads a strip above its theaters
 const BAND_GAP = 10
 const GROUP_GAP = 4
+const NOTE_WIDTH = 170 // bars that start before this would run into the note about missing times
 const RIGHT_GAP = 16 // room for half a slider handle
 
 export function Timeline(props: Props) {
-  const { days, movies, theaters, now, hidden, picks, fresh, onMove, onHide, movieClicks, hiddenClicks, about } = props
+  const { days, movies, theaters, now, hidden, early, picks, fresh, onMove, onHide, movieClicks, hiddenClicks, about } = props
   const starts = notStarted(theaters.flatMap((t) => t.showings), days)
   const ref = useRef<HTMLDivElement>(null)
   const rail = useRef<HTMLDivElement>(null)
@@ -49,6 +52,7 @@ export function Timeline(props: Props) {
   return (
     <div className="timeline">
       <div className="rail" ref={rail} data-reorder role="group" aria-label="Movies to show">
+        {early.fresh.map((e) => <NewEarly key={e.movie.id} sale={e} today={early.today} width={56} height={34} onOpen={early.onOpen} />)}
         {movies.map((m) => (
           <button key={m.id} data-slide={m.id} data-movie={picks.includes(m.id) ? undefined : m.id} className="movie" aria-pressed={picks.includes(m.id)} {...movieClicks(m.id)} onPointerDown={(e) => dragToReorder(e, 'x', onMove, onHide)}>
             <Still movie={m} width={56} height={34} starts={starts.has(m.id) ? dayLabel(days[starts.get(m.id)!], now.date).date : undefined} leaving={about(m.id).leaving} />
@@ -56,6 +60,7 @@ export function Timeline(props: Props) {
             {fresh.includes(m.id) && <em className="new">New</em>}
           </button>
         ))}
+        <EarlyTile list={early.list} onList={early.onList} />
         {hidden.length > 0 && <HiddenInRail movies={hidden} clicks={hiddenClicks} />}
       </div>
       <div className="timeline-scroll" ref={ref}>
@@ -63,6 +68,19 @@ export function Timeline(props: Props) {
       </div>
     </div>
   )
+}
+
+// Days in a row with nothing to show, once there are a few, become one. Otherwise a movie that's weeks away starts with a screen of blanks.
+const FEW = 3
+function inRuns<Row extends { bands: { placed: unknown[] }[] }>(rows: Row[]) {
+  const isEmpty = (row: Row) => row.bands.every((b) => b.placed.length === 0)
+  const runs: Row[][] = []
+  for (const row of rows) {
+    const last = runs.at(-1)
+    if (last && isEmpty(row) && isEmpty(last[0])) last.push(row)
+    else runs.push([row])
+  }
+  return runs.flatMap((run) => (run.length < FEW ? run.map((row) => [row]) : [run]))
 }
 
 function Days({ days, movies, theaters, now, hours: [from, to], picks, only, sort, timeWindow, onWindow, onOpen, width }: Props & { width: number }) {
@@ -100,7 +118,20 @@ function Days({ days, movies, theaters, now, hours: [from, to], picks, only, sor
         ))}
         <WindowSlider value={timeWindow} domain={[from, to]} x={x} onChange={onWindow} />
       </div>
-      {rows.map(({ date, bands }) => {
+      {inRuns(rows).map((run) => {
+        if (run.length > 1) {
+          const [from, to] = [run[0], run.at(-1)!].map((r) => dayLabel(r.date, now.date).date)
+          return (
+            <section key={run[0].date} className="day" aria-label={`${from} to ${to}`}>
+              <h2 style={{ width: LABEL_WIDTH }}><strong>{from}</strong> <span>to {to}</span></h2>
+              <div className="track">
+                <span className="window-band" style={{ left: x(timeWindow[0]), width: x(timeWindow[1]) - x(timeWindow[0]) }} />
+                <span className="unposted">No showings</span>
+              </div>
+            </section>
+          )
+        }
+        const [{ date, bands }] = run
         const label = dayLabel(date, now.date)
         const heights = bands.map((b) => Math.max(comparing ? 22 : 0, b.lanes * laneHeight + Math.max(0, b.groups - 1) * GROUP_GAP))
         const tops = bands.map((_, i) => d3.sum(heights.slice(0, i)) + i * BAND_GAP + 4 + (comparing ? DATE_LINE : 0))
@@ -115,7 +146,7 @@ function Days({ days, movies, theaters, now, hours: [from, to], picks, only, sor
             )}
             <div className="track">
               <span className="window-band" style={{ left: x(timeWindow[0]), width: x(timeWindow[1]) - x(timeWindow[0]) }} />
-              {!comparing && bands[0].unposted && <span className="unposted">Most times not posted yet</span>}
+              {!comparing && bands[0].unposted && <span className={`unposted ${bands[0].placed.some((p) => x(p.item.listed) < NOTE_WIDTH) ? 'at-end' : ''}`}>Most times not posted yet</span>}
               {hours.map((h) => <span key={h} className="gridline" style={{ left: x(h) }} />)}
               {comparing && bands.map((b, i) => (
                 <div key={b.theater.id}>

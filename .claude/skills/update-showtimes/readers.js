@@ -110,7 +110,24 @@ function printMovies() {
   return [`# movies n${rows.length}`, ...rows].join('\n').match(/[^]{1,950}/g)
 }
 
+// On /movies?movie-list=coming-soon and ?movie-list=events. Prints the movies with tickets on sale and the day each opens,
+// anywhere in the country: movie-id|YYYY-MM-DD|Title
+async function readOnSale() {
+  const cards = () => [...document.querySelectorAll('main [role=group]')].filter((c) => c.querySelector('h3 a[href^="/movies/"]'))
+  for (let i = 0; i < 20 && cards().length < 5; i++) await new Promise((r) => setTimeout(r, 300))
+  const list = new URLSearchParams(location.search).get('movie-list')
+  if (cards().length < 5) return [`PROBLEM: only ${cards().length} movies in ${list}, page titled "${document.title}"`]
+  await new Promise((r) => setTimeout(r, 500))
+  const rows = cards().flatMap((card) => {
+    const opens = card.innerText.match(/Opening (\w+ \d+, \d{4})/)
+    if (!opens || !/Tickets/.test(card.querySelector('a[href$="/showtimes"]')?.textContent)) return []
+    const link = card.querySelector('h3 a')
+    return [[link.getAttribute('href').split('/')[2], new Date(`${opens[1]} 12:00 UTC`).toISOString().slice(0, 10), link.textContent.replace(/[|\s]+/g, ' ').trim()].join('|')]
+  })
+  return [`# on-sale ${list} n${rows.length}`, ...rows].join('\n').match(/[^]{1,950}/g)
+}
+
 // Start clean, so movie details are printed again and old seat counts can't leak in.
 for (const key of ['images', 'known', 'seats', 'movies']) sessionStorage.removeItem(key)
-for (const reader of [readDay, readSeats, printSeats, printImages, readMovie, printMovies]) sessionStorage[reader.name] = `(${reader})()`
+for (const reader of [readDay, readSeats, printSeats, printImages, readMovie, printMovies, readOnSale]) sessionStorage[reader.name] = `(${reader})()`
 Object.keys(sessionStorage).join(' ')

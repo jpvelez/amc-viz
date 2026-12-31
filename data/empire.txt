@@ -281,3 +281,96 @@ bunker-85387|Bunker|1 HR 59 MIN|R|laseratamc-0()149689373@10:30a 149689374@1:30p
 fing-83951|Fing!|1 HR 40 MIN|PG|laseratamc-0()148607283@12:45p 148607284@3:30p
 puella-magi-madoka-magica-the-movie-walpurgisnacht-rising-85770|Puella Magi Madoka Magica The Movie -Walpurgisnacht Rising-|2 HR 0 MIN|NR|englishdubbed-0(No Trailers,Laser at AMC,Alternative Content,Excluded from 50% off Discount)149701569@5:00p|japaneseenglishsubtitle-1(No Trailers,Laser at AMC,Alternative Content,Excluded from 50% off Discount)149701570@7:30p
 cowboy-bebop-the-movie-85850|Cowboy Bebop: The Movie|1 HR 58 MIN||englishdubbed-0(ID Required,Laser at AMC)149366600@7:00p 149965370@8:00p
+# 2027-01-21
+private-theatre-rental-65421|Private Theatre Rental|||prvtrntall-0(Laser at AMC,Choose from Our Available Movie Selection)149199745@2:30p
+tangles-85360|Tangles|1 HR 42 MIN|R|laseratamc-0()149525528@4:00p 149525529@6:45p 149525530@9:30p
+puella-magi-madoka-magica-the-movie-walpurgisnacht-rising-85770|Puella Magi Madoka Magica The Movie -Walpurgisnacht Rising-|2 HR 0 MIN|NR|japaneseenglishsubtitle-0(No Trailers,Laser at AMC,Alternative Content)149701571@5:45p
+ringu-ju-on-the-grudge-double-feature-85600|Ringu & Ju-On: The Grudge Double Feature|3 HR 8 MIN|NR|japaneseenglishsubtitle-0(Includes Intermission,Laser at AMC,Alternative Content)149704065@7:00p
+love-war-85896|Love & War|2 HR 45 MIN|NR|hindienglishsubtitle-0(XL at AMC)149953147@7:00p
+# 2027-01-22
+private-theatre-rental-65421|Private Theatre Rental|||prvtrntall-0(Laser at AMC,Choose from Our Available Movie Selection)149199746@2:30p
+tangles-85360|Tangles|1 HR 42 MIN|R|laseratamc-0()149525531@4:45p 149525534@10:30p
+# 2027-01-23
+private-theatre-rental-65421|Private Theatre Rental|||prvtrntall-0(Laser at AMC,Choose from Our Available Movie Selection)149199747@2:30p!
+tangles-85360|Tangles|1 HR 42 MIN|R|opencaption-0(Laser at AMC)149525532@4:45p|laseratamc-1()149525533@10:30p
+# 2027-01-24
+private-theatre-rental-65421|Private Theatre Rental|||prvtrntall-0(Laser at AMC,Choose from Our Available Movie Selection)149199748@2:30p
+tangles-85360|Tangles|1 HR 42 MIN|R|opencaption-0(Laser at AMC)149525522@4:45p|laseratamc-1()149525538@10:30p
+ringu-ju-on-the-grudge-double-feature-85600|Ringu & Ju-On: The Grudge Double Feature|3 HR 8 MIN|NR|japaneseenglishsubtitle-0(Includes Intermission,Laser at AMC,Alternative Content)149704066@5:00p
+# 2027-01-25
+private-theatre-rental-65421|Private Theatre Rental|||prvtrntall-0(Laser at AMC,Choose from Our Available Movie Selection)149199749@2:30p
+tangles-85360|Tangles|1 HR 42 MIN|R|opencaption-0(Laser at AMC)149525523@4:45p|laseratamc-1()149525537@10:30p
+# 2027-01-26
+private-theatre-rental-65421|Private Theatre Rental|||prvtrntall-0(Laser at AMC,Excluded from 50% off Discount,Choose from Our Available Movie Selection)149199750@1:30p
+tangles-85360|Tangles|1 HR 42 MIN|R|laseratamc-0()149525524@4:45p 149525536@10:30p
+# 2027-01-27
+private-theatre-rental-65421|Private Theatre Rental|||prvtrntall-0(Laser at AMC,Excluded from 50% off Discount,Choose from Our Available Movie Selection)149199751@2:30p
+met-opera-la-fanciulla-del-west-encore-2027-84299|MET Opera: La Fanciulla del West Encore (2027)|3 HR 15 MIN|NR|laseratamc-0(Includes Intermission,No Trailers,Alternative Content,Excluded from 50% off Discount)145061787@6:30p|digital-1(Includes Intermission,No Trailers,Alternative Content,Excluded from 50% off Discount)145061777@1:00p
+tangles-85360|Tangles|1 HR 42 MIN|R|laseratamc-0()149525525@4:45p 149525535@10:30p
+# 2027-01-28
+private-theatre-rental-65421|Private Theatre Rental|||prvtrntall-0(Laser at AMC,Choose from Our Available Movie Selection)149199752@2:30p
+the-prestige-20th-anniversary-85502|The Prestige: 20th Anniversary|2 HR 10 MIN|PG13|imaxwithlaseratamc-0(IMAX at AMC)149525510@7:15p|laseratamc-1()149525598@2:00p 149965332@4:30p 149525599@5:15p 149965327@7:45p 149525604@11:00p
+cameron-winter-at-carnegie-hall-85686|Cameron Winter at Carnegie Hall|1 HR 12 MIN|NR|laseratamc-0()148942516@7:00p 149701572@7:30p
+shen-yun-unbroken-the-battle-beyond-the-stage-85773|Shen Yun Unbroken: The Battle Beyond the Stage|1 HR 44 MIN|NR|laseratamc-0(No Trailers,Alternative Content)149743854@7:00p
+# 2027-01-29
+private-theatre-rental-65421|Private Theatre Rental|||prvtrntall-0(Laser at AMC,Choose from Our Available Movie Selection)149199753@2:30p
+the-prestige-20th-anniversary-85502|The Prestige: 20th Anniversary|2 HR 10 MIN|PG13|imaxwithlaseratamc-0(IMAX at AMC)149525512@1:15p 149525511@7:45p|laseratamc-1()149525542@10:00a 149965334@12:15p 149525597@4:30p 149965328@6:45p 149525605@10:00p
+# 2027-01-30
+private-theatre-rental-65421|Private Theatre Rental|||prvtrntall-0(Laser at AMC,Choose from Our Available Movie Selection)149199754@2:30p!
+the-prestige-20th-anniversary-85502|The Prestige: 20th Anniversary|2 HR 10 MIN|PG13|imaxwithlaseratamc-0(IMAX at AMC)149525514@1:15p 149525513@7:45p|laseratamc-1()149525543@10:00a 149965333@12:15p 149525596@4:30p 149965326@6:45p 149525606@10:00p
+# 2027-01-31
+private-theatre-rental-65421|Private Theatre Rental|||prvtrntall-0(Laser at AMC,Choose from Our Available Movie Selection)149199755@2:30p!
+the-prestige-20th-anniversary-85502|The Prestige: 20th Anniversary|2 HR 10 MIN|PG13|imaxwithlaseratamc-0(IMAX at AMC)149525516@1:15p 149525515@7:45p|laseratamc-1()149525544@10:00a 149525595@4:30p 149965331@6:45p 149525607@10:00p
+shen-yun-unbroken-the-battle-beyond-the-stage-85773|Shen Yun Unbroken: The Battle Beyond the Stage|1 HR 44 MIN|NR|laseratamc-0(No Trailers,Alternative Content)149743855@4:00p
+# 2027-02-01
+private-theatre-rental-65421|Private Theatre Rental|||prvtrntall-0(Laser at AMC,Choose from Our Available Movie Selection)149199756@2:30p
+the-prestige-20th-anniversary-85502|The Prestige: 20th Anniversary|2 HR 10 MIN|PG13|imaxwithlaseratamc-0(IMAX at AMC)149525518@1:15p 149525517@7:45p|laseratamc-1()149525545@10:00a 149525594@4:30p 149965330@6:45p 149525608@10:00p
+# 2027-02-02
+private-theatre-rental-65421|Private Theatre Rental|||prvtrntall-0(Laser at AMC,Excluded from 50% off Discount,Choose from Our Available Movie Selection)149199757@2:30p
+the-prestige-20th-anniversary-85502|The Prestige: 20th Anniversary|2 HR 10 MIN|PG13|imaxwithlaseratamc-0(IMAX at AMC)149525520@1:15p 149525519@7:45p|laseratamc-1()149525546@10:00a 149965329@3:30p 149525593@6:45p 149525609@10:00p
+# 2027-02-03
+private-theatre-rental-65421|Private Theatre Rental|||prvtrntall-0(Laser at AMC,Excluded from 50% off Discount,Choose from Our Available Movie Selection)149199758@2:30p
+the-prestige-20th-anniversary-85502|The Prestige: 20th Anniversary|2 HR 10 MIN|PG13|laseratamc-0()149525600@11:00a 149525601@2:15p 149525602@5:30p 149965335@7:00p 149525603@10:15p
+# 2027-02-04
+private-theatre-rental-65421|Private Theatre Rental|||prvtrntall-0(Laser at AMC,Choose from Our Available Movie Selection)149199759@2:30p
+iron-boy-85085|Iron Boy|1 HR 30 MIN|PG|frenchenglishsubtitle-0(Laser at AMC)149525547@3:00p 149525548@5:30p 149525549@8:00p 149525550@10:30p
+the-velocipastor-2-85786|The VelociPastor 2|1 HR 27 MIN|NR|laseratamc-0(ID Required,Alternative Content)149536418@7:00p 149954820@8:00p
+# 2027-02-05
+private-theatre-rental-65421|Private Theatre Rental|||prvtrntall-0(Laser at AMC,Choose from Our Available Movie Selection)149199761@3:30p
+iron-boy-85085|Iron Boy|1 HR 30 MIN|PG|frenchenglishsubtitle-0(Laser at AMC)149525556@10:00a 149525555@12:30p 149525551@3:00p 149525552@5:30p 149525553@8:00p 149525554@10:30p
+the-velocipastor-2-85786|The VelociPastor 2|1 HR 27 MIN|NR|laseratamc-0(ID Required,Alternative Content)149536419@9:00p
+# 2027-02-06
+private-theatre-rental-65421|Private Theatre Rental|||prvtrntall-0(Laser at AMC,Choose from Our Available Movie Selection)149199762@3:30p
+iron-boy-85085|Iron Boy|1 HR 30 MIN|PG|opencaption-0(French Spoken with English Subtitles,Laser at AMC)149525561@12:30p|frenchenglishsubtitle-1(Laser at AMC)149525562@10:00a 149525557@3:00p 149525558@5:30p 149525559@8:00p 149525560@10:30p
+the-velocipastor-2-85786|The VelociPastor 2|1 HR 27 MIN|NR|laseratamc-0(ID Required,Alternative Content)149536420@9:00p
+# 2027-02-07
+private-theatre-rental-65421|Private Theatre Rental|||prvtrntall-0(Laser at AMC,Choose from Our Available Movie Selection)149199763@3:30p
+iron-boy-85085|Iron Boy|1 HR 30 MIN|PG|opencaption-0(French Spoken with English Subtitles,Laser at AMC)149525563@3:00p|frenchenglishsubtitle-1(Laser at AMC)149525568@10:00a 149525567@12:30p 149525564@5:30p 149525565@8:00p 149525566@10:30p
+the-velocipastor-2-85786|The VelociPastor 2|1 HR 27 MIN|NR|laseratamc-0(ID Required,Alternative Content)149536421@7:00p
+kristina-kuzmic-hope-humor-84862|Kristina Kuzmic - Hope & Humor|1 HR 39 MIN|NR|laseratamc-0(No Trailers,Alternative Content)149939128@7:00p
+# 2027-02-08
+private-theatre-rental-65421|Private Theatre Rental|||prvtrntall-0(Laser at AMC,Choose from Our Available Movie Selection)149199764@2:30p
+iron-boy-85085|Iron Boy|1 HR 30 MIN|PG|opencaption-0(French Spoken with English Subtitles,Laser at AMC)149525571@8:00p|frenchenglishsubtitle-1(Laser at AMC)149525574@10:00a 149525573@12:30p 149525569@3:00p 149525570@5:30p 149525572@10:30p
+# 2027-02-09
+private-theatre-rental-65421|Private Theatre Rental|||prvtrntall-0(Laser at AMC,Excluded from 50% off Discount,Choose from Our Available Movie Selection)149199765@2:30p
+iron-boy-85085|Iron Boy|1 HR 30 MIN|PG|frenchenglishsubtitle-0(Laser at AMC)149525580@10:00a 149525579@12:30p 149525575@3:00p 149525576@5:30p 149525577@8:00p 149525578@10:30p
+# 2027-02-10
+private-theatre-rental-65421|Private Theatre Rental|||prvtrntall-0(Laser at AMC,Excluded from 50% off Discount,Choose from Our Available Movie Selection)149199766@2:30p
+iron-boy-85085|Iron Boy|1 HR 30 MIN|PG|opencaption-0(French Spoken with English Subtitles,Laser at AMC)149525585@12:30p|frenchenglishsubtitle-1(Laser at AMC)149525586@10:00a 149525581@3:00p 149525582@5:30p 149525583@8:00p 149525584@10:30p
+# 2027-03-20
+private-theatre-rental-65421|Private Theatre Rental|||prvtrntall-0(Laser at AMC,Choose from Our Available Movie Selection)149199804@2:30p
+# 2027-03-24
+private-theatre-rental-65421|Private Theatre Rental|||prvtrntall-0(Laser at AMC,Choose from Our Available Movie Selection)149199808@2:30p
+met-opera-silent-night-encore-2027-84300|MET Opera - Silent Night Encore (2027)|3 HR 0 MIN|NR|laseratamc-0(Includes Intermission,No Trailers,Alternative Content,Excluded from 50% off Discount)145061786@6:30p|digital-1(Includes Intermission,No Trailers,Alternative Content,Excluded from 50% off Discount)145061778@1:00p
+# 2027-03-31
+rbo-alice-s-adventures-in-wonderland-2027-85436|RBO - Alice's Adventures In Wonderland (2027)|2 HR 50 MIN|NR|laseratamc-0(Alternative Content,Excluded from 50% off Discount)147935579@6:00p
+# 2027-04-07
+met-opera-manon-encore-2027-84301|MET Opera: Manon Encore (2027)|4 HR 24 MIN|NR|laseratamc-0(Includes Intermission,No Trailers,Alternative Content,Excluded from 50% off Discount)145061785@6:30p|digital-1(Includes Intermission,No Trailers,Alternative Content,Excluded from 50% off Discount)145061779@1:00p
+# 2027-04-28
+met-opera-otello-encore-2027-84302|MET Opera: Otello Encore (2027)|3 HR 30 MIN|NR|laseratamc-0(Includes Intermission,No Trailers,Alternative Content,Excluded from 50% off Discount)145061784@6:30p|digital-1(Includes Intermission,No Trailers,Alternative Content,Excluded from 50% off Discount)145061780@1:00p
+# 2027-05-08
+met-opera-tosca-2026-encore-84290|MET Opera: Tosca (2027 Encore)|2 HR 21 MIN|NR|digital-0(Includes Intermission,No Trailers,Alternative Content)145061781@1:00p
+# 2027-05-19
+rbo-swan-lake-2027-85434|RBO - Swan Lake (2027)|3 HR 25 MIN|NR|laseratamc-0(Alternative Content,Excluded from 50% off Discount)147935581@6:00p
+# 2027-06-09
+met-opera-parsifal-encore-2027-84303|MET Opera: Parsifal Encore (2027)|6 HR 5 MIN|NR|laseratamc-0(Includes Intermission,No Trailers,Alternative Content,Excluded from 50% off Discount)145061783@6:30p|digital-1(Includes Intermission,No Trailers,Alternative Content,Excluded from 50% off Discount)145061782@12:00p

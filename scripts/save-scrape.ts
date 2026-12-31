@@ -1,12 +1,13 @@
 // Saves what the page readers printed (see .claude/skills/update-showtimes) from the session transcript into data/.
 // Run: bun scripts/save-scrape.ts --since 2026-12-28T18:30:00Z [--transcript file.jsonl] [--seat-days 4] [--out dir]
-// Safe to repeat: run it after the schedule pages, then again with the same --since after the seat pages.
+// Safe to repeat: run it after the schedule pages, then again with the same --since after the later days and the seat pages.
 import { Glob } from 'bun'
 import { mkdir, stat } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
-import { THEATERS } from './theaters.ts'
+import { addDays } from '../src/model.ts'
+import { DAYS_READ, THEATERS } from './theaters.ts'
 
 const { values: args } = parseArgs({
   options: { since: { type: 'string' }, transcript: { type: 'string' }, 'seat-days': { type: 'string', default: '4' }, out: { type: 'string' } },
@@ -52,6 +53,7 @@ async function readResults(path: string): Promise<Result[]> {
 
 const DAY = /^# (amc-[a-z0-9-]+) (\d{4}-\d\d-\d\d) n(\d+)(?:\n|$)/
 const MOVIES = /^# movies n(\d+)\n/
+const ON_SALE = /^# on-sale ([a-z-]+) n(\d+)(?:\n|$)/
 
 async function findResults() {
   if (args.transcript) return readResults(args.transcript)
@@ -71,6 +73,7 @@ const days = new Map<string, { at: string; rows: string[] }>() // "slug date"; a
 const seats = new Map<string, string>()
 const images: Record<string, string> = JSON.parse(await readOld('images.json', '{}'))
 const movies = new Map<string, string>() // what each movie is about, with the day it was read
+const onSale = new Map<string, string[][]>() // AMC's list -> movies in it with tickets on sale: [id, day it opens, title]
 const problems: string[] = []
 
 for (const { at, parts } of await findResults()) {
@@ -83,6 +86,13 @@ for (const { at, parts } of await findResults()) {
     days.delete(`${slug} ${date}`)
     if (got !== Number(count) || /\[(BLOCKED|TRUNCATED)|none@/.test(body)) problems.push(`${slug} ${date}: page had ${count} showings, read ${got}. Read that page again.`)
     else days.set(`${slug} ${date}`, { at, rows: body.split('\n').filter(Boolean) })
+    continue
+  }
+  const sale = text.match(ON_SALE)
+  if (sale) {
+    const rows = text.split('\n').slice(1).map((r) => r.split('|'))
+    if (rows.length !== Number(sale[2]) || rows.some((r) => r.length !== 3 || !/^\d{4}-\d\d-\d\d$/.test(r[1]))) throw new Error(`The ${sale[1]} list is damaged. Read it again.`)
+    onSale.set(sale[1], rows)
     continue
   }
   const list = text.match(MOVIES)
@@ -133,20 +143,45 @@ const files = new Map(oldFiles)
 const refreshed = new Set<string>()
 const seatPages: string[] = []
 
+const today = new Date(since).toLocaleDateString('en-CA', { timeZone: 'America/New_York' })
+const through = addDays(today, DAYS_READ - 1)
+const weekAgo = addDays(today, -7)
+
+// Days after that with something on sale somewhere, from AMC's lists: day|when we last looked|what opens.
+// They're looked at again after a week, or when something new opens that day.
+const later = new Map((await readOld('later.txt', '')).split('\n').filter(Boolean).map((row) => row.split('|')).map(([date, checked, titles]) => [date, { checked, titles }]))
+const listsRead = ['coming-soon', 'events'].every((name) => onSale.has(name))
+if (listsRead) {
+  const opening = Map.groupBy([...onSale.values()].flat().filter(([, date]) => date > through), ([, date]) => date)
+  for (const date of later.keys()) if (!opening.has(date)) later.delete(date)
+  for (const [date, rows] of opening) {
+    const titles = [...new Set(rows.map(([, , title]) => title))].sort().join('; ')
+    const old = later.get(date)
+    later.set(date, { checked: old && titles.split('; ').every((t) => old.titles.split('; ').includes(t)) ? old.checked : '', titles })
+  }
+}
+for (const [date, day] of later) if (THEATERS.every(({ slug }) => days.has(`${slug} ${date}`))) day.checked = today
+
 for (const { id, slug, name } of THEATERS) {
   const mine = [...days].filter(([key]) => key.startsWith(`${slug} `)).map(([key, day]) => ({ date: key.split(' ')[1], ...day })).sort((a, b) => a.date.localeCompare(b.date))
   if (mine.length === 0) {
     console.log(`${name}: not read this time, left as it was`)
     continue
   }
-  const span = Math.round((Date.parse(mine.at(-1)!.date) - Date.parse(mine[0].date)) / 86_400_000) + 1
-  if (span !== mine.length) throw new Error(`${name}: missing days between ${mine[0].date} and ${mine.at(-1)!.date}. Read: ${mine.map((d) => d.date).join(' ')}`)
+  const missing = Array.from({ length: DAYS_READ }, (_, i) => addDays(today, i)).filter((date) => !days.has(`${slug} ${date}`))
+  if (missing.length) throw new Error(`${name}: every day from ${today} to ${through} has to be read. Missing: ${missing.join(' ')}`)
 
   refreshed.add(id)
   // Movies listed with no times left that day are skipped.
   const listed = mine.map((d) => ({ date: d.date, rows: d.rows.filter((row) => row.split('|').some(isGroup)).map(complete) }))
+  // Later days that didn't need another look this time stay as they were.
+  for (const block of oldFiles.get(id)!.split(/^# /m).filter(Boolean)) {
+    const [date, ...rows] = block.trim().split('\n')
+    if (date > through && later.has(date) && !days.has(`${slug} ${date}`)) listed.push({ date, rows })
+  }
+  listed.sort((a, b) => a.date.localeCompare(b.date))
   files.set(id, `${listed.filter((d) => d.rows.length).map((d) => [`# ${d.date}`, ...d.rows].join('\n')).join('\n')}\n`)
-  captured[id] = `${mine.map((d) => d.at).sort().at(-1)!.slice(0, 16)}:00Z`
+  captured[id] = `${mine[0].at.slice(0, 16)}:00Z` // today's page, since that's the one that goes out of date first
   const count = (text: string) => text.match(/@\d/g)?.length ?? 0
   console.log(`${name}: ${mine[0].date} to ${mine.at(-1)!.date}, ${count(files.get(id)!)} showings (was ${count(oldFiles.get(id)!)})`)
 
@@ -177,6 +212,7 @@ for (const id of refreshed) await Bun.write(join(out, `${id}.txt`), files.get(id
 await Bun.write(join(out, 'seats.txt'), `${lines.join('\n')}\n`)
 await Bun.write(join(out, 'images.json'), `${JSON.stringify(images, null, 1)}\n`)
 await Bun.write(join(out, 'captured.json'), `${JSON.stringify(captured, null, 1)}\n`)
+await Bun.write(join(out, 'later.txt'), [...later].sort().map(([date, { checked, titles }]) => `${date}|${checked}|${titles}\n`).join(''))
 
 // Movies that have left are dropped. Ones read over a week ago are read again, since scores settle after opening.
 const playing = new Set([...files.values()].flatMap((text) => [...text.matchAll(/^([a-z0-9-]+-\d+)\|/gm)].map((m) => m[1])))
@@ -184,9 +220,12 @@ playing.delete('private-theatre-rental-65421')
 const about = new Map((await readOld('movies.txt', '')).split('\n').filter(Boolean).map((row) => [row.split('|')[0], row]))
 for (const [id, row] of movies) about.set(id, row)
 await Bun.write(join(out, 'movies.txt'), `${[...about.values()].filter((row) => playing.has(row.split('|')[0])).join('\n')}\n`)
-const weekAgo = new Date(since - 7 * 86_400_000).toISOString().slice(0, 10)
 const unread = [...playing].filter((id) => (about.get(id)?.split('|')[1] ?? '') < weekAgo)
 console.log(unread.length ? `${unread.length} movie pages to open:\n${unread.join(' ')}` : 'No movie pages left to open')
+
+if (refreshed.size && !listsRead) console.log("AMC's Coming Soon and Events lists weren't both read, so later days are as they were")
+const unchecked = [...later].filter(([, day]) => day.checked < weekAgo).sort()
+console.log(unchecked.length ? `${unchecked.length} later days to open, at every theater:\n${unchecked.map(([date, day]) => `${date} (${day.titles})`).join('\n')}` : 'No later days left to open')
 
 console.log(`${lines.length} seat counts saved`)
 const left = seatPages.filter((id) => !seats.has(id))

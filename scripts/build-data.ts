@@ -38,14 +38,14 @@ for (const line of (await read('movies.txt')).trim().split('\n')) {
     director: orNull(director),
     trailer: orNull(trailer),
     // Some start with a notice about flashing lights or ID checks, which would use up the few lines on show.
-    synopsis: orNull(synopsis.replace(/^AMC has been advised[^.]*\. */, '').replace(/^Guests under 17.*? ID at the theatre\. */, '')),
+    synopsis: orNull(synopsis.replace(/(?<=\p{L})\?(?=s\b)/gu, '’').replace(/^AMC has been advised[^.]*\. */, '').replace(/^Guests under 17.*? ID at the theatre\. */, '')),
   })
 }
 const unknown = new Set<string>()
 
 // AMC's wording can change: film showings flip between "70MM at AMC" and "70mm" from one minute to the next, and would
 // have passed as digital IMAX. So anything new stops the build until someone decides what it means.
-const KNOWN = /^((Laser|XL|IMAX|70MM) at AMC|70mm|No Trailers|Open Caption.*|ID Required|Alternative Content|Special Guest In-Person Q&A|Excluded from .*|Choose from .*)$/i
+const KNOWN = /^((Laser|XL|IMAX|70MM) at AMC|70mm|No Trailers|Open Caption.*|ID Required|Alternative Content|Includes Intermission|[A-Z][a-z]+ Spoken with [A-Z][a-z]+ Subtitles|Special Guest In-Person Q&A|Excluded from .*|Choose from .*)$/i
 const isFilm = (kind: string, attributes: string[]) => /70mm/i.test([kind, ...attributes].join())
 
 function screenOf(kind: string, attributes: string[]): Screen {
@@ -57,12 +57,16 @@ function screenOf(kind: string, attributes: string[]): Screen {
   if (kind === 'amcprime' || kind === 'prime3d') return 'prime'
   if (kind === 'xl' || attributes.includes('XL at AMC')) return 'xl'
   if (kind === 'laseratamc' || attributes.includes('Laser at AMC')) return 'laser'
+  if (kind === 'digital') return 'digital' // an older projector, so far only for operas at the Empire
   unknown.add(`${kind}(${attributes.join(',')})`)
   return 'laser'
 }
 
-// "hindienglishsubtitle" -> "Hindi with English subtitles", "spanishdubbed" -> "Dubbed in Spanish"
-function languageOf(kind: string) {
+// "hindienglishsubtitle" -> "Hindi with English subtitles", "spanishdubbed" -> "Dubbed in Spanish".
+// Open captions of a movie in another language say it as an attribute instead: "French Spoken with English Subtitles".
+function languageOf(kind: string, attributes: string[]) {
+  const attribute = attributes.find((a) => a.includes(' Spoken with '))
+  if (attribute) return attribute.replace(' Spoken', '').replace('Subtitles', 'subtitles')
   const proper = (s: string) => s[0].toUpperCase() + s.slice(1)
   const [, spoken, subtitles] = kind.match(/^([a-z]+)(english|spanish)subtitle$/) ?? []
   if (spoken) return `${proper(spoken)} with ${proper(subtitles)} subtitles`
@@ -108,7 +112,7 @@ async function readShowings(theater: string) {
           screen: screenOf(kind, attributes),
           is3D: kind === 'reald3d' || kind === 'prime3d',
           openCaption: kind === 'opencaption' || attributes.some((a) => a.startsWith('Open Caption')),
-          language: languageOf(kind),
+          language: languageOf(kind, attributes),
           trailers: !attributes.includes('No Trailers'),
           soldOut: entry.endsWith('!'),
           seats: seats.get(id) ?? null,

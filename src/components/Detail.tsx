@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
 import { CERTIFIED_FRESH, poster, REAL_D_LOGO, SCREENS } from '../images.ts'
-import { clock, dayLabel, movieEnd, movieStart, percentTaken, plainTitle, seatsUrl, type Movie, type Showing } from '../model.ts'
+import { clock, dayLabel, movieEnd, movieStart, percentTaken, plainTitle, seatsUrl, type EarlySale, type Movie, type Showing } from '../model.ts'
+import { isCalm } from '../poof.ts'
+import { Formats } from './Early.tsx'
+import { Chip } from './WeekGrid.tsx'
 
 const ALT = /Mac/.test(navigator.platform) ? '⌥' : 'Alt'
 
-type Props = { s: Showing; note?: string; movie: Movie; today: string; theater: string; asOf: string; hidden: boolean; onHide: () => void; onClose: () => void }
+type Props = { s: Showing; note?: string; movie: Movie; today: string; theater: string; asOf: string; hidden: boolean; early?: EarlySale; onChoose: (s: Showing) => void; onHide: () => void; onClose: () => void }
 
 // The whole poster, beside what the movie is and this showing of it. On a narrow screen the poster goes on top.
-export function Detail({ s, note, movie, today, theater, asOf, hidden, onHide, onClose }: Props) {
+export function Detail({ s, note, movie, today, theater, asOf, hidden, early, onChoose, onHide, onClose }: Props) {
   const ref = useRef<HTMLDialogElement>(null)
   const image = poster(movie, 640)
   useEffect(() => {
@@ -16,14 +19,15 @@ export function Detail({ s, note, movie, today, theater, asOf, hidden, onHide, o
   }, [])
 
   return (
-    <dialog ref={ref} onClose={onClose} onClick={(e) => e.target === e.currentTarget && onClose()} aria-label={movie.title}>
+    <dialog ref={ref} className={early ? 'with-times' : undefined} onClose={onClose} onClick={(e) => e.target === e.currentTarget && onClose()} aria-label={movie.title}>
       <div className="detail">
         <div className="poster">{image ? <img src={image} alt="" /> : <span>{movie.title[0]}</span>}</div>
         <button className="close" onClick={onClose} aria-label="Close">×</button>
         <div className="info">
           <About movie={movie} hidden={hidden} onHide={onHide} />
-          <ThisShowing s={s} note={note} movie={movie} today={today} theater={theater} asOf={asOf} />
+          <ThisShowing s={s} note={note} movie={movie} today={today} theater={theater} asOf={asOf} early={early} />
         </div>
+        {early && <AllShowings early={early} chosen={s} today={today} onChoose={onChoose} />}
       </div>
     </dialog>
   )
@@ -85,15 +89,21 @@ function Splat() {
   )
 }
 
-function ThisShowing({ s, note, movie, today, theater, asOf }: Omit<Props, 'hidden' | 'onHide' | 'onClose'>) {
+function ThisShowing({ s, note, movie, today, theater, asOf, early }: Omit<Props, 'hidden' | 'onChoose' | 'onHide' | 'onClose'>) {
   const day = dayLabel(s.date, today)
   const percent = percentTaken(s)
+  const total = early?.places.reduce((sum, p) => sum + p.showings.length, 0) ?? 0
   return (
     <section className="showing">
-      {note && <p className="note">{note}</p>}
+      {early ? (
+        <p className="note">
+          {s === early.first ? 'First showing' : 'This showing'}
+          {total > 1 && <button onClick={(e) => e.currentTarget.closest('dialog')!.querySelector('.all-showings')!.scrollIntoView({ block: 'nearest', behavior: isCalm() ? 'instant' : 'smooth' })}>See all {total} ↓</button>}
+        </p>
+      ) : note && <p className="note">{note}</p>}
       <header>
         <h3>{theater}<small>{day.name}, {day.date}</small></h3>
-        <img src={SCREENS[s.screen].logo} alt={SCREENS[s.screen].name} />
+        {SCREENS[s.screen].logo ? <img src={SCREENS[s.screen].logo!} alt={SCREENS[s.screen].name} /> : <span>{SCREENS[s.screen].name}</span>}
       </header>
       {(s.is3D || s.openCaption || s.language) && (
         <p className="tags">
@@ -115,6 +125,46 @@ function ThisShowing({ s, note, movie, today, theater, asOf }: Omit<Props, 'hidd
         </div>
       )}
       <a className="book" href={seatsUrl(s)} target="_blank" rel="noreferrer">{s.soldOut ? 'Sold out · check on AMC' : 'See seats and reserve'} ↗</a>
+    </section>
+  )
+}
+
+// Movies that are too far off for the table and timeline have nowhere else to show all their times, so this is a small table of
+// its own: days across, a band for each theater. The dates and theater names stay in view as it scrolls.
+function AllShowings({ early, chosen, today, onChoose }: { early: EarlySale; chosen: Showing; today: string; onChoose: (s: Showing) => void }) {
+  const ref = useRef<HTMLElement>(null)
+  // What you chose shows up beside this, or above it on a narrow screen, where it may have scrolled away.
+  const choose = (s: Showing) => {
+    onChoose(s)
+    ref.current?.closest('dialog')!.querySelector('.showing')!.scrollIntoView({ block: 'nearest', behavior: isCalm() ? 'instant' : 'smooth' })
+  }
+  const days = [...new Set(early.places.flatMap((p) => p.dates))].sort()
+  return (
+    <section className="all-showings" ref={ref} aria-label="All showings">
+      <table>
+        <thead>
+          <tr>
+            {days.map((date) => {
+              const { name, date: day, weekend } = dayLabel(date, today)
+              return <th key={date} scope="col" className={weekend ? 'weekend' : ''}><strong>{name}</strong>{day}</th>
+            })}
+          </tr>
+        </thead>
+        {early.places.map(({ theater, showings, screens }) => (
+          <tbody key={theater.id}>
+            <tr><th colSpan={days.length} scope="rowgroup"><span>{theater.name}<Formats screens={screens} /></span></th></tr>
+            <tr>
+              {days.map((date) => (
+                <td key={date} className={dayLabel(date, today).weekend ? 'weekend' : ''}>
+                  {showings.filter((s) => s.date === date).map((s) => (
+                    <Chip key={s.id} s={s} movie={early.movie} mode="listed" faded={false} chosen={s === chosen} onOpen={choose} />
+                  ))}
+                </td>
+              ))}
+            </tr>
+          </tbody>
+        ))}
+      </table>
     </section>
   )
 }

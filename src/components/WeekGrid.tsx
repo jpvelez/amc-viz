@@ -6,6 +6,7 @@ import { useSlide } from '../hooks/use-slide.ts'
 import { barelyPosted, clock, dayLabel, isPast, notStarted, movieEnd, movieStart, percentTaken, type Movie, type MovieClicks, type Now, type Screen, type Showing, type Theater, type WhereAndWhen } from '../model.ts'
 import { partOf, PARTS, type Part } from '../parts.ts'
 import { isCalm } from '../poof.ts'
+import { EarlyRows, type EarlyInList } from './Early.tsx'
 import { HiddenRows } from './Hidden.tsx'
 import { Still } from './Still.tsx'
 
@@ -15,6 +16,7 @@ type Props = {
   days: string[]
   movies: Movie[]
   hidden: Movie[]
+  early: EarlyInList
   theaters: Theater[]
   now: Now
   picks: string[]
@@ -55,7 +57,7 @@ function intoColumns(theaters: Theater[]) {
   return (t: Theater, movie: Movie, date: string, part: Part) => columns.get([t.id, movie.id, date, part].join()) ?? []
 }
 
-export function WeekGrid({ days, movies, hidden, theaters, now, picks, fresh, only, timeMode, part, onPart, movieClicks, hiddenClicks, about, onMove, onHide, onOpen }: Props) {
+export function WeekGrid({ days, movies, hidden, early, theaters, now, picks, fresh, only, timeMode, part, onPart, movieClicks, hiddenClicks, about, onMove, onHide, onOpen }: Props) {
   const starts = notStarted(theaters.flatMap((t) => t.showings), days)
   const startsAt = new Map(theaters.map((t) => [t.id, notStarted(t.showings, days)]))
   const columnOf = intoColumns(theaters)
@@ -130,6 +132,7 @@ export function WeekGrid({ days, movies, hidden, theaters, now, picks, fresh, on
             </tr>
           </thead>
           <tbody>
+            <EarlyRows {...early} part="new" columns={days.length} width={width} stillWidth={stillWidth} />
             {movies.map((movie) => {
               const picked = picks.includes(movie.id)
               // Comparing makes rows tall, so movies you didn't pick shrink to their titles.
@@ -180,6 +183,7 @@ export function WeekGrid({ days, movies, hidden, theaters, now, picks, fresh, on
                 </tr>
               )
             })}
+            <EarlyRows {...early} part="rest" columns={days.length} width={width} stillWidth={stillWidth} />
             {hidden.length > 0 && <HiddenRows movies={hidden} clicks={hiddenClicks} columns={days.length} width={width} about={about} />}
           </tbody>
         </table>
@@ -201,7 +205,8 @@ function Squiggle({ width }: { width: number }) {
   )
 }
 
-function Chip({ s, movie, mode, faded, onOpen }: { s: Showing; movie: Movie; mode: TimeMode; faded: boolean; onOpen: (s: Showing) => void }) {
+// `chosen` is for a list of times to pick from, where there are no columns to say morning or evening.
+export function Chip({ s, movie, mode, faded, chosen, onOpen }: { s: Showing; movie: Movie; mode: TimeMode; faded: boolean; chosen?: boolean; onOpen: (s: Showing) => void }) {
   const minutes = mode === 'listed' ? s.listed : mode === 'starts' ? movieStart(s) : movieEnd(s, movie.runtime)
   const percent = percentTaken(s)
   const tags = [s.is3D && '3D', s.openCaption && 'CC'].filter(Boolean).join(' ')
@@ -209,9 +214,10 @@ function Chip({ s, movie, mode, faded, onOpen }: { s: Showing; movie: Movie; mod
     <button
       className={`chip ${s.screen} ${tags ? 'tagged' : ''} ${s.trailers ? '' : 'on-time'} ${s.soldOut ? 'sold-out' : ''} ${faded ? 'faded' : ''}`}
       onClick={() => onOpen(s)}
+      aria-pressed={chosen}
       aria-label={`${movie.title}, ${s.screen === 'film' ? 'IMAX 70mm, ' : ''}listed ${clock(s.listed)}, movie starts ${clock(movieStart(s))}, ends ${clock(movieEnd(s, movie.runtime))}${s.soldOut ? ', sold out' : ''}${percent === null ? '' : `, ${percent}% of seats taken`}`}
     >
-      {clock(minutes, false)}
+      {clock(minutes, chosen !== undefined)}
       {tags && <sup>{tags}</sup>}
       {!s.trailers && <small>on time</small>}
       {percent !== null && <i><b style={{ width: `${percent}%` }} /></i>}
